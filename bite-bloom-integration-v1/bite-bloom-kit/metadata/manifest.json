@@ -1,0 +1,1120 @@
+{
+  "schema": "bite-bloom.visual-kit/v1",
+  "version": "1.0.0",
+  "created": "2026-10-03",
+  "assets": {
+    "diamond": {
+      "type": "sprite",
+      "path": "runtime/sprites/diamond.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        35,
+        27,
+        348,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/diamond.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "diamond"
+      }
+    },
+    "club": {
+      "type": "sprite",
+      "path": "runtime/sprites/club.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        27,
+        29,
+        357,
+        354
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/club.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "club"
+      }
+    },
+    "heart": {
+      "type": "sprite",
+      "path": "runtime/sprites/heart.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        43,
+        27,
+        340,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/heart.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "heart"
+      }
+    },
+    "spade": {
+      "type": "sprite",
+      "path": "runtime/sprites/spade.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        35,
+        27,
+        348,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/spade.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "spade"
+      }
+    },
+    "seed": {
+      "type": "sprite",
+      "path": "runtime/sprites/seed.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        74,
+        27,
+        310,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/seed.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "seed"
+      }
+    },
+    "drop": {
+      "type": "sprite",
+      "path": "runtime/sprites/drop.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        91,
+        27,
+        292,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/drop.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "drop"
+      }
+    },
+    "berry": {
+      "type": "sprite",
+      "path": "runtime/sprites/berry.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        57,
+        27,
+        326,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/berry.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "berry"
+      }
+    },
+    "shell": {
+      "type": "sprite",
+      "path": "runtime/sprites/shell.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        63,
+        27,
+        321,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/shell.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "shell"
+      }
+    },
+    "orchid": {
+      "type": "sprite",
+      "path": "runtime/sprites/orchid.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        28,
+        27,
+        355,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/orchid.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "orchid"
+      }
+    },
+    "moth": {
+      "type": "sprite",
+      "path": "runtime/sprites/moth.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        27,
+        30,
+        357,
+        354
+      ],
+      "alpha": "straight",
+      "source": "asset-output/moth-repaired.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "moth"
+      }
+    },
+    "combius": {
+      "type": "sprite",
+      "path": "runtime/sprites/combius.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        28,
+        27,
+        355,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/combius.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "combius"
+      }
+    },
+    "beetle": {
+      "type": "sprite",
+      "path": "runtime/sprites/beetle.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        27,
+        29,
+        357,
+        355
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/beetle.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "beetle"
+      }
+    },
+    "pod": {
+      "type": "sprite",
+      "path": "runtime/sprites/pod.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        27,
+        28,
+        357,
+        355
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/pod.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "pod"
+      }
+    },
+    "cocoon": {
+      "type": "sprite",
+      "path": "runtime/sprites/cocoon.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        27,
+        27,
+        357,
+        356
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/cocoon.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "cocoon"
+      }
+    },
+    "bloom": {
+      "type": "sprite",
+      "path": "runtime/sprites/bloom.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        32,
+        27,
+        351,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/bloom.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "bloom"
+      }
+    },
+    "firefly": {
+      "type": "sprite",
+      "path": "runtime/sprites/firefly.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        38,
+        27,
+        346,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/firefly.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "firefly"
+      }
+    },
+    "wild": {
+      "type": "sprite",
+      "path": "runtime/sprites/wild.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        29,
+        27,
+        355,
+        357
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/wild.png",
+      "role": "symbol",
+      "atlas": {
+        "json": "runtime/atlases/symbols.json",
+        "frame": "wild"
+      }
+    },
+    "frame": {
+      "type": "sprite",
+      "path": "runtime/sprites/frame.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        30,
+        33,
+        993,
+        991
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/frame.png",
+      "role": "component"
+    },
+    "cell": {
+      "type": "sprite",
+      "path": "runtime/sprites/cell.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        15,
+        21,
+        496,
+        491
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/cell.png",
+      "role": "component"
+    },
+    "spin": {
+      "type": "sprite",
+      "path": "runtime/sprites/spin.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        11,
+        14,
+        372,
+        370
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/spin.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "spin"
+      }
+    },
+    "bitten-cell": {
+      "type": "sprite",
+      "path": "runtime/sprites/bitten-cell.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        15,
+        20,
+        496,
+        491
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/bitten-cell.png",
+      "role": "component"
+    },
+    "wild-hop": {
+      "type": "sprite",
+      "path": "runtime/sprites/wild-hop.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        15,
+        31,
+        496,
+        481
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/wild-hop.png",
+      "role": "component"
+    },
+    "plant-idle": {
+      "type": "sprite",
+      "path": "runtime/sprites/plant-idle.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        63,
+        30,
+        960,
+        993
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/plant-idle.png",
+      "role": "component"
+    },
+    "plant-restless": {
+      "type": "sprite",
+      "path": "runtime/sprites/plant-restless.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        64,
+        30,
+        959,
+        993
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/plant-restless.png",
+      "role": "component"
+    },
+    "plant-awake": {
+      "type": "sprite",
+      "path": "runtime/sprites/plant-awake.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        47,
+        30,
+        977,
+        993
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/plant-awake.png",
+      "role": "component"
+    },
+    "plant": {
+      "type": "sprite",
+      "path": "runtime/sprites/plant.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        67,
+        30,
+        956,
+        993
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/plant.png",
+      "role": "component"
+    },
+    "bite": {
+      "type": "sprite",
+      "path": "runtime/sprites/bite.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        30,
+        187,
+        993,
+        836
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/bite.png",
+      "role": "component"
+    },
+    "rage-start": {
+      "type": "sprite",
+      "path": "runtime/sprites/rage-start.png",
+      "width": 768,
+      "height": 768,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        27,
+        23,
+        740,
+        745
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/rage-start.png",
+      "role": "component"
+    },
+    "snake-start": {
+      "type": "sprite",
+      "path": "runtime/sprites/snake-start.png",
+      "width": 768,
+      "height": 768,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        23,
+        56,
+        745,
+        712
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/snake-start.png",
+      "role": "component"
+    },
+    "split-start": {
+      "type": "sprite",
+      "path": "runtime/sprites/split-start.png",
+      "width": 768,
+      "height": 768,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        115,
+        23,
+        652,
+        745
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/split-start.png",
+      "role": "component"
+    },
+    "icon": {
+      "type": "sprite",
+      "path": "runtime/sprites/icon.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        17,
+        11,
+        366,
+        372
+      ],
+      "alpha": "straight",
+      "source": "audit/raw/assets/icon.png",
+      "role": "component"
+    },
+    "cell-win-frame": {
+      "type": "sprite",
+      "path": "runtime/sprites/cell-win-frame.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        20,
+        26,
+        492,
+        486
+      ],
+      "alpha": "straight",
+      "role": "component"
+    },
+    "win-panel-blank": {
+      "type": "sprite",
+      "path": "runtime/sprites/win-panel-blank.png",
+      "width": 1536,
+      "height": 768,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        20,
+        26,
+        1516,
+        741
+      ],
+      "alpha": "straight",
+      "role": "component"
+    },
+    "bonus-panel-blank": {
+      "type": "sprite",
+      "path": "runtime/sprites/bonus-panel-blank.png",
+      "width": 1536,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        21,
+        55,
+        1516,
+        969
+      ],
+      "alpha": "straight",
+      "role": "component"
+    },
+    "multiplier-ring-blank": {
+      "type": "sprite",
+      "path": "runtime/sprites/multiplier-ring-blank.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        33,
+        26,
+        478,
+        486
+      ],
+      "alpha": "straight",
+      "role": "component"
+    },
+    "bud-closed": {
+      "type": "sprite",
+      "path": "runtime/sprites/bud-closed.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.859375
+      ],
+      "visibleBounds": [
+        160,
+        90,
+        349,
+        442
+      ],
+      "alpha": "straight",
+      "role": "component"
+    },
+    "bud-open": {
+      "type": "sprite",
+      "path": "runtime/sprites/bud-open.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.859375
+      ],
+      "visibleBounds": [
+        74,
+        160,
+        434,
+        442
+      ],
+      "alpha": "straight",
+      "role": "component"
+    },
+    "spin-idle": {
+      "type": "sprite",
+      "path": "runtime/sprites/spin-idle.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        23,
+        11,
+        361,
+        372
+      ],
+      "alpha": "straight",
+      "source": "bite-bloom-production/kit/reference/spin-idle-region.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "spin-idle"
+      }
+    },
+    "spin-hover": {
+      "type": "sprite",
+      "path": "runtime/sprites/spin-hover.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        22,
+        11,
+        361,
+        372
+      ],
+      "alpha": "straight",
+      "source": "bite-bloom-production/kit/reference/spin-hover-region.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "spin-hover"
+      }
+    },
+    "spin-pressed": {
+      "type": "sprite",
+      "path": "runtime/sprites/spin-pressed.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        22,
+        11,
+        362,
+        372
+      ],
+      "alpha": "straight",
+      "source": "bite-bloom-production/kit/reference/spin-pressed-region.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "spin-pressed"
+      }
+    },
+    "spin-disabled": {
+      "type": "sprite",
+      "path": "runtime/sprites/spin-disabled.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        22,
+        11,
+        361,
+        372
+      ],
+      "alpha": "straight",
+      "source": "bite-bloom-production/kit/reference/spin-disabled-region.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "spin-disabled"
+      }
+    },
+    "control-replay": {
+      "type": "sprite",
+      "path": "runtime/sprites/control-replay.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        23,
+        11,
+        361,
+        372
+      ],
+      "alpha": "straight",
+      "source": "bite-bloom-production/kit/reference/control-replay-region.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "control-replay"
+      }
+    },
+    "control-history": {
+      "type": "sprite",
+      "path": "runtime/sprites/control-history.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        50,
+        11,
+        333,
+        372
+      ],
+      "alpha": "straight",
+      "source": "bite-bloom-production/kit/reference/control-history-region.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "control-history"
+      }
+    },
+    "control-menu": {
+      "type": "sprite",
+      "path": "runtime/sprites/control-menu.png",
+      "width": 384,
+      "height": 384,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        22,
+        11,
+        361,
+        372
+      ],
+      "alpha": "straight",
+      "source": "bite-bloom-production/kit/reference/control-menu-region.png",
+      "role": "component",
+      "atlas": {
+        "json": "runtime/atlases/controls.json",
+        "frame": "control-menu"
+      }
+    },
+    "world": {
+      "type": "sprite",
+      "path": "runtime/backgrounds/world.jpg",
+      "width": 1672,
+      "height": 941,
+      "pivot": [
+        0,
+        0
+      ],
+      "role": "background",
+      "characterSeparated": true,
+      "alpha": "opaque",
+      "note": "Source déjà sans personnage. Composition conservée, export JPEG seulement."
+    },
+    "bonus-world": {
+      "type": "sprite",
+      "path": "runtime/backgrounds/bonus-world.jpg",
+      "width": 1672,
+      "height": 941,
+      "pivot": [
+        0,
+        0
+      ],
+      "role": "background",
+      "characterSeparated": true,
+      "alpha": "opaque",
+      "note": "Source déjà sans personnage. Composition conservée, export JPEG seulement."
+    },
+    "logo": {
+      "type": "sprite",
+      "path": "runtime/sprites/logo.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": "straight",
+      "visibleBounds": [
+        54,
+        30,
+        969,
+        993
+      ],
+      "role": "interface-template",
+      "note": "Static artwork/template. Keep values and actual game rules as live text; English titles remain baked."
+    },
+    "buy": {
+      "type": "sprite",
+      "path": "runtime/sprites/buy.png",
+      "width": 512,
+      "height": 512,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": "straight",
+      "visibleBounds": [
+        15,
+        137,
+        496,
+        375
+      ],
+      "role": "interface-template",
+      "note": "Static artwork/template. Keep values and actual game rules as live text; English titles remain baked."
+    },
+    "paytable": {
+      "type": "sprite",
+      "path": "runtime/sprites/paytable.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": "straight",
+      "visibleBounds": [
+        30,
+        188,
+        993,
+        835
+      ],
+      "role": "interface-template",
+      "note": "Static artwork/template. Keep values and actual game rules as live text; English titles remain baked."
+    },
+    "rules": {
+      "type": "sprite",
+      "path": "runtime/sprites/rules.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": "straight",
+      "visibleBounds": [
+        30,
+        188,
+        993,
+        836
+      ],
+      "role": "interface-template",
+      "note": "Static artwork/template. Keep values and actual game rules as live text; English titles remain baked."
+    },
+    "loading": {
+      "type": "sprite",
+      "path": "runtime/sprites/loading.png",
+      "width": 1024,
+      "height": 1024,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": "straight",
+      "visibleBounds": [
+        30,
+        357,
+        993,
+        667
+      ],
+      "role": "interface-template",
+      "note": "Static artwork/template. Keep values and actual game rules as live text; English titles remain baked."
+    },
+    "cover": {
+      "type": "sprite",
+      "path": "runtime/backgrounds/cover.jpg",
+      "width": 1672,
+      "height": 941,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": "opaque",
+      "role": "lobby"
+    }
+  },
+  "atlasPages": [
+    "runtime/atlases/symbols.png",
+    "runtime/atlases/controls.png"
+  ],
+  "spineVersion": "4.2.120",
+  "runtimeMajorMinor": "4.2",
+  "alpha": "straight; atlas pma:false",
+  "preloadGroups": {
+    "base": [
+      "symbols",
+      "controls",
+      "world",
+      "frame",
+      "cell",
+      "bud-closed",
+      "bud-open",
+      "plant-idle"
+    ],
+    "bonus": [
+      "bonus-world",
+      "plant-awake",
+      "multiplier-ring-blank",
+      "bonus-panel-blank"
+    ],
+    "effects": [
+      "cell-win-frame",
+      "win-panel-blank",
+      "wild-hop",
+      "rage-start",
+      "snake-start",
+      "split-start"
+    ],
+    "optionalUi": [
+      "logo",
+      "buy",
+      "paytable",
+      "rules",
+      "loading",
+      "cover"
+    ]
+  },
+  "limitations": [
+    "Independent Vorax jaw/eyes/tongue animation requires articulated artwork/rig; current weighted mesh animates the full body.",
+    "Combius powers use full sprites, host movement and effects; separate hands/cap/facial rig is not supplied.",
+    "Sound/music/voice assets are not supplied.",
+    "Stake integration snippets follow official documentation; they must be typechecked in the actual game repository with its SDK version."
+  ],
+  "masterReferences": "metadata/reference-catalog.json"
+}

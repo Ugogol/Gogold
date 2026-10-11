@@ -1,0 +1,1394 @@
+{
+  "passed": true,
+  "samplingHz": 120,
+  "rigVersion": "4.2.120",
+  "testedAnimationSkinPairs": 167,
+  "loopPairs": 92,
+  "minSignedTriangleDoubleArea": 3.6863961584562994,
+  "checks": [
+    "Official runtime parses weighted meshes and clipping",
+    "All sampled geometry and IK values finite",
+    "No flipped mesh triangles in tested poses",
+    "Loop endpoints coincide",
+    "Plant attack returns to setup",
+    "Native attack events fire",
+    "Targeting socket matches reachable/clamped contact",
+    "Skip returns to idle and cleanup clears tracks",
+    "Tabular digits and needed glyphs",
+    "Exact BigInt counter and finish/cancel",
+    "UI hold loop endpoint continuity"
+  ],
+  "scope": "CPU runtime geometry and exported files. Real target-game GPU rendering and Svelte typechecking are not exercised.",
+  "targetErrors": [
+    {
+      "point": {
+        "x": -285,
+        "y": 600
+      },
+      "reachable": true,
+      "error": 0.000014936252462470997
+    },
+    {
+      "point": {
+        "x": -460,
+        "y": 450
+      },
+      "reachable": true,
+      "error": 0.000021057528326634535
+    },
+    {
+      "point": {
+        "x": -120,
+        "y": 450
+      },
+      "reachable": true,
+      "error": 0.000013281551496977076
+    },
+    {
+      "point": {
+        "x": -1000,
+        "y": 600
+      },
+      "reachable": false,
+      "error": 0.000011892898898009518
+    }
+  ],
+  "animations": [
+    {
+      "rig": "symbols",
+      "animation": "idle_diamond",
+      "skin": "diamond",
+      "duration": 3.799999952316284,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_club",
+      "skin": "club",
+      "duration": 4.599999904632568,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_heart",
+      "skin": "heart",
+      "duration": 3.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_spade",
+      "skin": "spade",
+      "duration": 4.800000190734863,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_seed",
+      "skin": "seed",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_drop",
+      "skin": "drop",
+      "duration": 3.5999999046325684,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_berry",
+      "skin": "berry",
+      "duration": 4,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_shell",
+      "skin": "shell",
+      "duration": 4.800000190734863,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_orchid",
+      "skin": "orchid",
+      "duration": 4.800000190734863,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_moth",
+      "skin": "moth",
+      "duration": 3.200000047683716,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_combius",
+      "skin": "combius",
+      "duration": 4.599999904632568,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_beetle",
+      "skin": "beetle",
+      "duration": 4,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_pod",
+      "skin": "pod",
+      "duration": 4.800000190734863,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_cocoon",
+      "skin": "cocoon",
+      "duration": 5.199999809265137,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_bloom",
+      "skin": "bloom",
+      "duration": 4.199999809265137,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_firefly",
+      "skin": "firefly",
+      "duration": 3.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle_wild",
+      "skin": "wild",
+      "duration": 4.800000190734863,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "diamond",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "club",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "heart",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "spade",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "seed",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "drop",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "berry",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "shell",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "orchid",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "moth",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "combius",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "beetle",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "pod",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "cocoon",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "bloom",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "firefly",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "idle",
+      "skin": "wild",
+      "duration": 4.400000095367432,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "diamond",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "club",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "heart",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "spade",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "seed",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "drop",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "berry",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "shell",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "orchid",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "moth",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "combius",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "beetle",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "pod",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "cocoon",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "bloom",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "firefly",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "land",
+      "skin": "wild",
+      "duration": 0.4000000059604645,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "diamond",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "club",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "heart",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "spade",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "seed",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "drop",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "berry",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "shell",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "orchid",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "moth",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "combius",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "beetle",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "pod",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "cocoon",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "bloom",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "firefly",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win",
+      "skin": "wild",
+      "duration": 0.550000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "diamond",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "club",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "heart",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "spade",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "seed",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "drop",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "berry",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "shell",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "orchid",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "moth",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "combius",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "beetle",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "pod",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "cocoon",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "bloom",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "firefly",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "win_loop",
+      "skin": "wild",
+      "duration": 2,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "diamond",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "club",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "heart",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "spade",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "seed",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "drop",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "berry",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "shell",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "orchid",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "moth",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "combius",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "beetle",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "pod",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "cocoon",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "bloom",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "firefly",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "hover",
+      "skin": "wild",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "diamond",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "club",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "heart",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "spade",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "seed",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "drop",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "berry",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "shell",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.76001428918318
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "orchid",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "moth",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "combius",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "beetle",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "pod",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "cocoon",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "bloom",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "firefly",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "appear",
+      "skin": "wild",
+      "duration": 0.44999998807907104,
+      "loop": false,
+      "maxFirstLastVertexDelta": 149.7600071792744
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "diamond",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "club",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "heart",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "spade",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "seed",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "drop",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "berry",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "shell",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40001698167478
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "orchid",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "moth",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "combius",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "beetle",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "pod",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "cocoon",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "bloom",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "firefly",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "clear",
+      "skin": "wild",
+      "duration": 0.3400000035762787,
+      "loop": false,
+      "maxFirstLastVertexDelta": 182.40000832217055
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "diamond",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "club",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "heart",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "spade",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "seed",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "drop",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "berry",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "shell",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "orchid",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "moth",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "combius",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "beetle",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "pod",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "cocoon",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "bloom",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "firefly",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "symbols",
+      "animation": "anticipation",
+      "skin": "wild",
+      "duration": 1.7999999523162842,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "idle",
+      "skin": "default",
+      "duration": 6,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "blink_loop",
+      "skin": "default",
+      "duration": 6,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "blink",
+      "skin": "default",
+      "duration": 0.2800000011920929,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "look_loop",
+      "skin": "default",
+      "duration": 6,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "restless_loop",
+      "skin": "default",
+      "duration": 3.5999999046325684,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "sleep_loop",
+      "skin": "default",
+      "duration": 6,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "anticipation_loop",
+      "skin": "default",
+      "duration": 2.4000000953674316,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "celebrate_loop",
+      "skin": "default",
+      "duration": 3,
+      "loop": true,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "attack",
+      "skin": "default",
+      "duration": 1.7999999523162842,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "vorax_attack",
+      "skin": "default",
+      "duration": 1.7999999523162842,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "vorax_idle",
+      "skin": "default",
+      "duration": 6,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "wake",
+      "skin": "default",
+      "duration": 0.75,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "gulp",
+      "skin": "default",
+      "duration": 0.6499999761581421,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    },
+    {
+      "rig": "vorax",
+      "animation": "settle",
+      "skin": "default",
+      "duration": 0.6000000238418579,
+      "loop": false,
+      "maxFirstLastVertexDelta": 0
+    }
+  ]
+}

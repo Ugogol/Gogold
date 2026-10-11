@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "skins": {
+    "diamond": {
+      "skin": "diamond",
+      "idle": "idle_diamond",
+      "durationSeconds": 3.8,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "club": {
+      "skin": "club",
+      "idle": "idle_club",
+      "durationSeconds": 4.6,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "heart": {
+      "skin": "heart",
+      "idle": "idle_heart",
+      "durationSeconds": 3.4,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "spade": {
+      "skin": "spade",
+      "idle": "idle_spade",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "seed": {
+      "skin": "seed",
+      "idle": "idle_seed",
+      "durationSeconds": 4.4,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "drop": {
+      "skin": "drop",
+      "idle": "idle_drop",
+      "durationSeconds": 3.6,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "berry": {
+      "skin": "berry",
+      "idle": "idle_berry",
+      "durationSeconds": 4.0,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "shell": {
+      "skin": "shell",
+      "idle": "idle_shell",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "orchid": {
+      "skin": "orchid",
+      "idle": "idle_orchid",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "moth": {
+      "skin": "moth",
+      "idle": "idle_moth",
+      "durationSeconds": 3.2,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "combius": {
+      "skin": "combius",
+      "idle": "idle_combius",
+      "durationSeconds": 4.6,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "beetle": {
+      "skin": "beetle",
+      "idle": "idle_beetle",
+      "durationSeconds": 4.0,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "pod": {
+      "skin": "pod",
+      "idle": "idle_pod",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "cocoon": {
+      "skin": "cocoon",
+      "idle": "idle_cocoon",
+      "durationSeconds": 5.2,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "bloom": {
+      "skin": "bloom",
+      "idle": "idle_bloom",
+      "durationSeconds": 4.2,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "firefly": {
+      "skin": "firefly",
+      "idle": "idle_firefly",
+      "durationSeconds": 3.4,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "wild": {
+      "skin": "wild",
+      "idle": "idle_wild",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    }
+  },
+  "commonAnimations": {
+    "land": 0.4,
+    "win": 0.55,
+    "win_loop": 2,
+    "hover": 2.4,
+    "appear": 0.45,
+    "clear": 0.34,
+    "anticipation": 1.8
+  },
+  "logicalCanvas": 384,
+  "drawnNumbers": "Wild letters remain stationary in idle; live multipliers are separate text.",
+  "loopPolicy": "Use idle_<skin>, win_loop, hover or anticipation with loop=true. Clear is a terminal one-shot."
+}

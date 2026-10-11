@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "coordinateUnits": "cell sizes for travel, local Spine units for deformation",
+  "symbolRig": {
+    "path": "runtime/spine/symbols/symbols.json",
+    "atlas": "runtime/spine/symbols/symbols.atlas",
+    "skins": [
+      "diamond",
+      "club",
+      "heart",
+      "spade",
+      "seed",
+      "drop",
+      "berry",
+      "shell",
+      "orchid",
+      "moth",
+      "combius",
+      "beetle",
+      "pod",
+      "cocoon",
+      "bloom",
+      "firefly",
+      "wild"
+    ],
+    "animations": {
+      "idle": {
+        "loop": true,
+        "duration": 2.4
+      },
+      "land": {
+        "loop": false,
+        "duration": 0.34
+      },
+      "win": {
+        "loop": false,
+        "duration": 0.42
+      },
+      "clear": {
+        "loop": false,
+        "duration": 0.3
+      },
+      "appear": {
+        "loop": false,
+        "duration": 0.42
+      }
+    }
+  },
+  "voraxRig": {
+    "path": "runtime/spine/vorax/vorax.json",
+    "atlas": "runtime/spine/vorax/vorax-attack.atlas",
+    "animations": {
+      "vorax_idle": {
+        "loop": true,
+        "duration": 3
+      },
+      "vorax_attack": {
+        "loop": false,
+        "duration": 1.8
+      }
+    },
+    "events": {
+      "attack_peak": 0.72,
+      "return_to_idle": 1.55
+    },
+    "limitations": "Whole-body weighted mesh. No independent jaw, eyelids or tongue."
+  },
+  "recipes": {
+    "cluster": {
+      "steps": [
+        "frame per supplied cell",
+        "symbol win",
+        "amount supplied by backend"
+      ],
+      "durationMs": 650
+    },
+    "cascade": {
+      "steps": [
+        "clear supplied cells",
+        "particles",
+        "move supplied from/to",
+        "land"
+      ],
+      "durationMs": 1000
+    },
+    "charge": {
+      "steps": [
+        "open each supplied bud index",
+        "crossfade",
+        "pollen"
+      ],
+      "durationMs": 440
+    },
+    "split": {
+      "steps": [
+        "source wind-up",
+        "spawn Wild for each supplied target",
+        "appear"
+      ],
+      "durationMs": 800
+    },
+    "root": {
+      "steps": [
+        "trail through supplied cells",
+        "replace with supplied symbol",
+        "land"
+      ],
+      "durationMs": 1100
+    },
+    "rage": {
+      "steps": [
+        "character wind-up",
+        "board shake",
+        "frame each supplied target"
+      ],
+      "durationMs": 900
+    },
+    "bite": {
+      "steps": [
+        "vorax_attack",
+        "attack_peak target feedback",
+        "value update from outcome"
+      ],
+      "durationMs": 1800
+    },
+    "bonus": {
+      "steps": [
+        "blank panel",
+        "live title/count/total",
+        "pollen"
+      ],
+      "durationMs": 1000
+    }
+  },
+  "timingModes": {
+    "normal": 1,
+    "turbo": 0.45,
+    "instant": 0
+  },
+  "skip": "Apply the supplied final state; clear transient effects.",
+  "ownership": "Outcome, win, targets, multipliers and board are supplied by Claude. This pack never computes them."
+}

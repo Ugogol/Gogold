@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Real Pixi BitmapFont/BitmapText and presenter instantiated with CPU texture dimensions; no GPU pixel render.",
+  "checks": [
+    "Official Pixi XML parser accepts 226 glyphs",
+    "Native BitmapText fits formatted amounts at three viewport widths",
+    "White tint preserves the painted font",
+    "Instant/reduced presentation starts no count loop",
+    "Hide and destroy remove owned nodes and ticker"
+  ]
+}

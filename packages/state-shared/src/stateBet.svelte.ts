@@ -11,6 +11,9 @@ export const stateBet = $state({
 	betAmount: 1,
 	wageredBetAmount: 1,
 	betToResume: null as BetToResume,
+	// [DIVERGENCE GOGOLD] Round du replay, gardé pour le rejouer (règle Engine #173) :
+	// `betToResume` est vidé dès qu'il est joué.
+	replayBet: null as BetToResume,
 	activeBetModeKey: 'BASE' as BetModeKey,
 	winBookEventAmount: 0,
 	autoSpinsLoss: 0,

@@ -18,12 +18,12 @@ contrat. Node >= 22, aucune dépendance.
 
 ```powershell
 node tooling/debug/sync-math-books.mjs `
-    --math-game math/games/0_0_plant_vs_wild `
-    --config    apps/plant-vs-wild/src/dev/mathBooks.config.json `
-    --out       apps/plant-vs-wild/src/dev/generated-books
+    --math-game math/games/0_0_bite_bloom `
+    --config    apps/bite-bloom/src/dev/mathBooks.config.json `
+    --out       apps/bite-bloom/src/dev/generated-books
 ```
 
-Raccourci : `pnpm --filter=plant-vs-wild run sync:math-books`.
+Raccourci : `pnpm --filter=bite-bloom run sync:math-books`.
 
 ### Entrées
 

@@ -15,7 +15,8 @@ export const i18nDerived = {
 	menu: () => stateI18nDerived.translate('MENU'),
 	turbo: () => stateI18nDerived.translate('TURBO'),
 	autoSpin: () => stateI18nDerived.translate('AUTO SPIN'),
-	payTable: () => stateI18nDerived.translate('PAYTABLE'),
+	// [DIVERGENCE GOGOLD] « pay » est réservé en mode social (règle Engine #77).
+	payTable: () => (stateUrlDerived.social() ? 'WIN TABLE' : stateI18nDerived.translate('PAYTABLE')),
 	info: () => stateI18nDerived.translate('INFO'),
 	settings: () => stateI18nDerived.translate('SETTINGS'),
 	soundOn: () => stateI18nDerived.translate('SOUND ON'),

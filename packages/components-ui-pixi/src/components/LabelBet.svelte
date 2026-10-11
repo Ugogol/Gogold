@@ -25,5 +25,6 @@
 </script>
 
 <Container eventMode="static" cursor={disabled ? 'not-allowed' : 'pointer'} onpointerup={onpress}>
-	<UiLabel tiled {label} {value} stacked={props.stacked} />
+	<!-- [DIVERGENCE GOGOLD] clé d'habillage propre à ce montant — voir `UiLabel`. -->
+	<UiLabel tiled {label} {value} stacked={props.stacked} skinKey="ticker_bet" />
 </Container>

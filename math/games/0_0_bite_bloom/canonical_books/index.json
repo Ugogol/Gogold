@@ -1,0 +1,275 @@
+{
+ "gameId": "0_0_bite_bloom",
+ "books": [
+  {
+   "name": "v5-wincap",
+   "events": 158,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "v5-freegame-mega",
+   "events": 110,
+   "payoutMultiplier": 56250
+  },
+  {
+   "name": "v5-freegame-high",
+   "events": 84,
+   "payoutMultiplier": 16170
+  },
+  {
+   "name": "v5-freegame-medium-long",
+   "events": 87,
+   "payoutMultiplier": 2060
+  },
+  {
+   "name": "v5-freegame-medium",
+   "events": 66,
+   "payoutMultiplier": 2040
+  },
+  {
+   "name": "v5-freegame-low",
+   "events": 51,
+   "payoutMultiplier": 80
+  },
+  {
+   "name": "v5-zero",
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "v5-basegame",
+   "events": 9,
+   "payoutMultiplier": 80
+  },
+  {
+   "name": "v10-wincap",
+   "events": 110,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "v10-freegame-mega",
+   "events": 95,
+   "payoutMultiplier": 61770
+  },
+  {
+   "name": "v10-freegame-high",
+   "events": 80,
+   "payoutMultiplier": 11070
+  },
+  {
+   "name": "v10-freegame-medium-long",
+   "events": 109,
+   "payoutMultiplier": 8170
+  },
+  {
+   "name": "v10-freegame-medium",
+   "events": 67,
+   "payoutMultiplier": 2040
+  },
+  {
+   "name": "v10-freegame-low",
+   "events": 67,
+   "payoutMultiplier": 710
+  },
+  {
+   "name": "v10-zero",
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "v10-basegame",
+   "events": 9,
+   "payoutMultiplier": 80
+  },
+  {
+   "name": "math-base-no-win",
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "math-simple-cluster",
+   "events": 9,
+   "payoutMultiplier": 80
+  },
+  {
+   "name": "math-wild-connection",
+   "events": 15,
+   "payoutMultiplier": 150
+  },
+  {
+   "name": "math-multi-cascade",
+   "events": 24,
+   "payoutMultiplier": 470
+  },
+  {
+   "name": "math-multipliers",
+   "events": 15,
+   "payoutMultiplier": 120
+  },
+  {
+   "name": "math-bonus-trigger",
+   "events": 120,
+   "payoutMultiplier": 12840
+  },
+  {
+   "name": "math-super-bonus",
+   "events": 74,
+   "payoutMultiplier": 860
+  },
+  {
+   "name": "math-free-spins",
+   "events": 85,
+   "payoutMultiplier": 1220
+  },
+  {
+   "name": "math-retrigger",
+   "events": 149,
+   "payoutMultiplier": 67520
+  },
+  {
+   "name": "math-rage",
+   "events": 85,
+   "payoutMultiplier": 1220
+  },
+  {
+   "name": "math-snake",
+   "events": 79,
+   "payoutMultiplier": 1360
+  },
+  {
+   "name": "math-split",
+   "events": 97,
+   "payoutMultiplier": 1850
+  },
+  {
+   "name": "v11-wincap",
+   "events": 110,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "v11-freegame-mega",
+   "events": 96,
+   "payoutMultiplier": 61770
+  },
+  {
+   "name": "v11-freegame-high",
+   "events": 80,
+   "payoutMultiplier": 11070
+  },
+  {
+   "name": "v11-freegame-medium-long",
+   "events": 109,
+   "payoutMultiplier": 8170
+  },
+  {
+   "name": "v11-freegame-medium",
+   "events": 67,
+   "payoutMultiplier": 2040
+  },
+  {
+   "name": "v11-freegame-low",
+   "events": 67,
+   "payoutMultiplier": 270
+  },
+  {
+   "name": "v11-zero",
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "v11-basegame",
+   "events": 9,
+   "payoutMultiplier": 80
+  },
+  {
+   "name": "v12-wincap",
+   "events": 64,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "v12-freegame-mega",
+   "events": 96,
+   "payoutMultiplier": 61770
+  },
+  {
+   "name": "v12-freegame-high",
+   "events": 80,
+   "payoutMultiplier": 11070
+  },
+  {
+   "name": "v12-freegame-medium-long",
+   "events": 109,
+   "payoutMultiplier": 8170
+  },
+  {
+   "name": "v12-freegame-medium",
+   "events": 67,
+   "payoutMultiplier": 2040
+  },
+  {
+   "name": "v12-freegame-low",
+   "events": 67,
+   "payoutMultiplier": 270
+  },
+  {
+   "name": "v12-zero",
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "v12-basegame",
+   "events": 9,
+   "payoutMultiplier": 80
+  },
+  {
+   "name": "buy-wincap",
+   "events": 66,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "buy-mega",
+   "events": 97,
+   "payoutMultiplier": 89370
+  },
+  {
+   "name": "buy-high",
+   "events": 79,
+   "payoutMultiplier": 14910
+  },
+  {
+   "name": "buy-medium",
+   "events": 67,
+   "payoutMultiplier": 2090
+  },
+  {
+   "name": "buy-low",
+   "events": 67,
+   "payoutMultiplier": 540
+  },
+  {
+   "name": "superbuy-wincap",
+   "events": 66,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "superbuy-mega",
+   "events": 89,
+   "payoutMultiplier": 53470
+  },
+  {
+   "name": "superbuy-high",
+   "events": 75,
+   "payoutMultiplier": 12650
+  },
+  {
+   "name": "superbuy-medium",
+   "events": 68,
+   "payoutMultiplier": 2090
+  },
+  {
+   "name": "superbuy-low",
+   "events": 68,
+   "payoutMultiplier": 540
+  }
+ ]
+}

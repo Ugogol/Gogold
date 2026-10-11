@@ -129,7 +129,7 @@ bibliothèque Math complète.
 ### Variante : books canoniques
 
 Un jeu peut préférer une poignée de books **versionnés** et stables plutôt que
-des cas pêchés dans une simulation. C'est le chemin de PLANT VS WILD.
+des cas pêchés dans une simulation. C'est le chemin de BITE BLOOM.
 
 ```text
 MATH
@@ -158,6 +158,36 @@ Les scénarios sont préfixés par leur origine — `MATH · Wild Connection` fa
 contrat déjà validé.
 
 ---
+
+## Vrais spins — BITE BLOOM
+
+Depuis l'audit des spins de test, le panneau de BITE BLOOM ne propose plus
+que de **vrais books** : des spins tirés des fichiers de publication du Math
+(`library/publish_files/books_<mode>.jsonl.zst`), copiés sans modification par
+`tooling/debug/pick-real-books.py`.
+
+```powershell
+pnpm --filter=bite-bloom run sync:real-books   # après chaque simulation Math
+```
+
+| Sortie | Rôle |
+| --- | --- |
+| `src/dev/real-books/<scénario>.json` | un book par situation, choisi par critères déclaratifs (`realBooks.config.json`) |
+| `src/dev/real-books/pool-base.json`, `pool-buy.json` | petits échantillons (graine fixe) pour NEXT SPIN et le pilote local |
+
+Les books MOCK écrits à la main et les books canoniques forcés restent la
+référence de Storybook, mais ne sont plus jouables ici : forcés, ils
+déclenchaient le Bonus avec 0 à 3 charges, ce qu'aucun joueur ne peut vivre.
+
+### Pilote de pari local — ⚠️ écart aux règles du panneau
+
+En `?book=true`, `src/dev/LocalBetDriver.svelte` répond aux boutons de l'UI
+Stake (spin, auto, Bonus Buy) en rejouant ces vrais books. Pour cela il **pose
+un solde fictif** et **écrit `stateXstate.value`** — deux choses que
+`.claude/rules/debug.md` interdit au panneau. Écart demandé (« boutons
+fonctionnels » en local) et limité au développement : chargé à la demande,
+absent du build, jamais monté avec `EnableGameActor`. Le vrai chemin reste la
+machine de pari Stake contre un RGS, sans `?book=true`.
 
 ## Opening the panel
 

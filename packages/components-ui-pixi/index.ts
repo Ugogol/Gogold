@@ -5,5 +5,7 @@ import messagesMap from './src/i18n/messagesMap';
 import { i18nDerived } from './src/i18n/i18nDerived';
 
 export * from './src/types';
+// [DIVERGENCE GOGOLD] habillage de l'UI par le jeu — voir src/skin.ts.
+export { setContextUiSkin, type UiSkin, type UiSkinPart } from './src/skin';
 
 export { messagesMap, i18nDerived, UI, UiGameName };

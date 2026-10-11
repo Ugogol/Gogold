@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
+	import type { BuyBonusContent } from '../types';
+
 	import ModalError from './ModalError.svelte';
 	import ModalBetMenu from './ModalBetMenu.svelte';
 	import ModalBuyBonus from './ModalBuyBonus.svelte';
@@ -13,6 +15,19 @@
 
 	type Props = {
 		version: Snippet;
+		/**
+		 * [DIVERGENCE GOGOLD] Règles et table de gains propres au jeu. Le SDK n'y
+		 * met qu'un texte à remplacer (« ADD YOUR GAME RULES ») ; sans ces props,
+		 * il reste affiché comme avant.
+		 */
+		gameRules?: Snippet;
+		payTable?: Snippet;
+		/**
+		 * [DIVERGENCE GOGOLD] Contenu de la modale d'achat propre au jeu. La
+		 * popup, la confirmation et le pari restent ceux du SDK : le snippet
+		 * reçoit les modes achetables et `select`, qui ouvre la confirmation.
+		 */
+		buyBonus?: Snippet<[BuyBonusContent]>;
 	};
 
 	const props: Props = $props();
@@ -20,14 +35,14 @@
 
 <ModalError />
 <ModalBetMenu />
-<ModalBuyBonus />
+<ModalBuyBonus content={props.buyBonus} />
 <ModalBuyBonusConfirm />
 <ModalAutoSpin />
 <ModalAutoSpinMessage />
-<ModalPayTable>
+<ModalPayTable content={props.payTable}>
 	{@render props.version()}
 </ModalPayTable>
-<ModalGameRules>
+<ModalGameRules content={props.gameRules}>
 	{@render props.version()}
 </ModalGameRules>
 <ModalSettings />

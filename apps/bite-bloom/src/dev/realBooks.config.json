@@ -1,0 +1,312 @@
+{
+	"_comment": [
+		"Spins de test du Debug Panel et stock du pilote de pari local — DEV uniquement.",
+		"Tous sont de VRAIS books des fichiers de publication Math, choisis par",
+		"tooling/debug/pick-real-books.py. Aucun n'est écrit ni retouché à la main.",
+		"Régénérer après chaque simulation : pnpm --filter=bite-bloom run sync:real-books"
+	],
+	"scenarios": [
+		{
+			"name": "base-no-win",
+			"label": "Base — sans gain",
+			"mode": "base",
+			"criteria": [
+				"0"
+			],
+			"payout": [
+				0,
+				0
+			],
+			"lacks": [
+				"wildFeature"
+			]
+		},
+		{
+			"name": "base-small-win",
+			"label": "Base — petit gain",
+			"mode": "base",
+			"count": {
+				"tumbleBoard": [
+					1,
+					1
+				]
+			},
+			"lacks": [
+				"wildMove",
+				"freeSpinTrigger"
+			],
+			"payout": [
+				1,
+				500
+			]
+		},
+		{
+			"name": "base-cascades",
+			"label": "Base — cascades en chaîne",
+			"mode": "base",
+			"count": {
+				"tumbleBoard": [
+					4,
+					99
+				]
+			},
+			"lacks": [
+				"freeSpinTrigger"
+			]
+		},
+		{
+			"name": "base-wild-connection",
+			"label": "Base — connexion du Wild",
+			"mode": "base",
+			"count": {
+				"wildMove": [
+					1,
+					2
+				]
+			},
+			"lacks": [
+				"freeSpinTrigger"
+			]
+		},
+		{
+			"name": "base-near-bonus",
+			"label": "Base — Wild à 3 charges",
+			"mode": "base",
+			"fieldMax": [
+				{
+					"type": "wildMove",
+					"field": "charge",
+					"min": 3,
+					"max": 3
+				}
+			],
+			"lacks": [
+				"freeSpinTrigger"
+			]
+		},
+		{
+			"name": "base-multipliers",
+			"label": "Base — gros multiplicateurs",
+			"mode": "base",
+			"fieldMax": [
+				{
+					"type": "updateGrid",
+					"field": "gridMultipliers",
+					"min": 16
+				}
+			],
+			"lacks": [
+				"freeSpinTrigger"
+			]
+		},
+		{
+			"name": "bonus-rage",
+			"label": "Bonus — Rage (pouvoir des Free Spins)",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "wildFeature",
+					"field": "feature",
+					"value": "rage"
+				}
+			],
+			"lacks": [
+				"wincap",
+				"freeSpinRetrigger"
+			]
+		},
+		{
+			"name": "bonus-snake",
+			"label": "Bonus — Wild Surf (pouvoir des Free Spins)",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "wildFeature",
+					"field": "feature",
+					"value": "wildSnake"
+				}
+			],
+			"lacks": [
+				"wincap",
+				"freeSpinRetrigger"
+			]
+		},
+		{
+			"name": "bonus-split",
+			"label": "Bonus — Wild Split (pouvoir des Free Spins)",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "wildFeature",
+					"field": "feature",
+					"value": "wildSplit"
+				}
+			],
+			"lacks": [
+				"wincap",
+				"freeSpinRetrigger"
+			]
+		},
+		{
+			"name": "base-bonus",
+			"label": "Base — Bonus (4 charges, parcours complet)",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "freeSpinTrigger",
+					"field": "super",
+					"value": false
+				}
+			],
+			"lacks": [
+				"freeSpinRetrigger",
+				"wincap"
+			]
+		},
+		{
+			"name": "base-bonus-retrigger",
+			"label": "Base — Bonus avec retrigger",
+			"mode": "base",
+			"has": [
+				"freeSpinRetrigger"
+			],
+			"fieldEquals": [
+				{
+					"type": "freeSpinTrigger",
+					"field": "super",
+					"value": false
+				}
+			],
+			"lacks": [
+				"wincap"
+			]
+		},
+		{
+			"name": "base-super-bonus",
+			"label": "Base — Super Bonus (Super Wild)",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "freeSpinTrigger",
+					"field": "super",
+					"value": true
+				}
+			],
+			"lacks": [
+				"wincap"
+			]
+		},
+		{
+			"name": "base-big-win",
+			"label": "Big Win",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "setWin",
+					"field": "winLevel",
+					"value": 6
+				}
+			]
+		},
+		{
+			"name": "base-mega-win",
+			"label": "Mega Win",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "setWin",
+					"field": "winLevel",
+					"value": 8
+				}
+			]
+		},
+		{
+			"name": "base-epic-win",
+			"label": "Epic Win",
+			"mode": "base",
+			"fieldEquals": [
+				{
+					"type": "setWin",
+					"field": "winLevel",
+					"value": 9
+				}
+			]
+		},
+		{
+			"name": "base-max-win",
+			"label": "Max Win",
+			"mode": "base",
+			"has": [
+				"wincap"
+			]
+		},
+		{
+			"name": "buy-bonus",
+			"label": "Bonus Buy — Bonus",
+			"mode": "bonus",
+			"lacks": [
+				"freeSpinRetrigger",
+				"wincap"
+			],
+			"payout": [
+				2000,
+				20000
+			]
+		},
+		{
+			"name": "buy-retrigger",
+			"label": "Bonus Buy — retrigger",
+			"mode": "bonus",
+			"has": [
+				"freeSpinRetrigger"
+			],
+			"lacks": [
+				"wincap"
+			]
+		},
+		{
+			"name": "buy-max-win",
+			"label": "Bonus Buy — Max Win",
+			"mode": "bonus",
+			"has": [
+				"wincap"
+			]
+		},
+		{
+			"name": "buy-super-bonus",
+			"label": "Super Bonus Buy — Super Bonus",
+			"mode": "super_bonus",
+			"lacks": [
+				"wincap"
+			],
+			"payout": [
+				2000,
+				30000
+			]
+		}
+	],
+	"pools": [
+		{
+			"name": "base",
+			"mode": "base",
+			"criteria": [
+				"0",
+				"basegame"
+			],
+			"sample": 60,
+			"seed": 1
+		},
+		{
+			"name": "buy",
+			"mode": "bonus",
+			"sample": 12,
+			"seed": 2
+		},
+		{
+			"name": "superbuy",
+			"mode": "super_bonus",
+			"sample": 12,
+			"seed": 3
+		}
+	]
+}

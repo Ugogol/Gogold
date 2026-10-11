@@ -29,18 +29,47 @@ export const bookEventAmountToNormalisedAmount = (bookEventAmount: number) => {
 
 export const numberToFloat = (value: number) => Number.parseFloat(`${value}`);
 
+// [DIVERGENCE GOGOLD] Format des montants conforme aux règles Engine :
+// - décimales PROPRES à chaque devise (#219) : le yen n'en a aucune (« ¥10 »),
+//   elles étaient forcées à 2 ;
+// - un montant non nul plus petit que l'unité de la devise (#273) garde assez de
+//   décimales pour ne pas s'afficher 0.00 ni 0.01 ;
+// - monnaies sociales (#78) : « 10.00 SC », code APRÈS le montant ;
+// - une devise inconnue d'`Intl` ne fait plus planter l'affichage.
+const currencyDigits = (currency: string) => {
+	try {
+		return new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
+	} catch {
+		return 2;
+	}
+};
+
+const fractionDigitsFor = (value: number, digits: number) => {
+	const absolute = Math.abs(value);
+	if (absolute === 0 || absolute >= 10 ** -digits) return digits;
+	// Assez de décimales pour 2 chiffres significatifs, plafonné à 8.
+	return Math.min(8, Math.ceil(-Math.log10(absolute)) + 1);
+};
+
 export const numberToCurrencyString = (value: number) => {
+	const amount = numberToFloat(value);
+
 	if (stateBet.currency in NO_LOCALISATION_CURRENCY_MAP) {
-		return `${NO_LOCALISATION_CURRENCY_MAP[stateBet.currency]} ${numberToFloat(value).toFixed(2)}`;
+		const digits = fractionDigitsFor(amount, 2);
+		return `${amount.toFixed(digits)} ${NO_LOCALISATION_CURRENCY_MAP[stateBet.currency]}`;
 	}
 
-	return stateI18n.i18n.number(value, {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2,
-		style: 'currency',
-		currency: stateBet.currency,
-		// numberingSystem: 'latn',
-	});
+	const digits = currencyDigits(stateBet.currency);
+	try {
+		return stateI18n.i18n.number(amount, {
+			minimumFractionDigits: digits,
+			maximumFractionDigits: fractionDigitsFor(amount, digits),
+			style: 'currency',
+			currency: stateBet.currency,
+		});
+	} catch {
+		return `${amount.toFixed(digits)} ${stateBet.currency}`;
+	}
 };
 
 export const bookEventAmountToCurrencyString = (bookEventAmount: number) => {

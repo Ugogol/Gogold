@@ -1,0 +1,1504 @@
+<?xml version='1.0' encoding='utf-8'?>
+<font>
+  <info face="BiteBloomVictory" size="112" bold="0" italic="0" charset="" unicode="1" stretchH="100" smooth="1" aa="1" padding="10,10,10,10" spacing="6,6" />
+  <common lineHeight="160" base="128" scaleW="1208" scaleH="1784" pages="1" packed="0" />
+  <pages>
+    <page id="0" file="BiteBloomVictory.webp" />
+  </pages>
+  <chars count="226">
+    <char id="32" x="1184" y="1713" width="1" height="1" xoffset="0" yoffset="0" xadvance="32" page="0" chnl="15" />
+    <char id="33" x="4" y="992" width="52" height="104" xoffset="-10" yoffset="39" xadvance="34" page="0" chnl="15" />
+    <char id="34" x="296" y="1423" width="72" height="102" xoffset="-10" yoffset="41" xadvance="54" page="0" chnl="15" />
+    <char id="35" x="628" y="1208" width="113" height="103" xoffset="-10" yoffset="41" xadvance="95" page="0" chnl="15" />
+    <char id="36" x="585" y="293" width="79" height="126" xoffset="-10" yoffset="29" xadvance="61" page="0" chnl="15" />
+    <char id="37" x="209" y="553" width="109" height="106" xoffset="-10" yoffset="39" xadvance="91" page="0" chnl="15" />
+    <char id="38" x="1005" y="664" width="95" height="105" xoffset="-10" yoffset="39" xadvance="77" page="0" chnl="15" />
+    <char id="39" x="372" y="1423" width="54" height="102" xoffset="-10" yoffset="41" xadvance="36" page="0" chnl="15" />
+    <char id="40" x="806" y="424" width="68" height="111" xoffset="-10" yoffset="40" xadvance="50" page="0" chnl="15" />
+    <char id="41" x="878" y="424" width="67" height="111" xoffset="-10" yoffset="40" xadvance="49" page="0" chnl="15" />
+    <char id="42" x="745" y="1208" width="82" height="103" xoffset="-10" yoffset="40" xadvance="64" page="0" chnl="15" />
+    <char id="43" x="4" y="1530" width="87" height="92" xoffset="-10" yoffset="51" xadvance="69" page="0" chnl="15" />
+    <char id="44" x="600" y="1713" width="54" height="55" xoffset="-10" yoffset="100" xadvance="36" page="0" chnl="15" />
+    <char id="45" x="236" y="1713" width="79" height="59" xoffset="-10" yoffset="84" xadvance="61" page="0" chnl="15" />
+    <char id="46" x="820" y="1713" width="46" height="46" xoffset="-10" yoffset="98" xadvance="28" page="0" chnl="15" />
+    <char id="47" x="1067" y="293" width="84" height="125" xoffset="-10" yoffset="30" xadvance="66" page="0" chnl="15" />
+    <char id="48" x="1104" y="664" width="92" height="105" xoffset="-5" yoffset="39" xadvance="82" page="0" chnl="15" />
+    <char id="49" x="831" y="1208" width="65" height="103" xoffset="8" yoffset="40" xadvance="82" page="0" chnl="15" />
+    <char id="50" x="60" y="992" width="79" height="104" xoffset="2" yoffset="39" xadvance="82" page="0" chnl="15" />
+    <char id="51" x="4" y="774" width="79" height="105" xoffset="1" yoffset="39" xadvance="82" page="0" chnl="15" />
+    <char id="52" x="143" y="992" width="87" height="104" xoffset="-2" yoffset="39" xadvance="82" page="0" chnl="15" />
+    <char id="53" x="234" y="992" width="79" height="104" xoffset="2" yoffset="40" xadvance="82" page="0" chnl="15" />
+    <char id="54" x="322" y="553" width="84" height="106" xoffset="-1" yoffset="39" xadvance="82" page="0" chnl="15" />
+    <char id="55" x="900" y="1208" width="76" height="103" xoffset="3" yoffset="41" xadvance="82" page="0" chnl="15" />
+    <char id="56" x="87" y="774" width="84" height="105" xoffset="-1" yoffset="39" xadvance="82" page="0" chnl="15" />
+    <char id="57" x="175" y="774" width="83" height="105" xoffset="-1" yoffset="39" xadvance="82" page="0" chnl="15" />
+    <char id="58" x="115" y="1626" width="51" height="82" xoffset="-10" yoffset="62" xadvance="33" page="0" chnl="15" />
+    <char id="59" x="1121" y="1423" width="51" height="93" xoffset="-10" yoffset="62" xadvance="33" page="0" chnl="15" />
+    <char id="60" x="904" y="1423" width="74" height="96" xoffset="-10" yoffset="47" xadvance="56" page="0" chnl="15" />
+    <char id="61" x="623" y="1626" width="85" height="81" xoffset="-10" yoffset="62" xadvance="67" page="0" chnl="15" />
+    <char id="62" x="982" y="1423" width="70" height="96" xoffset="-10" yoffset="47" xadvance="52" page="0" chnl="15" />
+    <char id="63" x="262" y="774" width="85" height="105" xoffset="-10" yoffset="39" xadvance="67" page="0" chnl="15" />
+    <char id="64" x="949" y="424" width="117" height="110" xoffset="-10" yoffset="43" xadvance="99" page="0" chnl="15" />
+    <char id="65" x="317" y="992" width="93" height="104" xoffset="-10" yoffset="40" xadvance="75" page="0" chnl="15" />
+    <char id="66" x="980" y="1208" width="87" height="103" xoffset="-10" yoffset="40" xadvance="69" page="0" chnl="15" />
+    <char id="67" x="351" y="774" width="83" height="105" xoffset="-10" yoffset="39" xadvance="65" page="0" chnl="15" />
+    <char id="68" x="1071" y="1208" width="89" height="103" xoffset="-10" yoffset="40" xadvance="71" page="0" chnl="15" />
+    <char id="69" x="4" y="1316" width="75" height="103" xoffset="-10" yoffset="40" xadvance="57" page="0" chnl="15" />
+    <char id="70" x="438" y="774" width="73" height="105" xoffset="-10" yoffset="40" xadvance="55" page="0" chnl="15" />
+    <char id="71" x="515" y="774" width="90" height="105" xoffset="-10" yoffset="39" xadvance="72" page="0" chnl="15" />
+    <char id="72" x="83" y="1316" width="92" height="103" xoffset="-10" yoffset="40" xadvance="74" page="0" chnl="15" />
+    <char id="73" x="179" y="1316" width="68" height="103" xoffset="-10" yoffset="40" xadvance="50" page="0" chnl="15" />
+    <char id="74" x="414" y="992" width="72" height="104" xoffset="-10" yoffset="40" xadvance="54" page="0" chnl="15" />
+    <char id="75" x="490" y="992" width="90" height="104" xoffset="-10" yoffset="40" xadvance="71" page="0" chnl="15" />
+    <char id="76" x="584" y="992" width="69" height="104" xoffset="-10" yoffset="39" xadvance="51" page="0" chnl="15" />
+    <char id="77" x="251" y="1316" width="122" height="103" xoffset="-10" yoffset="40" xadvance="104" page="0" chnl="15" />
+    <char id="78" x="377" y="1316" width="93" height="103" xoffset="-10" yoffset="40" xadvance="75" page="0" chnl="15" />
+    <char id="79" x="609" y="774" width="98" height="105" xoffset="-10" yoffset="39" xadvance="80" page="0" chnl="15" />
+    <char id="80" x="657" y="992" width="84" height="104" xoffset="-10" yoffset="40" xadvance="66" page="0" chnl="15" />
+    <char id="81" x="178" y="424" width="99" height="124" xoffset="-10" yoffset="39" xadvance="81" page="0" chnl="15" />
+    <char id="82" x="745" y="992" width="86" height="104" xoffset="-10" yoffset="40" xadvance="68" page="0" chnl="15" />
+    <char id="83" x="410" y="553" width="79" height="106" xoffset="-10" yoffset="39" xadvance="61" page="0" chnl="15" />
+    <char id="84" x="835" y="992" width="76" height="104" xoffset="-10" yoffset="40" xadvance="58" page="0" chnl="15" />
+    <char id="85" x="711" y="774" width="90" height="105" xoffset="-10" yoffset="39" xadvance="72" page="0" chnl="15" />
+    <char id="86" x="915" y="992" width="94" height="104" xoffset="-10" yoffset="40" xadvance="76" page="0" chnl="15" />
+    <char id="87" x="1013" y="992" width="127" height="104" xoffset="-10" yoffset="39" xadvance="109" page="0" chnl="15" />
+    <char id="88" x="4" y="1100" width="97" height="104" xoffset="-10" yoffset="39" xadvance="78" page="0" chnl="15" />
+    <char id="89" x="105" y="1100" width="94" height="104" xoffset="-12" yoffset="39" xadvance="71" page="0" chnl="15" />
+    <char id="90" x="474" y="1316" width="83" height="103" xoffset="-10" yoffset="40" xadvance="65" page="0" chnl="15" />
+    <char id="91" x="490" y="161" width="63" height="127" xoffset="-10" yoffset="29" xadvance="45" page="0" chnl="15" />
+    <char id="92" x="4" y="424" width="86" height="125" xoffset="-10" yoffset="30" xadvance="68" page="0" chnl="15" />
+    <char id="93" x="557" y="161" width="63" height="127" xoffset="-10" yoffset="29" xadvance="45" page="0" chnl="15" />
+    <char id="94" x="561" y="1316" width="97" height="103" xoffset="-10" yoffset="40" xadvance="79" page="0" chnl="15" />
+    <char id="95" x="1065" y="1713" width="91" height="42" xoffset="-10" yoffset="118" xadvance="73" page="0" chnl="15" />
+    <char id="96" x="805" y="774" width="59" height="105" xoffset="-10" yoffset="38" xadvance="41" page="0" chnl="15" />
+    <char id="97" x="466" y="1530" width="78" height="83" xoffset="-10" yoffset="61" xadvance="60" page="0" chnl="15" />
+    <char id="98" x="868" y="774" width="78" height="105" xoffset="-10" yoffset="39" xadvance="60" page="0" chnl="15" />
+    <char id="99" x="548" y="1530" width="67" height="83" xoffset="-10" yoffset="61" xadvance="49" page="0" chnl="15" />
+    <char id="100" x="493" y="553" width="83" height="106" xoffset="-10" yoffset="39" xadvance="65" page="0" chnl="15" />
+    <char id="101" x="619" y="1530" width="74" height="83" xoffset="-10" yoffset="61" xadvance="56" page="0" chnl="15" />
+    <char id="102" x="203" y="1100" width="65" height="104" xoffset="-10" yoffset="39" xadvance="44" page="0" chnl="15" />
+    <char id="103" x="272" y="1100" width="78" height="104" xoffset="-10" yoffset="61" xadvance="60" page="0" chnl="15" />
+    <char id="104" x="950" y="774" width="76" height="105" xoffset="-10" yoffset="39" xadvance="58" page="0" chnl="15" />
+    <char id="105" x="1030" y="774" width="51" height="105" xoffset="-10" yoffset="39" xadvance="33" page="0" chnl="15" />
+    <char id="106" x="668" y="293" width="64" height="126" xoffset="-24" yoffset="39" xadvance="32" page="0" chnl="15" />
+    <char id="107" x="1085" y="774" width="79" height="105" xoffset="-10" yoffset="39" xadvance="61" page="0" chnl="15" />
+    <char id="108" x="662" y="1316" width="50" height="103" xoffset="-10" yoffset="40" xadvance="32" page="0" chnl="15" />
+    <char id="109" x="697" y="1530" width="108" height="83" xoffset="-10" yoffset="61" xadvance="90" page="0" chnl="15" />
+    <char id="110" x="809" y="1530" width="82" height="83" xoffset="-10" yoffset="61" xadvance="64" page="0" chnl="15" />
+    <char id="111" x="895" y="1530" width="77" height="83" xoffset="-10" yoffset="61" xadvance="59" page="0" chnl="15" />
+    <char id="112" x="716" y="1316" width="82" height="103" xoffset="-10" yoffset="61" xadvance="64" page="0" chnl="15" />
+    <char id="113" x="354" y="1100" width="77" height="104" xoffset="-10" yoffset="61" xadvance="59" page="0" chnl="15" />
+    <char id="114" x="976" y="1530" width="64" height="83" xoffset="-10" yoffset="61" xadvance="46" page="0" chnl="15" />
+    <char id="115" x="1044" y="1530" width="70" height="83" xoffset="-10" yoffset="61" xadvance="52" page="0" chnl="15" />
+    <char id="116" x="1056" y="1423" width="61" height="94" xoffset="-10" yoffset="50" xadvance="43" page="0" chnl="15" />
+    <char id="117" x="1118" y="1530" width="81" height="83" xoffset="-10" yoffset="61" xadvance="63" page="0" chnl="15" />
+    <char id="118" x="170" y="1626" width="79" height="82" xoffset="-10" yoffset="61" xadvance="60" page="0" chnl="15" />
+    <char id="119" x="253" y="1626" width="104" height="82" xoffset="-10" yoffset="62" xadvance="86" page="0" chnl="15" />
+    <char id="120" x="361" y="1626" width="82" height="82" xoffset="-10" yoffset="61" xadvance="64" page="0" chnl="15" />
+    <char id="121" x="430" y="1423" width="80" height="102" xoffset="-10" yoffset="61" xadvance="62" page="0" chnl="15" />
+    <char id="122" x="447" y="1626" width="71" height="82" xoffset="-10" yoffset="62" xadvance="53" page="0" chnl="15" />
+    <char id="123" x="98" y="4" width="61" height="144" xoffset="-10" yoffset="23" xadvance="43" page="0" chnl="15" />
+    <char id="124" x="4" y="4" width="90" height="153" xoffset="-10" yoffset="15" xadvance="72" page="0" chnl="15" />
+    <char id="125" x="163" y="4" width="61" height="144" xoffset="-10" yoffset="23" xadvance="43" page="0" chnl="15" />
+    <char id="126" x="4" y="1713" width="71" height="67" xoffset="-10" yoffset="76" xadvance="53" page="0" chnl="15" />
+    <char id="160" x="1189" y="1713" width="1" height="1" xoffset="0" yoffset="0" xadvance="32" page="0" chnl="15" />
+    <char id="161" x="802" y="1316" width="52" height="103" xoffset="-10" yoffset="62" xadvance="34" page="0" chnl="15" />
+    <char id="162" x="1070" y="424" width="79" height="108" xoffset="-10" yoffset="37" xadvance="61" page="0" chnl="15" />
+    <char id="163" x="4" y="883" width="75" height="105" xoffset="-10" yoffset="39" xadvance="57" page="0" chnl="15" />
+    <char id="164" x="95" y="1530" width="102" height="92" xoffset="-10" yoffset="51" xadvance="84" page="0" chnl="15" />
+    <char id="165" x="580" y="553" width="95" height="106" xoffset="-11" yoffset="39" xadvance="76" page="0" chnl="15" />
+    <char id="166" x="228" y="4" width="66" height="133" xoffset="-10" yoffset="35" xadvance="48" page="0" chnl="15" />
+    <char id="167" x="771" y="4" width="89" height="128" xoffset="-10" yoffset="39" xadvance="71" page="0" chnl="15" />
+    <char id="168" x="858" y="1316" width="71" height="103" xoffset="-10" yoffset="40" xadvance="53" page="0" chnl="15" />
+    <char id="169" x="4" y="553" width="98" height="107" xoffset="-10" yoffset="36" xadvance="80" page="0" chnl="15" />
+    <char id="170" x="933" y="1316" width="77" height="103" xoffset="-10" yoffset="40" xadvance="59" page="0" chnl="15" />
+    <char id="171" x="712" y="1626" width="107" height="80" xoffset="-10" yoffset="63" xadvance="89" page="0" chnl="15" />
+    <char id="172" x="143" y="1713" width="89" height="63" xoffset="-10" yoffset="80" xadvance="71" page="0" chnl="15" />
+    <char id="173" x="1160" y="1713" width="20" height="25" xoffset="-10" yoffset="118" xadvance="2" page="0" chnl="15" />
+    <char id="174" x="106" y="553" width="99" height="107" xoffset="-10" yoffset="36" xadvance="81" page="0" chnl="15" />
+    <char id="176" x="514" y="1423" width="63" height="102" xoffset="-10" yoffset="41" xadvance="45" page="0" chnl="15" />
+    <char id="177" x="813" y="1423" width="87" height="97" xoffset="-10" yoffset="46" xadvance="69" page="0" chnl="15" />
+    <char id="178" x="1014" y="1316" width="59" height="103" xoffset="-10" yoffset="40" xadvance="41" page="0" chnl="15" />
+    <char id="179" x="1077" y="1316" width="54" height="103" xoffset="-10" yoffset="40" xadvance="36" page="0" chnl="15" />
+    <char id="180" x="83" y="883" width="60" height="105" xoffset="-10" yoffset="38" xadvance="42" page="0" chnl="15" />
+    <char id="181" x="581" y="1423" width="84" height="102" xoffset="-10" yoffset="62" xadvance="66" page="0" chnl="15" />
+    <char id="182" x="147" y="883" width="107" height="105" xoffset="-10" yoffset="40" xadvance="89" page="0" chnl="15" />
+    <char id="183" x="1135" y="1626" width="55" height="70" xoffset="-10" yoffset="73" xadvance="37" page="0" chnl="15" />
+    <char id="184" x="870" y="1713" width="65" height="46" xoffset="-10" yoffset="116" xadvance="47" page="0" chnl="15" />
+    <char id="185" x="1135" y="1316" width="52" height="103" xoffset="-10" yoffset="40" xadvance="34" page="0" chnl="15" />
+    <char id="186" x="4" y="1423" width="61" height="103" xoffset="-10" yoffset="40" xadvance="43" page="0" chnl="15" />
+    <char id="187" x="903" y="1626" width="102" height="79" xoffset="-10" yoffset="64" xadvance="84" page="0" chnl="15" />
+    <char id="188" x="258" y="883" width="114" height="105" xoffset="-10" yoffset="40" xadvance="96" page="0" chnl="15" />
+    <char id="189" x="435" y="1100" width="115" height="104" xoffset="-10" yoffset="40" xadvance="97" page="0" chnl="15" />
+    <char id="190" x="376" y="883" width="117" height="105" xoffset="-10" yoffset="40" xadvance="99" page="0" chnl="15" />
+    <char id="191" x="679" y="553" width="85" height="106" xoffset="-10" yoffset="60" xadvance="67" page="0" chnl="15" />
+    <char id="192" x="382" y="4" width="93" height="129" xoffset="-10" yoffset="16" xadvance="75" page="0" chnl="15" />
+    <char id="193" x="479" y="4" width="93" height="129" xoffset="-10" yoffset="16" xadvance="75" page="0" chnl="15" />
+    <char id="194" x="576" y="4" width="93" height="129" xoffset="-10" yoffset="16" xadvance="75" page="0" chnl="15" />
+    <char id="195" x="864" y="4" width="93" height="128" xoffset="-10" yoffset="17" xadvance="75" page="0" chnl="15" />
+    <char id="196" x="624" y="161" width="93" height="127" xoffset="-10" yoffset="18" xadvance="75" page="0" chnl="15" />
+    <char id="197" x="961" y="4" width="93" height="128" xoffset="-10" yoffset="17" xadvance="75" page="0" chnl="15" />
+    <char id="198" x="554" y="1100" width="123" height="104" xoffset="-10" yoffset="40" xadvance="105" page="0" chnl="15" />
+    <char id="199" x="281" y="424" width="81" height="124" xoffset="-10" yoffset="39" xadvance="63" page="0" chnl="15" />
+    <char id="200" x="721" y="161" width="75" height="127" xoffset="-10" yoffset="16" xadvance="57" page="0" chnl="15" />
+    <char id="201" x="800" y="161" width="75" height="127" xoffset="-10" yoffset="16" xadvance="57" page="0" chnl="15" />
+    <char id="202" x="879" y="161" width="75" height="127" xoffset="-10" yoffset="16" xadvance="57" page="0" chnl="15" />
+    <char id="203" x="736" y="293" width="75" height="126" xoffset="-10" yoffset="17" xadvance="57" page="0" chnl="15" />
+    <char id="204" x="958" y="161" width="68" height="127" xoffset="-10" yoffset="16" xadvance="50" page="0" chnl="15" />
+    <char id="205" x="1030" y="161" width="68" height="127" xoffset="-10" yoffset="16" xadvance="50" page="0" chnl="15" />
+    <char id="206" x="1102" y="161" width="68" height="127" xoffset="-10" yoffset="16" xadvance="50" page="0" chnl="15" />
+    <char id="207" x="815" y="293" width="68" height="126" xoffset="-10" yoffset="17" xadvance="50" page="0" chnl="15" />
+    <char id="208" x="69" y="1423" width="90" height="103" xoffset="-11" yoffset="40" xadvance="71" page="0" chnl="15" />
+    <char id="209" x="4" y="293" width="94" height="127" xoffset="-10" yoffset="17" xadvance="76" page="0" chnl="15" />
+    <char id="210" x="1058" y="4" width="98" height="128" xoffset="-10" yoffset="16" xadvance="80" page="0" chnl="15" />
+    <char id="211" x="4" y="161" width="98" height="128" xoffset="-10" yoffset="16" xadvance="80" page="0" chnl="15" />
+    <char id="212" x="106" y="161" width="98" height="128" xoffset="-10" yoffset="16" xadvance="80" page="0" chnl="15" />
+    <char id="213" x="102" y="293" width="98" height="127" xoffset="-10" yoffset="17" xadvance="80" page="0" chnl="15" />
+    <char id="214" x="204" y="293" width="98" height="127" xoffset="-10" yoffset="17" xadvance="80" page="0" chnl="15" />
+    <char id="215" x="374" y="1530" width="88" height="86" xoffset="-10" yoffset="57" xadvance="70" page="0" chnl="15" />
+    <char id="216" x="450" y="424" width="98" height="122" xoffset="-10" yoffset="30" xadvance="80" page="0" chnl="15" />
+    <char id="217" x="208" y="161" width="90" height="128" xoffset="-10" yoffset="16" xadvance="72" page="0" chnl="15" />
+    <char id="218" x="302" y="161" width="90" height="128" xoffset="-10" yoffset="16" xadvance="72" page="0" chnl="15" />
+    <char id="219" x="396" y="161" width="90" height="128" xoffset="-10" yoffset="16" xadvance="72" page="0" chnl="15" />
+    <char id="220" x="306" y="293" width="90" height="127" xoffset="-10" yoffset="17" xadvance="72" page="0" chnl="15" />
+    <char id="221" x="673" y="4" width="94" height="129" xoffset="-12" yoffset="16" xadvance="71" page="0" chnl="15" />
+    <char id="222" x="768" y="553" width="87" height="106" xoffset="-10" yoffset="39" xadvance="69" page="0" chnl="15" />
+    <char id="223" x="552" y="424" width="95" height="122" xoffset="-10" yoffset="39" xadvance="77" page="0" chnl="15" />
+    <char id="224" x="859" y="553" width="78" height="106" xoffset="-10" yoffset="39" xadvance="60" page="0" chnl="15" />
+    <char id="225" x="941" y="553" width="78" height="106" xoffset="-10" yoffset="39" xadvance="60" page="0" chnl="15" />
+    <char id="226" x="1023" y="553" width="78" height="106" xoffset="-10" yoffset="38" xadvance="60" page="0" chnl="15" />
+    <char id="227" x="497" y="883" width="78" height="105" xoffset="-10" yoffset="39" xadvance="60" page="0" chnl="15" />
+    <char id="228" x="681" y="1100" width="78" height="104" xoffset="-10" yoffset="40" xadvance="60" page="0" chnl="15" />
+    <char id="229" x="579" y="883" width="78" height="105" xoffset="-10" yoffset="39" xadvance="60" page="0" chnl="15" />
+    <char id="230" x="522" y="1626" width="97" height="82" xoffset="-10" yoffset="62" xadvance="79" page="0" chnl="15" />
+    <char id="231" x="669" y="1423" width="67" height="102" xoffset="-10" yoffset="61" xadvance="49" page="0" chnl="15" />
+    <char id="232" x="1105" y="553" width="74" height="106" xoffset="-10" yoffset="39" xadvance="56" page="0" chnl="15" />
+    <char id="233" x="4" y="664" width="74" height="106" xoffset="-10" yoffset="39" xadvance="56" page="0" chnl="15" />
+    <char id="234" x="82" y="664" width="74" height="106" xoffset="-10" yoffset="38" xadvance="56" page="0" chnl="15" />
+    <char id="235" x="763" y="1100" width="74" height="104" xoffset="-10" yoffset="40" xadvance="56" page="0" chnl="15" />
+    <char id="236" x="841" y="1100" width="50" height="104" xoffset="-10" yoffset="39" xadvance="32" page="0" chnl="15" />
+    <char id="237" x="895" y="1100" width="50" height="104" xoffset="-10" yoffset="39" xadvance="32" page="0" chnl="15" />
+    <char id="238" x="661" y="883" width="58" height="105" xoffset="-14" yoffset="38" xadvance="32" page="0" chnl="15" />
+    <char id="239" x="163" y="1423" width="62" height="103" xoffset="-16" yoffset="40" xadvance="32" page="0" chnl="15" />
+    <char id="240" x="160" y="664" width="84" height="106" xoffset="-10" yoffset="39" xadvance="66" page="0" chnl="15" />
+    <char id="241" x="723" y="883" width="82" height="105" xoffset="-10" yoffset="39" xadvance="64" page="0" chnl="15" />
+    <char id="242" x="248" y="664" width="77" height="106" xoffset="-10" yoffset="39" xadvance="59" page="0" chnl="15" />
+    <char id="243" x="329" y="664" width="77" height="106" xoffset="-10" yoffset="39" xadvance="59" page="0" chnl="15" />
+    <char id="244" x="410" y="664" width="77" height="106" xoffset="-10" yoffset="38" xadvance="59" page="0" chnl="15" />
+    <char id="245" x="809" y="883" width="77" height="105" xoffset="-10" yoffset="39" xadvance="59" page="0" chnl="15" />
+    <char id="246" x="949" y="1100" width="77" height="104" xoffset="-10" yoffset="40" xadvance="59" page="0" chnl="15" />
+    <char id="247" x="201" y="1530" width="88" height="92" xoffset="-10" yoffset="51" xadvance="70" page="0" chnl="15" />
+    <char id="248" x="293" y="1530" width="77" height="92" xoffset="-10" yoffset="55" xadvance="59" page="0" chnl="15" />
+    <char id="249" x="491" y="664" width="81" height="106" xoffset="-10" yoffset="39" xadvance="63" page="0" chnl="15" />
+    <char id="250" x="576" y="664" width="81" height="106" xoffset="-10" yoffset="39" xadvance="63" page="0" chnl="15" />
+    <char id="251" x="661" y="664" width="81" height="106" xoffset="-10" yoffset="38" xadvance="63" page="0" chnl="15" />
+    <char id="252" x="1030" y="1100" width="81" height="104" xoffset="-10" yoffset="40" xadvance="63" page="0" chnl="15" />
+    <char id="253" x="94" y="424" width="80" height="125" xoffset="-10" yoffset="39" xadvance="62" page="0" chnl="15" />
+    <char id="254" x="887" y="293" width="90" height="126" xoffset="-10" yoffset="39" xadvance="72" page="0" chnl="15" />
+    <char id="255" x="366" y="424" width="80" height="123" xoffset="-10" yoffset="40" xadvance="61" page="0" chnl="15" />
+    <char id="305" x="1009" y="1626" width="48" height="79" xoffset="-10" yoffset="64" xadvance="30" page="0" chnl="15" />
+    <char id="321" x="890" y="883" width="73" height="105" xoffset="-10" yoffset="39" xadvance="55" page="0" chnl="15" />
+    <char id="322" x="229" y="1423" width="63" height="103" xoffset="-10" yoffset="40" xadvance="45" page="0" chnl="15" />
+    <char id="338" x="746" y="664" width="118" height="106" xoffset="-10" yoffset="39" xadvance="100" page="0" chnl="15" />
+    <char id="339" x="4" y="1626" width="107" height="83" xoffset="-10" yoffset="61" xadvance="89" page="0" chnl="15" />
+    <char id="352" x="298" y="4" width="80" height="130" xoffset="-10" yoffset="15" xadvance="62" page="0" chnl="15" />
+    <char id="353" x="967" y="883" width="70" height="105" xoffset="-10" yoffset="39" xadvance="52" page="0" chnl="15" />
+    <char id="376" x="400" y="293" width="94" height="127" xoffset="-12" yoffset="18" xadvance="71" page="0" chnl="15" />
+    <char id="381" x="498" y="293" width="83" height="127" xoffset="-10" yoffset="16" xadvance="65" page="0" chnl="15" />
+    <char id="382" x="1115" y="1100" width="71" height="104" xoffset="-10" yoffset="39" xadvance="53" page="0" chnl="15" />
+    <char id="402" x="981" y="293" width="82" height="126" xoffset="-20" yoffset="39" xadvance="49" page="0" chnl="15" />
+    <char id="710" x="1041" y="883" width="74" height="105" xoffset="-10" yoffset="38" xadvance="56" page="0" chnl="15" />
+    <char id="711" x="4" y="1208" width="74" height="104" xoffset="-10" yoffset="39" xadvance="56" page="0" chnl="15" />
+    <char id="730" x="82" y="1208" width="64" height="104" xoffset="-10" yoffset="39" xadvance="46" page="0" chnl="15" />
+    <char id="732" x="150" y="1208" width="69" height="104" xoffset="-10" yoffset="39" xadvance="51" page="0" chnl="15" />
+    <char id="8201" x="1194" y="1713" width="1" height="1" xoffset="0" yoffset="0" xadvance="24" page="0" chnl="15" />
+    <char id="8211" x="319" y="1713" width="73" height="59" xoffset="-10" yoffset="84" xadvance="55" page="0" chnl="15" />
+    <char id="8212" x="396" y="1713" width="108" height="59" xoffset="-10" yoffset="84" xadvance="90" page="0" chnl="15" />
+    <char id="8216" x="223" y="1208" width="58" height="104" xoffset="-10" yoffset="39" xadvance="40" page="0" chnl="15" />
+    <char id="8217" x="285" y="1208" width="55" height="104" xoffset="-10" yoffset="39" xadvance="37" page="0" chnl="15" />
+    <char id="8218" x="658" y="1713" width="61" height="55" xoffset="-10" yoffset="100" xadvance="43" page="0" chnl="15" />
+    <char id="8220" x="344" y="1208" width="83" height="104" xoffset="-10" yoffset="39" xadvance="65" page="0" chnl="15" />
+    <char id="8221" x="431" y="1208" width="79" height="104" xoffset="-10" yoffset="39" xadvance="61" page="0" chnl="15" />
+    <char id="8222" x="723" y="1713" width="93" height="55" xoffset="-10" yoffset="100" xadvance="75" page="0" chnl="15" />
+    <char id="8224" x="651" y="424" width="73" height="117" xoffset="-10" yoffset="36" xadvance="55" page="0" chnl="15" />
+    <char id="8225" x="728" y="424" width="74" height="116" xoffset="-10" yoffset="36" xadvance="56" page="0" chnl="15" />
+    <char id="8226" x="79" y="1713" width="60" height="65" xoffset="-10" yoffset="78" xadvance="42" page="0" chnl="15" />
+    <char id="8230" x="939" y="1713" width="122" height="46" xoffset="-10" yoffset="98" xadvance="104" page="0" chnl="15" />
+    <char id="8239" x="1199" y="1713" width="1" height="1" xoffset="0" yoffset="0" xadvance="24" page="0" chnl="15" />
+    <char id="8240" x="868" y="664" width="133" height="106" xoffset="-10" yoffset="39" xadvance="115" page="0" chnl="15" />
+    <char id="8249" x="823" y="1626" width="76" height="80" xoffset="-10" yoffset="63" xadvance="58" page="0" chnl="15" />
+    <char id="8250" x="1061" y="1626" width="70" height="79" xoffset="-10" yoffset="64" xadvance="52" page="0" chnl="15" />
+    <char id="8260" x="740" y="1423" width="69" height="102" xoffset="-19" yoffset="41" xadvance="37" page="0" chnl="15" />
+    <char id="8364" x="1119" y="883" width="84" height="105" xoffset="-10" yoffset="39" xadvance="66" page="0" chnl="15" />
+    <char id="8482" x="514" y="1208" width="110" height="104" xoffset="-10" yoffset="39" xadvance="92" page="0" chnl="15" />
+    <char id="8722" x="508" y="1713" width="88" height="59" xoffset="-10" yoffset="84" xadvance="70" page="0" chnl="15" />
+  </chars>
+  <kernings count="1266">
+    <kerning first="48" second="66" amount="-8" />
+    <kerning first="48" second="67" amount="-4" />
+    <kerning first="48" second="68" amount="-7" />
+    <kerning first="48" second="69" amount="-7" />
+    <kerning first="48" second="70" amount="-6" />
+    <kerning first="48" second="71" amount="-4" />
+    <kerning first="48" second="72" amount="-7" />
+    <kerning first="48" second="75" amount="-7" />
+    <kerning first="48" second="76" amount="-5" />
+    <kerning first="48" second="77" amount="-6" />
+    <kerning first="48" second="78" amount="-7" />
+    <kerning first="48" second="79" amount="-4" />
+    <kerning first="48" second="80" amount="-6" />
+    <kerning first="48" second="81" amount="-4" />
+    <kerning first="48" second="82" amount="-7" />
+    <kerning first="48" second="83" amount="-4" />
+    <kerning first="48" second="85" amount="-4" />
+    <kerning first="48" second="90" amount="-5" />
+    <kerning first="48" second="98" amount="-7" />
+    <kerning first="48" second="99" amount="-4" />
+    <kerning first="48" second="100" amount="-4" />
+    <kerning first="48" second="101" amount="-4" />
+    <kerning first="48" second="103" amount="-4" />
+    <kerning first="48" second="104" amount="-6" />
+    <kerning first="48" second="105" amount="-6" />
+    <kerning first="48" second="107" amount="-6" />
+    <kerning first="48" second="108" amount="-6" />
+    <kerning first="48" second="111" amount="-4" />
+    <kerning first="48" second="113" amount="-4" />
+    <kerning first="48" second="117" amount="-5" />
+    <kerning first="48" second="122" amount="-4" />
+    <kerning first="48" second="44" amount="-7" />
+    <kerning first="48" second="58" amount="-7" />
+    <kerning first="48" second="33" amount="-6" />
+    <kerning first="48" second="63" amount="-8" />
+    <kerning first="48" second="41" amount="-11" />
+    <kerning first="48" second="40" amount="-12" />
+    <kerning first="48" second="37" amount="-5" />
+    <kerning first="48" second="36" amount="-5" />
+    <kerning first="48" second="43" amount="-5" />
+    <kerning first="48" second="45" amount="-5" />
+    <kerning first="48" second="215" amount="-12" />
+    <kerning first="49" second="65" amount="-17" />
+    <kerning first="49" second="66" amount="-23" />
+    <kerning first="49" second="67" amount="-19" />
+    <kerning first="49" second="68" amount="-22" />
+    <kerning first="49" second="69" amount="-22" />
+    <kerning first="49" second="70" amount="-21" />
+    <kerning first="49" second="71" amount="-19" />
+    <kerning first="49" second="72" amount="-22" />
+    <kerning first="49" second="73" amount="-18" />
+    <kerning first="49" second="74" amount="-17" />
+    <kerning first="49" second="75" amount="-22" />
+    <kerning first="49" second="76" amount="-20" />
+    <kerning first="49" second="77" amount="-21" />
+    <kerning first="49" second="78" amount="-22" />
+    <kerning first="49" second="79" amount="-19" />
+    <kerning first="49" second="80" amount="-21" />
+    <kerning first="49" second="81" amount="-19" />
+    <kerning first="49" second="82" amount="-22" />
+    <kerning first="49" second="83" amount="-19" />
+    <kerning first="49" second="84" amount="-17" />
+    <kerning first="49" second="85" amount="-19" />
+    <kerning first="49" second="86" amount="-17" />
+    <kerning first="49" second="87" amount="-18" />
+    <kerning first="49" second="88" amount="-18" />
+    <kerning first="49" second="89" amount="-15" />
+    <kerning first="49" second="90" amount="-20" />
+    <kerning first="49" second="97" amount="-18" />
+    <kerning first="49" second="98" amount="-22" />
+    <kerning first="49" second="99" amount="-19" />
+    <kerning first="49" second="100" amount="-19" />
+    <kerning first="49" second="101" amount="-19" />
+    <kerning first="49" second="102" amount="-18" />
+    <kerning first="49" second="103" amount="-19" />
+    <kerning first="49" second="104" amount="-21" />
+    <kerning first="49" second="105" amount="-21" />
+    <kerning first="49" second="107" amount="-21" />
+    <kerning first="49" second="108" amount="-21" />
+    <kerning first="49" second="109" amount="-18" />
+    <kerning first="49" second="110" amount="-18" />
+    <kerning first="49" second="111" amount="-19" />
+    <kerning first="49" second="112" amount="-18" />
+    <kerning first="49" second="113" amount="-19" />
+    <kerning first="49" second="114" amount="-18" />
+    <kerning first="49" second="115" amount="-18" />
+    <kerning first="49" second="116" amount="-18" />
+    <kerning first="49" second="117" amount="-20" />
+    <kerning first="49" second="118" amount="-16" />
+    <kerning first="49" second="119" amount="-17" />
+    <kerning first="49" second="120" amount="-17" />
+    <kerning first="49" second="121" amount="-17" />
+    <kerning first="49" second="122" amount="-19" />
+    <kerning first="49" second="46" amount="-18" />
+    <kerning first="49" second="44" amount="-22" />
+    <kerning first="49" second="58" amount="-22" />
+    <kerning first="49" second="59" amount="-18" />
+    <kerning first="49" second="33" amount="-21" />
+    <kerning first="49" second="63" amount="-23" />
+    <kerning first="49" second="41" amount="-26" />
+    <kerning first="49" second="40" amount="-27" />
+    <kerning first="49" second="37" amount="-20" />
+    <kerning first="49" second="36" amount="-20" />
+    <kerning first="49" second="43" amount="-20" />
+    <kerning first="49" second="45" amount="-20" />
+    <kerning first="49" second="215" amount="-27" />
+    <kerning first="49" second="47" amount="-16" />
+    <kerning first="50" second="65" amount="-8" />
+    <kerning first="50" second="66" amount="-14" />
+    <kerning first="50" second="67" amount="-10" />
+    <kerning first="50" second="68" amount="-13" />
+    <kerning first="50" second="69" amount="-13" />
+    <kerning first="50" second="70" amount="-12" />
+    <kerning first="50" second="71" amount="-10" />
+    <kerning first="50" second="72" amount="-13" />
+    <kerning first="50" second="73" amount="-9" />
+    <kerning first="50" second="74" amount="-8" />
+    <kerning first="50" second="75" amount="-13" />
+    <kerning first="50" second="76" amount="-11" />
+    <kerning first="50" second="77" amount="-12" />
+    <kerning first="50" second="78" amount="-13" />
+    <kerning first="50" second="79" amount="-10" />
+    <kerning first="50" second="80" amount="-12" />
+    <kerning first="50" second="81" amount="-10" />
+    <kerning first="50" second="82" amount="-13" />
+    <kerning first="50" second="83" amount="-10" />
+    <kerning first="50" second="84" amount="-8" />
+    <kerning first="50" second="85" amount="-10" />
+    <kerning first="50" second="86" amount="-8" />
+    <kerning first="50" second="87" amount="-9" />
+    <kerning first="50" second="88" amount="-9" />
+    <kerning first="50" second="89" amount="-6" />
+    <kerning first="50" second="90" amount="-11" />
+    <kerning first="50" second="97" amount="-9" />
+    <kerning first="50" second="98" amount="-13" />
+    <kerning first="50" second="99" amount="-10" />
+    <kerning first="50" second="100" amount="-10" />
+    <kerning first="50" second="101" amount="-10" />
+    <kerning first="50" second="102" amount="-9" />
+    <kerning first="50" second="103" amount="-10" />
+    <kerning first="50" second="104" amount="-12" />
+    <kerning first="50" second="105" amount="-12" />
+    <kerning first="50" second="107" amount="-12" />
+    <kerning first="50" second="108" amount="-12" />
+    <kerning first="50" second="109" amount="-9" />
+    <kerning first="50" second="110" amount="-9" />
+    <kerning first="50" second="111" amount="-10" />
+    <kerning first="50" second="112" amount="-9" />
+    <kerning first="50" second="113" amount="-10" />
+    <kerning first="50" second="114" amount="-9" />
+    <kerning first="50" second="115" amount="-9" />
+    <kerning first="50" second="116" amount="-9" />
+    <kerning first="50" second="117" amount="-11" />
+    <kerning first="50" second="118" amount="-7" />
+    <kerning first="50" second="119" amount="-8" />
+    <kerning first="50" second="120" amount="-8" />
+    <kerning first="50" second="121" amount="-8" />
+    <kerning first="50" second="122" amount="-10" />
+    <kerning first="50" second="46" amount="-9" />
+    <kerning first="50" second="44" amount="-13" />
+    <kerning first="50" second="58" amount="-13" />
+    <kerning first="50" second="59" amount="-9" />
+    <kerning first="50" second="33" amount="-12" />
+    <kerning first="50" second="63" amount="-14" />
+    <kerning first="50" second="41" amount="-17" />
+    <kerning first="50" second="40" amount="-18" />
+    <kerning first="50" second="37" amount="-11" />
+    <kerning first="50" second="36" amount="-11" />
+    <kerning first="50" second="43" amount="-11" />
+    <kerning first="50" second="45" amount="-11" />
+    <kerning first="50" second="215" amount="-18" />
+    <kerning first="50" second="47" amount="-7" />
+    <kerning first="51" second="65" amount="-9" />
+    <kerning first="51" second="66" amount="-15" />
+    <kerning first="51" second="67" amount="-11" />
+    <kerning first="51" second="68" amount="-14" />
+    <kerning first="51" second="69" amount="-14" />
+    <kerning first="51" second="70" amount="-13" />
+    <kerning first="51" second="71" amount="-11" />
+    <kerning first="51" second="72" amount="-14" />
+    <kerning first="51" second="73" amount="-10" />
+    <kerning first="51" second="74" amount="-9" />
+    <kerning first="51" second="75" amount="-14" />
+    <kerning first="51" second="76" amount="-12" />
+    <kerning first="51" second="77" amount="-13" />
+    <kerning first="51" second="78" amount="-14" />
+    <kerning first="51" second="79" amount="-11" />
+    <kerning first="51" second="80" amount="-13" />
+    <kerning first="51" second="81" amount="-11" />
+    <kerning first="51" second="82" amount="-14" />
+    <kerning first="51" second="83" amount="-11" />
+    <kerning first="51" second="84" amount="-9" />
+    <kerning first="51" second="85" amount="-11" />
+    <kerning first="51" second="86" amount="-9" />
+    <kerning first="51" second="87" amount="-10" />
+    <kerning first="51" second="88" amount="-10" />
+    <kerning first="51" second="89" amount="-7" />
+    <kerning first="51" second="90" amount="-12" />
+    <kerning first="51" second="97" amount="-10" />
+    <kerning first="51" second="98" amount="-14" />
+    <kerning first="51" second="99" amount="-11" />
+    <kerning first="51" second="100" amount="-11" />
+    <kerning first="51" second="101" amount="-11" />
+    <kerning first="51" second="102" amount="-10" />
+    <kerning first="51" second="103" amount="-11" />
+    <kerning first="51" second="104" amount="-13" />
+    <kerning first="51" second="105" amount="-13" />
+    <kerning first="51" second="107" amount="-13" />
+    <kerning first="51" second="108" amount="-13" />
+    <kerning first="51" second="109" amount="-10" />
+    <kerning first="51" second="110" amount="-10" />
+    <kerning first="51" second="111" amount="-11" />
+    <kerning first="51" second="112" amount="-10" />
+    <kerning first="51" second="113" amount="-11" />
+    <kerning first="51" second="114" amount="-10" />
+    <kerning first="51" second="115" amount="-10" />
+    <kerning first="51" second="116" amount="-10" />
+    <kerning first="51" second="117" amount="-12" />
+    <kerning first="51" second="118" amount="-8" />
+    <kerning first="51" second="119" amount="-9" />
+    <kerning first="51" second="120" amount="-9" />
+    <kerning first="51" second="121" amount="-9" />
+    <kerning first="51" second="122" amount="-11" />
+    <kerning first="51" second="46" amount="-10" />
+    <kerning first="51" second="44" amount="-14" />
+    <kerning first="51" second="58" amount="-14" />
+    <kerning first="51" second="59" amount="-10" />
+    <kerning first="51" second="33" amount="-13" />
+    <kerning first="51" second="63" amount="-15" />
+    <kerning first="51" second="41" amount="-18" />
+    <kerning first="51" second="40" amount="-19" />
+    <kerning first="51" second="37" amount="-12" />
+    <kerning first="51" second="36" amount="-12" />
+    <kerning first="51" second="43" amount="-12" />
+    <kerning first="51" second="45" amount="-12" />
+    <kerning first="51" second="215" amount="-19" />
+    <kerning first="51" second="47" amount="-8" />
+    <kerning first="52" second="65" amount="-5" />
+    <kerning first="52" second="66" amount="-11" />
+    <kerning first="52" second="67" amount="-7" />
+    <kerning first="52" second="68" amount="-10" />
+    <kerning first="52" second="69" amount="-10" />
+    <kerning first="52" second="70" amount="-9" />
+    <kerning first="52" second="71" amount="-7" />
+    <kerning first="52" second="72" amount="-10" />
+    <kerning first="52" second="73" amount="-6" />
+    <kerning first="52" second="74" amount="-5" />
+    <kerning first="52" second="75" amount="-10" />
+    <kerning first="52" second="76" amount="-8" />
+    <kerning first="52" second="77" amount="-9" />
+    <kerning first="52" second="78" amount="-10" />
+    <kerning first="52" second="79" amount="-7" />
+    <kerning first="52" second="80" amount="-9" />
+    <kerning first="52" second="81" amount="-7" />
+    <kerning first="52" second="82" amount="-10" />
+    <kerning first="52" second="83" amount="-7" />
+    <kerning first="52" second="84" amount="-5" />
+    <kerning first="52" second="85" amount="-7" />
+    <kerning first="52" second="86" amount="-5" />
+    <kerning first="52" second="87" amount="-6" />
+    <kerning first="52" second="88" amount="-6" />
+    <kerning first="52" second="90" amount="-8" />
+    <kerning first="52" second="97" amount="-6" />
+    <kerning first="52" second="98" amount="-10" />
+    <kerning first="52" second="99" amount="-7" />
+    <kerning first="52" second="100" amount="-7" />
+    <kerning first="52" second="101" amount="-7" />
+    <kerning first="52" second="102" amount="-6" />
+    <kerning first="52" second="103" amount="-7" />
+    <kerning first="52" second="104" amount="-9" />
+    <kerning first="52" second="105" amount="-9" />
+    <kerning first="52" second="107" amount="-9" />
+    <kerning first="52" second="108" amount="-9" />
+    <kerning first="52" second="109" amount="-6" />
+    <kerning first="52" second="110" amount="-6" />
+    <kerning first="52" second="111" amount="-7" />
+    <kerning first="52" second="112" amount="-6" />
+    <kerning first="52" second="113" amount="-7" />
+    <kerning first="52" second="114" amount="-6" />
+    <kerning first="52" second="115" amount="-6" />
+    <kerning first="52" second="116" amount="-6" />
+    <kerning first="52" second="117" amount="-8" />
+    <kerning first="52" second="118" amount="-4" />
+    <kerning first="52" second="119" amount="-5" />
+    <kerning first="52" second="120" amount="-5" />
+    <kerning first="52" second="121" amount="-5" />
+    <kerning first="52" second="122" amount="-7" />
+    <kerning first="52" second="46" amount="-6" />
+    <kerning first="52" second="44" amount="-10" />
+    <kerning first="52" second="58" amount="-10" />
+    <kerning first="52" second="59" amount="-6" />
+    <kerning first="52" second="33" amount="-9" />
+    <kerning first="52" second="63" amount="-11" />
+    <kerning first="52" second="41" amount="-14" />
+    <kerning first="52" second="40" amount="-15" />
+    <kerning first="52" second="37" amount="-8" />
+    <kerning first="52" second="36" amount="-8" />
+    <kerning first="52" second="43" amount="-8" />
+    <kerning first="52" second="45" amount="-8" />
+    <kerning first="52" second="215" amount="-15" />
+    <kerning first="52" second="47" amount="-4" />
+    <kerning first="53" second="65" amount="-10" />
+    <kerning first="53" second="66" amount="-16" />
+    <kerning first="53" second="67" amount="-12" />
+    <kerning first="53" second="68" amount="-15" />
+    <kerning first="53" second="69" amount="-15" />
+    <kerning first="53" second="70" amount="-14" />
+    <kerning first="53" second="71" amount="-12" />
+    <kerning first="53" second="72" amount="-15" />
+    <kerning first="53" second="73" amount="-11" />
+    <kerning first="53" second="74" amount="-10" />
+    <kerning first="53" second="75" amount="-15" />
+    <kerning first="53" second="76" amount="-13" />
+    <kerning first="53" second="77" amount="-14" />
+    <kerning first="53" second="78" amount="-15" />
+    <kerning first="53" second="79" amount="-12" />
+    <kerning first="53" second="80" amount="-14" />
+    <kerning first="53" second="81" amount="-12" />
+    <kerning first="53" second="82" amount="-15" />
+    <kerning first="53" second="83" amount="-12" />
+    <kerning first="53" second="84" amount="-10" />
+    <kerning first="53" second="85" amount="-12" />
+    <kerning first="53" second="86" amount="-10" />
+    <kerning first="53" second="87" amount="-11" />
+    <kerning first="53" second="88" amount="-11" />
+    <kerning first="53" second="89" amount="-8" />
+    <kerning first="53" second="90" amount="-13" />
+    <kerning first="53" second="97" amount="-11" />
+    <kerning first="53" second="98" amount="-15" />
+    <kerning first="53" second="99" amount="-12" />
+    <kerning first="53" second="100" amount="-12" />
+    <kerning first="53" second="101" amount="-12" />
+    <kerning first="53" second="102" amount="-11" />
+    <kerning first="53" second="103" amount="-12" />
+    <kerning first="53" second="104" amount="-14" />
+    <kerning first="53" second="105" amount="-14" />
+    <kerning first="53" second="107" amount="-14" />
+    <kerning first="53" second="108" amount="-14" />
+    <kerning first="53" second="109" amount="-11" />
+    <kerning first="53" second="110" amount="-11" />
+    <kerning first="53" second="111" amount="-12" />
+    <kerning first="53" second="112" amount="-11" />
+    <kerning first="53" second="113" amount="-12" />
+    <kerning first="53" second="114" amount="-11" />
+    <kerning first="53" second="115" amount="-11" />
+    <kerning first="53" second="116" amount="-11" />
+    <kerning first="53" second="117" amount="-13" />
+    <kerning first="53" second="118" amount="-9" />
+    <kerning first="53" second="119" amount="-10" />
+    <kerning first="53" second="120" amount="-10" />
+    <kerning first="53" second="121" amount="-10" />
+    <kerning first="53" second="122" amount="-12" />
+    <kerning first="53" second="46" amount="-11" />
+    <kerning first="53" second="44" amount="-15" />
+    <kerning first="53" second="58" amount="-15" />
+    <kerning first="53" second="59" amount="-11" />
+    <kerning first="53" second="33" amount="-14" />
+    <kerning first="53" second="63" amount="-16" />
+    <kerning first="53" second="41" amount="-19" />
+    <kerning first="53" second="40" amount="-20" />
+    <kerning first="53" second="37" amount="-13" />
+    <kerning first="53" second="36" amount="-13" />
+    <kerning first="53" second="43" amount="-13" />
+    <kerning first="53" second="45" amount="-13" />
+    <kerning first="53" second="215" amount="-20" />
+    <kerning first="53" second="47" amount="-9" />
+    <kerning first="54" second="65" amount="-6" />
+    <kerning first="54" second="66" amount="-12" />
+    <kerning first="54" second="67" amount="-8" />
+    <kerning first="54" second="68" amount="-11" />
+    <kerning first="54" second="69" amount="-11" />
+    <kerning first="54" second="70" amount="-10" />
+    <kerning first="54" second="71" amount="-8" />
+    <kerning first="54" second="72" amount="-11" />
+    <kerning first="54" second="73" amount="-7" />
+    <kerning first="54" second="74" amount="-6" />
+    <kerning first="54" second="75" amount="-11" />
+    <kerning first="54" second="76" amount="-9" />
+    <kerning first="54" second="77" amount="-10" />
+    <kerning first="54" second="78" amount="-11" />
+    <kerning first="54" second="79" amount="-8" />
+    <kerning first="54" second="80" amount="-10" />
+    <kerning first="54" second="81" amount="-8" />
+    <kerning first="54" second="82" amount="-11" />
+    <kerning first="54" second="83" amount="-8" />
+    <kerning first="54" second="84" amount="-6" />
+    <kerning first="54" second="85" amount="-8" />
+    <kerning first="54" second="86" amount="-6" />
+    <kerning first="54" second="87" amount="-7" />
+    <kerning first="54" second="88" amount="-7" />
+    <kerning first="54" second="89" amount="-4" />
+    <kerning first="54" second="90" amount="-9" />
+    <kerning first="54" second="97" amount="-7" />
+    <kerning first="54" second="98" amount="-11" />
+    <kerning first="54" second="99" amount="-8" />
+    <kerning first="54" second="100" amount="-8" />
+    <kerning first="54" second="101" amount="-8" />
+    <kerning first="54" second="102" amount="-7" />
+    <kerning first="54" second="103" amount="-8" />
+    <kerning first="54" second="104" amount="-10" />
+    <kerning first="54" second="105" amount="-10" />
+    <kerning first="54" second="107" amount="-10" />
+    <kerning first="54" second="108" amount="-10" />
+    <kerning first="54" second="109" amount="-7" />
+    <kerning first="54" second="110" amount="-7" />
+    <kerning first="54" second="111" amount="-8" />
+    <kerning first="54" second="112" amount="-7" />
+    <kerning first="54" second="113" amount="-8" />
+    <kerning first="54" second="114" amount="-7" />
+    <kerning first="54" second="115" amount="-7" />
+    <kerning first="54" second="116" amount="-7" />
+    <kerning first="54" second="117" amount="-9" />
+    <kerning first="54" second="118" amount="-5" />
+    <kerning first="54" second="119" amount="-6" />
+    <kerning first="54" second="120" amount="-6" />
+    <kerning first="54" second="121" amount="-6" />
+    <kerning first="54" second="122" amount="-8" />
+    <kerning first="54" second="46" amount="-7" />
+    <kerning first="54" second="44" amount="-11" />
+    <kerning first="54" second="58" amount="-11" />
+    <kerning first="54" second="59" amount="-7" />
+    <kerning first="54" second="33" amount="-10" />
+    <kerning first="54" second="63" amount="-12" />
+    <kerning first="54" second="41" amount="-15" />
+    <kerning first="54" second="40" amount="-16" />
+    <kerning first="54" second="37" amount="-9" />
+    <kerning first="54" second="36" amount="-9" />
+    <kerning first="54" second="43" amount="-9" />
+    <kerning first="54" second="45" amount="-9" />
+    <kerning first="54" second="215" amount="-16" />
+    <kerning first="54" second="47" amount="-5" />
+    <kerning first="55" second="65" amount="-7" />
+    <kerning first="55" second="66" amount="-13" />
+    <kerning first="55" second="67" amount="-9" />
+    <kerning first="55" second="68" amount="-12" />
+    <kerning first="55" second="69" amount="-12" />
+    <kerning first="55" second="70" amount="-11" />
+    <kerning first="55" second="71" amount="-9" />
+    <kerning first="55" second="72" amount="-12" />
+    <kerning first="55" second="73" amount="-8" />
+    <kerning first="55" second="74" amount="-7" />
+    <kerning first="55" second="75" amount="-12" />
+    <kerning first="55" second="76" amount="-10" />
+    <kerning first="55" second="77" amount="-11" />
+    <kerning first="55" second="78" amount="-12" />
+    <kerning first="55" second="79" amount="-9" />
+    <kerning first="55" second="80" amount="-11" />
+    <kerning first="55" second="81" amount="-9" />
+    <kerning first="55" second="82" amount="-12" />
+    <kerning first="55" second="83" amount="-9" />
+    <kerning first="55" second="84" amount="-7" />
+    <kerning first="55" second="85" amount="-9" />
+    <kerning first="55" second="86" amount="-7" />
+    <kerning first="55" second="87" amount="-8" />
+    <kerning first="55" second="88" amount="-8" />
+    <kerning first="55" second="89" amount="-5" />
+    <kerning first="55" second="90" amount="-10" />
+    <kerning first="55" second="97" amount="-8" />
+    <kerning first="55" second="98" amount="-12" />
+    <kerning first="55" second="99" amount="-9" />
+    <kerning first="55" second="100" amount="-9" />
+    <kerning first="55" second="101" amount="-9" />
+    <kerning first="55" second="102" amount="-8" />
+    <kerning first="55" second="103" amount="-9" />
+    <kerning first="55" second="104" amount="-11" />
+    <kerning first="55" second="105" amount="-11" />
+    <kerning first="55" second="107" amount="-11" />
+    <kerning first="55" second="108" amount="-11" />
+    <kerning first="55" second="109" amount="-8" />
+    <kerning first="55" second="110" amount="-8" />
+    <kerning first="55" second="111" amount="-9" />
+    <kerning first="55" second="112" amount="-8" />
+    <kerning first="55" second="113" amount="-9" />
+    <kerning first="55" second="114" amount="-8" />
+    <kerning first="55" second="115" amount="-8" />
+    <kerning first="55" second="116" amount="-8" />
+    <kerning first="55" second="117" amount="-10" />
+    <kerning first="55" second="118" amount="-6" />
+    <kerning first="55" second="119" amount="-7" />
+    <kerning first="55" second="120" amount="-7" />
+    <kerning first="55" second="121" amount="-7" />
+    <kerning first="55" second="122" amount="-9" />
+    <kerning first="55" second="46" amount="-8" />
+    <kerning first="55" second="44" amount="-12" />
+    <kerning first="55" second="58" amount="-12" />
+    <kerning first="55" second="59" amount="-8" />
+    <kerning first="55" second="33" amount="-11" />
+    <kerning first="55" second="63" amount="-13" />
+    <kerning first="55" second="41" amount="-16" />
+    <kerning first="55" second="40" amount="-17" />
+    <kerning first="55" second="37" amount="-10" />
+    <kerning first="55" second="36" amount="-10" />
+    <kerning first="55" second="43" amount="-10" />
+    <kerning first="55" second="45" amount="-10" />
+    <kerning first="55" second="215" amount="-17" />
+    <kerning first="55" second="47" amount="-6" />
+    <kerning first="56" second="65" amount="-6" />
+    <kerning first="56" second="66" amount="-12" />
+    <kerning first="56" second="67" amount="-8" />
+    <kerning first="56" second="68" amount="-11" />
+    <kerning first="56" second="69" amount="-11" />
+    <kerning first="56" second="70" amount="-10" />
+    <kerning first="56" second="71" amount="-8" />
+    <kerning first="56" second="72" amount="-11" />
+    <kerning first="56" second="73" amount="-7" />
+    <kerning first="56" second="74" amount="-6" />
+    <kerning first="56" second="75" amount="-11" />
+    <kerning first="56" second="76" amount="-9" />
+    <kerning first="56" second="77" amount="-10" />
+    <kerning first="56" second="78" amount="-11" />
+    <kerning first="56" second="79" amount="-8" />
+    <kerning first="56" second="80" amount="-10" />
+    <kerning first="56" second="81" amount="-8" />
+    <kerning first="56" second="82" amount="-11" />
+    <kerning first="56" second="83" amount="-8" />
+    <kerning first="56" second="84" amount="-6" />
+    <kerning first="56" second="85" amount="-8" />
+    <kerning first="56" second="86" amount="-6" />
+    <kerning first="56" second="87" amount="-7" />
+    <kerning first="56" second="88" amount="-7" />
+    <kerning first="56" second="89" amount="-4" />
+    <kerning first="56" second="90" amount="-9" />
+    <kerning first="56" second="97" amount="-7" />
+    <kerning first="56" second="98" amount="-11" />
+    <kerning first="56" second="99" amount="-8" />
+    <kerning first="56" second="100" amount="-8" />
+    <kerning first="56" second="101" amount="-8" />
+    <kerning first="56" second="102" amount="-7" />
+    <kerning first="56" second="103" amount="-8" />
+    <kerning first="56" second="104" amount="-10" />
+    <kerning first="56" second="105" amount="-10" />
+    <kerning first="56" second="107" amount="-10" />
+    <kerning first="56" second="108" amount="-10" />
+    <kerning first="56" second="109" amount="-7" />
+    <kerning first="56" second="110" amount="-7" />
+    <kerning first="56" second="111" amount="-8" />
+    <kerning first="56" second="112" amount="-7" />
+    <kerning first="56" second="113" amount="-8" />
+    <kerning first="56" second="114" amount="-7" />
+    <kerning first="56" second="115" amount="-7" />
+    <kerning first="56" second="116" amount="-7" />
+    <kerning first="56" second="117" amount="-9" />
+    <kerning first="56" second="118" amount="-5" />
+    <kerning first="56" second="119" amount="-6" />
+    <kerning first="56" second="120" amount="-6" />
+    <kerning first="56" second="121" amount="-6" />
+    <kerning first="56" second="122" amount="-8" />
+    <kerning first="56" second="46" amount="-7" />
+    <kerning first="56" second="44" amount="-11" />
+    <kerning first="56" second="58" amount="-11" />
+    <kerning first="56" second="59" amount="-7" />
+    <kerning first="56" second="33" amount="-10" />
+    <kerning first="56" second="63" amount="-12" />
+    <kerning first="56" second="41" amount="-15" />
+    <kerning first="56" second="40" amount="-16" />
+    <kerning first="56" second="37" amount="-9" />
+    <kerning first="56" second="36" amount="-9" />
+    <kerning first="56" second="43" amount="-9" />
+    <kerning first="56" second="45" amount="-9" />
+    <kerning first="56" second="215" amount="-16" />
+    <kerning first="56" second="47" amount="-5" />
+    <kerning first="57" second="65" amount="-7" />
+    <kerning first="57" second="66" amount="-13" />
+    <kerning first="57" second="67" amount="-9" />
+    <kerning first="57" second="68" amount="-12" />
+    <kerning first="57" second="69" amount="-12" />
+    <kerning first="57" second="70" amount="-11" />
+    <kerning first="57" second="71" amount="-9" />
+    <kerning first="57" second="72" amount="-12" />
+    <kerning first="57" second="73" amount="-8" />
+    <kerning first="57" second="74" amount="-7" />
+    <kerning first="57" second="75" amount="-12" />
+    <kerning first="57" second="76" amount="-10" />
+    <kerning first="57" second="77" amount="-11" />
+    <kerning first="57" second="78" amount="-12" />
+    <kerning first="57" second="79" amount="-9" />
+    <kerning first="57" second="80" amount="-11" />
+    <kerning first="57" second="81" amount="-9" />
+    <kerning first="57" second="82" amount="-12" />
+    <kerning first="57" second="83" amount="-9" />
+    <kerning first="57" second="84" amount="-7" />
+    <kerning first="57" second="85" amount="-9" />
+    <kerning first="57" second="86" amount="-7" />
+    <kerning first="57" second="87" amount="-8" />
+    <kerning first="57" second="88" amount="-8" />
+    <kerning first="57" second="89" amount="-5" />
+    <kerning first="57" second="90" amount="-10" />
+    <kerning first="57" second="97" amount="-8" />
+    <kerning first="57" second="98" amount="-12" />
+    <kerning first="57" second="99" amount="-9" />
+    <kerning first="57" second="100" amount="-9" />
+    <kerning first="57" second="101" amount="-9" />
+    <kerning first="57" second="102" amount="-8" />
+    <kerning first="57" second="103" amount="-9" />
+    <kerning first="57" second="104" amount="-11" />
+    <kerning first="57" second="105" amount="-11" />
+    <kerning first="57" second="107" amount="-11" />
+    <kerning first="57" second="108" amount="-11" />
+    <kerning first="57" second="109" amount="-8" />
+    <kerning first="57" second="110" amount="-8" />
+    <kerning first="57" second="111" amount="-9" />
+    <kerning first="57" second="112" amount="-8" />
+    <kerning first="57" second="113" amount="-9" />
+    <kerning first="57" second="114" amount="-8" />
+    <kerning first="57" second="115" amount="-8" />
+    <kerning first="57" second="116" amount="-8" />
+    <kerning first="57" second="117" amount="-10" />
+    <kerning first="57" second="118" amount="-6" />
+    <kerning first="57" second="119" amount="-7" />
+    <kerning first="57" second="120" amount="-7" />
+    <kerning first="57" second="121" amount="-7" />
+    <kerning first="57" second="122" amount="-9" />
+    <kerning first="57" second="46" amount="-8" />
+    <kerning first="57" second="44" amount="-12" />
+    <kerning first="57" second="58" amount="-12" />
+    <kerning first="57" second="59" amount="-8" />
+    <kerning first="57" second="33" amount="-11" />
+    <kerning first="57" second="63" amount="-13" />
+    <kerning first="57" second="41" amount="-16" />
+    <kerning first="57" second="40" amount="-17" />
+    <kerning first="57" second="37" amount="-10" />
+    <kerning first="57" second="36" amount="-10" />
+    <kerning first="57" second="43" amount="-10" />
+    <kerning first="57" second="45" amount="-10" />
+    <kerning first="57" second="215" amount="-17" />
+    <kerning first="57" second="47" amount="-6" />
+    <kerning first="65" second="48" amount="-4" />
+    <kerning first="65" second="49" amount="-14" />
+    <kerning first="65" second="50" amount="-12" />
+    <kerning first="65" second="51" amount="-8" />
+    <kerning first="65" second="52" amount="-4" />
+    <kerning first="65" second="53" amount="-12" />
+    <kerning first="65" second="54" amount="-8" />
+    <kerning first="65" second="55" amount="-11" />
+    <kerning first="65" second="56" amount="-7" />
+    <kerning first="65" second="57" amount="-8" />
+    <kerning first="66" second="48" amount="-6" />
+    <kerning first="66" second="49" amount="-16" />
+    <kerning first="66" second="50" amount="-14" />
+    <kerning first="66" second="51" amount="-10" />
+    <kerning first="66" second="52" amount="-6" />
+    <kerning first="66" second="53" amount="-14" />
+    <kerning first="66" second="54" amount="-10" />
+    <kerning first="66" second="55" amount="-13" />
+    <kerning first="66" second="56" amount="-9" />
+    <kerning first="66" second="57" amount="-10" />
+    <kerning first="67" second="48" amount="-6" />
+    <kerning first="67" second="49" amount="-16" />
+    <kerning first="67" second="50" amount="-14" />
+    <kerning first="67" second="51" amount="-10" />
+    <kerning first="67" second="52" amount="-6" />
+    <kerning first="67" second="53" amount="-14" />
+    <kerning first="67" second="54" amount="-10" />
+    <kerning first="67" second="55" amount="-13" />
+    <kerning first="67" second="56" amount="-9" />
+    <kerning first="67" second="57" amount="-10" />
+    <kerning first="68" second="48" amount="-6" />
+    <kerning first="68" second="49" amount="-16" />
+    <kerning first="68" second="50" amount="-14" />
+    <kerning first="68" second="51" amount="-10" />
+    <kerning first="68" second="52" amount="-6" />
+    <kerning first="68" second="53" amount="-14" />
+    <kerning first="68" second="54" amount="-10" />
+    <kerning first="68" second="55" amount="-13" />
+    <kerning first="68" second="56" amount="-9" />
+    <kerning first="68" second="57" amount="-10" />
+    <kerning first="69" second="48" amount="-6" />
+    <kerning first="69" second="49" amount="-16" />
+    <kerning first="69" second="50" amount="-14" />
+    <kerning first="69" second="51" amount="-10" />
+    <kerning first="69" second="52" amount="-6" />
+    <kerning first="69" second="53" amount="-14" />
+    <kerning first="69" second="54" amount="-10" />
+    <kerning first="69" second="55" amount="-13" />
+    <kerning first="69" second="56" amount="-9" />
+    <kerning first="69" second="57" amount="-10" />
+    <kerning first="70" second="48" amount="-6" />
+    <kerning first="70" second="49" amount="-16" />
+    <kerning first="70" second="50" amount="-14" />
+    <kerning first="70" second="51" amount="-10" />
+    <kerning first="70" second="52" amount="-6" />
+    <kerning first="70" second="53" amount="-14" />
+    <kerning first="70" second="54" amount="-10" />
+    <kerning first="70" second="55" amount="-13" />
+    <kerning first="70" second="56" amount="-9" />
+    <kerning first="70" second="57" amount="-10" />
+    <kerning first="71" second="48" amount="-9" />
+    <kerning first="71" second="49" amount="-19" />
+    <kerning first="71" second="50" amount="-17" />
+    <kerning first="71" second="51" amount="-13" />
+    <kerning first="71" second="52" amount="-9" />
+    <kerning first="71" second="53" amount="-17" />
+    <kerning first="71" second="54" amount="-13" />
+    <kerning first="71" second="55" amount="-16" />
+    <kerning first="71" second="56" amount="-12" />
+    <kerning first="71" second="57" amount="-13" />
+    <kerning first="72" second="48" amount="-8" />
+    <kerning first="72" second="49" amount="-18" />
+    <kerning first="72" second="50" amount="-16" />
+    <kerning first="72" second="51" amount="-12" />
+    <kerning first="72" second="52" amount="-8" />
+    <kerning first="72" second="53" amount="-16" />
+    <kerning first="72" second="54" amount="-12" />
+    <kerning first="72" second="55" amount="-15" />
+    <kerning first="72" second="56" amount="-11" />
+    <kerning first="72" second="57" amount="-12" />
+    <kerning first="73" second="48" amount="-5" />
+    <kerning first="73" second="49" amount="-15" />
+    <kerning first="73" second="50" amount="-13" />
+    <kerning first="73" second="51" amount="-9" />
+    <kerning first="73" second="52" amount="-5" />
+    <kerning first="73" second="53" amount="-13" />
+    <kerning first="73" second="54" amount="-9" />
+    <kerning first="73" second="55" amount="-12" />
+    <kerning first="73" second="56" amount="-8" />
+    <kerning first="73" second="57" amount="-9" />
+    <kerning first="74" second="48" amount="-7" />
+    <kerning first="74" second="49" amount="-17" />
+    <kerning first="74" second="50" amount="-15" />
+    <kerning first="74" second="51" amount="-11" />
+    <kerning first="74" second="52" amount="-7" />
+    <kerning first="74" second="53" amount="-15" />
+    <kerning first="74" second="54" amount="-11" />
+    <kerning first="74" second="55" amount="-14" />
+    <kerning first="74" second="56" amount="-10" />
+    <kerning first="74" second="57" amount="-11" />
+    <kerning first="75" second="49" amount="-12" />
+    <kerning first="75" second="50" amount="-10" />
+    <kerning first="75" second="51" amount="-6" />
+    <kerning first="75" second="53" amount="-10" />
+    <kerning first="75" second="54" amount="-6" />
+    <kerning first="75" second="55" amount="-9" />
+    <kerning first="75" second="56" amount="-5" />
+    <kerning first="75" second="57" amount="-6" />
+    <kerning first="76" second="48" amount="-5" />
+    <kerning first="76" second="49" amount="-15" />
+    <kerning first="76" second="50" amount="-13" />
+    <kerning first="76" second="51" amount="-9" />
+    <kerning first="76" second="52" amount="-5" />
+    <kerning first="76" second="53" amount="-13" />
+    <kerning first="76" second="54" amount="-9" />
+    <kerning first="76" second="55" amount="-12" />
+    <kerning first="76" second="56" amount="-8" />
+    <kerning first="76" second="57" amount="-9" />
+    <kerning first="77" second="48" amount="-9" />
+    <kerning first="77" second="49" amount="-19" />
+    <kerning first="77" second="50" amount="-17" />
+    <kerning first="77" second="51" amount="-13" />
+    <kerning first="77" second="52" amount="-9" />
+    <kerning first="77" second="53" amount="-17" />
+    <kerning first="77" second="54" amount="-13" />
+    <kerning first="77" second="55" amount="-16" />
+    <kerning first="77" second="56" amount="-12" />
+    <kerning first="77" second="57" amount="-13" />
+    <kerning first="78" second="48" amount="-9" />
+    <kerning first="78" second="49" amount="-19" />
+    <kerning first="78" second="50" amount="-17" />
+    <kerning first="78" second="51" amount="-13" />
+    <kerning first="78" second="52" amount="-9" />
+    <kerning first="78" second="53" amount="-17" />
+    <kerning first="78" second="54" amount="-13" />
+    <kerning first="78" second="55" amount="-16" />
+    <kerning first="78" second="56" amount="-12" />
+    <kerning first="78" second="57" amount="-13" />
+    <kerning first="79" second="48" amount="-7" />
+    <kerning first="79" second="49" amount="-17" />
+    <kerning first="79" second="50" amount="-15" />
+    <kerning first="79" second="51" amount="-11" />
+    <kerning first="79" second="52" amount="-7" />
+    <kerning first="79" second="53" amount="-15" />
+    <kerning first="79" second="54" amount="-11" />
+    <kerning first="79" second="55" amount="-14" />
+    <kerning first="79" second="56" amount="-10" />
+    <kerning first="79" second="57" amount="-11" />
+    <kerning first="80" second="48" amount="-8" />
+    <kerning first="80" second="49" amount="-18" />
+    <kerning first="80" second="50" amount="-16" />
+    <kerning first="80" second="51" amount="-12" />
+    <kerning first="80" second="52" amount="-8" />
+    <kerning first="80" second="53" amount="-16" />
+    <kerning first="80" second="54" amount="-12" />
+    <kerning first="80" second="55" amount="-15" />
+    <kerning first="80" second="56" amount="-11" />
+    <kerning first="80" second="57" amount="-12" />
+    <kerning first="81" second="48" amount="-8" />
+    <kerning first="81" second="49" amount="-18" />
+    <kerning first="81" second="50" amount="-16" />
+    <kerning first="81" second="51" amount="-12" />
+    <kerning first="81" second="52" amount="-8" />
+    <kerning first="81" second="53" amount="-16" />
+    <kerning first="81" second="54" amount="-12" />
+    <kerning first="81" second="55" amount="-15" />
+    <kerning first="81" second="56" amount="-11" />
+    <kerning first="81" second="57" amount="-12" />
+    <kerning first="82" second="48" amount="-4" />
+    <kerning first="82" second="49" amount="-14" />
+    <kerning first="82" second="50" amount="-12" />
+    <kerning first="82" second="51" amount="-8" />
+    <kerning first="82" second="52" amount="-4" />
+    <kerning first="82" second="53" amount="-12" />
+    <kerning first="82" second="54" amount="-8" />
+    <kerning first="82" second="55" amount="-11" />
+    <kerning first="82" second="56" amount="-7" />
+    <kerning first="82" second="57" amount="-8" />
+    <kerning first="83" second="48" amount="-6" />
+    <kerning first="83" second="49" amount="-16" />
+    <kerning first="83" second="50" amount="-14" />
+    <kerning first="83" second="51" amount="-10" />
+    <kerning first="83" second="52" amount="-6" />
+    <kerning first="83" second="53" amount="-14" />
+    <kerning first="83" second="54" amount="-10" />
+    <kerning first="83" second="55" amount="-13" />
+    <kerning first="83" second="56" amount="-9" />
+    <kerning first="83" second="57" amount="-10" />
+    <kerning first="84" second="49" amount="-13" />
+    <kerning first="84" second="50" amount="-11" />
+    <kerning first="84" second="51" amount="-7" />
+    <kerning first="84" second="53" amount="-11" />
+    <kerning first="84" second="54" amount="-7" />
+    <kerning first="84" second="55" amount="-10" />
+    <kerning first="84" second="56" amount="-6" />
+    <kerning first="84" second="57" amount="-7" />
+    <kerning first="85" second="48" amount="-7" />
+    <kerning first="85" second="49" amount="-17" />
+    <kerning first="85" second="50" amount="-15" />
+    <kerning first="85" second="51" amount="-11" />
+    <kerning first="85" second="52" amount="-7" />
+    <kerning first="85" second="53" amount="-15" />
+    <kerning first="85" second="54" amount="-11" />
+    <kerning first="85" second="55" amount="-14" />
+    <kerning first="85" second="56" amount="-10" />
+    <kerning first="85" second="57" amount="-11" />
+    <kerning first="86" second="48" amount="-4" />
+    <kerning first="86" second="49" amount="-14" />
+    <kerning first="86" second="50" amount="-12" />
+    <kerning first="86" second="51" amount="-8" />
+    <kerning first="86" second="52" amount="-4" />
+    <kerning first="86" second="53" amount="-12" />
+    <kerning first="86" second="54" amount="-8" />
+    <kerning first="86" second="55" amount="-11" />
+    <kerning first="86" second="56" amount="-7" />
+    <kerning first="86" second="57" amount="-8" />
+    <kerning first="87" second="48" amount="-5" />
+    <kerning first="87" second="49" amount="-15" />
+    <kerning first="87" second="50" amount="-13" />
+    <kerning first="87" second="51" amount="-9" />
+    <kerning first="87" second="52" amount="-5" />
+    <kerning first="87" second="53" amount="-13" />
+    <kerning first="87" second="54" amount="-9" />
+    <kerning first="87" second="55" amount="-12" />
+    <kerning first="87" second="56" amount="-8" />
+    <kerning first="87" second="57" amount="-9" />
+    <kerning first="88" second="48" amount="-4" />
+    <kerning first="88" second="49" amount="-14" />
+    <kerning first="88" second="50" amount="-12" />
+    <kerning first="88" second="51" amount="-8" />
+    <kerning first="88" second="52" amount="-4" />
+    <kerning first="88" second="53" amount="-12" />
+    <kerning first="88" second="54" amount="-8" />
+    <kerning first="88" second="55" amount="-11" />
+    <kerning first="88" second="56" amount="-7" />
+    <kerning first="88" second="57" amount="-8" />
+    <kerning first="89" second="49" amount="-10" />
+    <kerning first="89" second="50" amount="-8" />
+    <kerning first="89" second="51" amount="-4" />
+    <kerning first="89" second="53" amount="-8" />
+    <kerning first="89" second="54" amount="-4" />
+    <kerning first="89" second="55" amount="-7" />
+    <kerning first="89" second="57" amount="-4" />
+    <kerning first="90" second="48" amount="-6" />
+    <kerning first="90" second="49" amount="-16" />
+    <kerning first="90" second="50" amount="-14" />
+    <kerning first="90" second="51" amount="-10" />
+    <kerning first="90" second="52" amount="-6" />
+    <kerning first="90" second="53" amount="-14" />
+    <kerning first="90" second="54" amount="-10" />
+    <kerning first="90" second="55" amount="-13" />
+    <kerning first="90" second="56" amount="-9" />
+    <kerning first="90" second="57" amount="-10" />
+    <kerning first="97" second="48" amount="-4" />
+    <kerning first="97" second="49" amount="-14" />
+    <kerning first="97" second="50" amount="-12" />
+    <kerning first="97" second="51" amount="-8" />
+    <kerning first="97" second="52" amount="-4" />
+    <kerning first="97" second="53" amount="-12" />
+    <kerning first="97" second="54" amount="-8" />
+    <kerning first="97" second="55" amount="-11" />
+    <kerning first="97" second="56" amount="-7" />
+    <kerning first="97" second="57" amount="-8" />
+    <kerning first="98" second="48" amount="-5" />
+    <kerning first="98" second="49" amount="-15" />
+    <kerning first="98" second="50" amount="-13" />
+    <kerning first="98" second="51" amount="-9" />
+    <kerning first="98" second="52" amount="-5" />
+    <kerning first="98" second="53" amount="-13" />
+    <kerning first="98" second="54" amount="-9" />
+    <kerning first="98" second="55" amount="-12" />
+    <kerning first="98" second="56" amount="-8" />
+    <kerning first="98" second="57" amount="-9" />
+    <kerning first="99" second="49" amount="-13" />
+    <kerning first="99" second="50" amount="-11" />
+    <kerning first="99" second="51" amount="-7" />
+    <kerning first="99" second="53" amount="-11" />
+    <kerning first="99" second="54" amount="-7" />
+    <kerning first="99" second="55" amount="-10" />
+    <kerning first="99" second="56" amount="-6" />
+    <kerning first="99" second="57" amount="-7" />
+    <kerning first="100" second="48" amount="-5" />
+    <kerning first="100" second="49" amount="-15" />
+    <kerning first="100" second="50" amount="-13" />
+    <kerning first="100" second="51" amount="-9" />
+    <kerning first="100" second="52" amount="-5" />
+    <kerning first="100" second="53" amount="-13" />
+    <kerning first="100" second="54" amount="-9" />
+    <kerning first="100" second="55" amount="-12" />
+    <kerning first="100" second="56" amount="-8" />
+    <kerning first="100" second="57" amount="-9" />
+    <kerning first="101" second="48" amount="-5" />
+    <kerning first="101" second="49" amount="-15" />
+    <kerning first="101" second="50" amount="-13" />
+    <kerning first="101" second="51" amount="-9" />
+    <kerning first="101" second="52" amount="-5" />
+    <kerning first="101" second="53" amount="-13" />
+    <kerning first="101" second="54" amount="-9" />
+    <kerning first="101" second="55" amount="-12" />
+    <kerning first="101" second="56" amount="-8" />
+    <kerning first="101" second="57" amount="-9" />
+    <kerning first="102" second="49" amount="-10" />
+    <kerning first="102" second="50" amount="-8" />
+    <kerning first="102" second="51" amount="-4" />
+    <kerning first="102" second="53" amount="-8" />
+    <kerning first="102" second="54" amount="-4" />
+    <kerning first="102" second="55" amount="-7" />
+    <kerning first="102" second="57" amount="-4" />
+    <kerning first="103" second="48" amount="-8" />
+    <kerning first="103" second="49" amount="-18" />
+    <kerning first="103" second="50" amount="-16" />
+    <kerning first="103" second="51" amount="-12" />
+    <kerning first="103" second="52" amount="-8" />
+    <kerning first="103" second="53" amount="-16" />
+    <kerning first="103" second="54" amount="-12" />
+    <kerning first="103" second="55" amount="-15" />
+    <kerning first="103" second="56" amount="-11" />
+    <kerning first="103" second="57" amount="-12" />
+    <kerning first="104" second="48" amount="-7" />
+    <kerning first="104" second="49" amount="-17" />
+    <kerning first="104" second="50" amount="-15" />
+    <kerning first="104" second="51" amount="-11" />
+    <kerning first="104" second="52" amount="-7" />
+    <kerning first="104" second="53" amount="-15" />
+    <kerning first="104" second="54" amount="-11" />
+    <kerning first="104" second="55" amount="-14" />
+    <kerning first="104" second="56" amount="-10" />
+    <kerning first="104" second="57" amount="-11" />
+    <kerning first="105" second="48" amount="-9" />
+    <kerning first="105" second="49" amount="-19" />
+    <kerning first="105" second="50" amount="-17" />
+    <kerning first="105" second="51" amount="-13" />
+    <kerning first="105" second="52" amount="-9" />
+    <kerning first="105" second="53" amount="-17" />
+    <kerning first="105" second="54" amount="-13" />
+    <kerning first="105" second="55" amount="-16" />
+    <kerning first="105" second="56" amount="-12" />
+    <kerning first="105" second="57" amount="-13" />
+    <kerning first="106" second="48" amount="-8" />
+    <kerning first="106" second="49" amount="-18" />
+    <kerning first="106" second="50" amount="-16" />
+    <kerning first="106" second="51" amount="-12" />
+    <kerning first="106" second="52" amount="-8" />
+    <kerning first="106" second="53" amount="-16" />
+    <kerning first="106" second="54" amount="-12" />
+    <kerning first="106" second="55" amount="-15" />
+    <kerning first="106" second="56" amount="-11" />
+    <kerning first="106" second="57" amount="-12" />
+    <kerning first="107" second="49" amount="-13" />
+    <kerning first="107" second="50" amount="-11" />
+    <kerning first="107" second="51" amount="-7" />
+    <kerning first="107" second="53" amount="-11" />
+    <kerning first="107" second="54" amount="-7" />
+    <kerning first="107" second="55" amount="-10" />
+    <kerning first="107" second="56" amount="-6" />
+    <kerning first="107" second="57" amount="-7" />
+    <kerning first="108" second="48" amount="-8" />
+    <kerning first="108" second="49" amount="-18" />
+    <kerning first="108" second="50" amount="-16" />
+    <kerning first="108" second="51" amount="-12" />
+    <kerning first="108" second="52" amount="-8" />
+    <kerning first="108" second="53" amount="-16" />
+    <kerning first="108" second="54" amount="-12" />
+    <kerning first="108" second="55" amount="-15" />
+    <kerning first="108" second="56" amount="-11" />
+    <kerning first="108" second="57" amount="-12" />
+    <kerning first="109" second="48" amount="-7" />
+    <kerning first="109" second="49" amount="-17" />
+    <kerning first="109" second="50" amount="-15" />
+    <kerning first="109" second="51" amount="-11" />
+    <kerning first="109" second="52" amount="-7" />
+    <kerning first="109" second="53" amount="-15" />
+    <kerning first="109" second="54" amount="-11" />
+    <kerning first="109" second="55" amount="-14" />
+    <kerning first="109" second="56" amount="-10" />
+    <kerning first="109" second="57" amount="-11" />
+    <kerning first="110" second="48" amount="-8" />
+    <kerning first="110" second="49" amount="-18" />
+    <kerning first="110" second="50" amount="-16" />
+    <kerning first="110" second="51" amount="-12" />
+    <kerning first="110" second="52" amount="-8" />
+    <kerning first="110" second="53" amount="-16" />
+    <kerning first="110" second="54" amount="-12" />
+    <kerning first="110" second="55" amount="-15" />
+    <kerning first="110" second="56" amount="-11" />
+    <kerning first="110" second="57" amount="-12" />
+    <kerning first="111" second="48" amount="-5" />
+    <kerning first="111" second="49" amount="-15" />
+    <kerning first="111" second="50" amount="-13" />
+    <kerning first="111" second="51" amount="-9" />
+    <kerning first="111" second="52" amount="-5" />
+    <kerning first="111" second="53" amount="-13" />
+    <kerning first="111" second="54" amount="-9" />
+    <kerning first="111" second="55" amount="-12" />
+    <kerning first="111" second="56" amount="-8" />
+    <kerning first="111" second="57" amount="-9" />
+    <kerning first="112" second="48" amount="-6" />
+    <kerning first="112" second="49" amount="-16" />
+    <kerning first="112" second="50" amount="-14" />
+    <kerning first="112" second="51" amount="-10" />
+    <kerning first="112" second="52" amount="-6" />
+    <kerning first="112" second="53" amount="-14" />
+    <kerning first="112" second="54" amount="-10" />
+    <kerning first="112" second="55" amount="-13" />
+    <kerning first="112" second="56" amount="-9" />
+    <kerning first="112" second="57" amount="-10" />
+    <kerning first="113" second="48" amount="-7" />
+    <kerning first="113" second="49" amount="-17" />
+    <kerning first="113" second="50" amount="-15" />
+    <kerning first="113" second="51" amount="-11" />
+    <kerning first="113" second="52" amount="-7" />
+    <kerning first="113" second="53" amount="-15" />
+    <kerning first="113" second="54" amount="-11" />
+    <kerning first="113" second="55" amount="-14" />
+    <kerning first="113" second="56" amount="-10" />
+    <kerning first="113" second="57" amount="-11" />
+    <kerning first="114" second="49" amount="-13" />
+    <kerning first="114" second="50" amount="-11" />
+    <kerning first="114" second="51" amount="-7" />
+    <kerning first="114" second="53" amount="-11" />
+    <kerning first="114" second="54" amount="-7" />
+    <kerning first="114" second="55" amount="-10" />
+    <kerning first="114" second="56" amount="-6" />
+    <kerning first="114" second="57" amount="-7" />
+    <kerning first="115" second="48" amount="-5" />
+    <kerning first="115" second="49" amount="-15" />
+    <kerning first="115" second="50" amount="-13" />
+    <kerning first="115" second="51" amount="-9" />
+    <kerning first="115" second="52" amount="-5" />
+    <kerning first="115" second="53" amount="-13" />
+    <kerning first="115" second="54" amount="-9" />
+    <kerning first="115" second="55" amount="-12" />
+    <kerning first="115" second="56" amount="-8" />
+    <kerning first="115" second="57" amount="-9" />
+    <kerning first="116" second="48" amount="-4" />
+    <kerning first="116" second="49" amount="-14" />
+    <kerning first="116" second="50" amount="-12" />
+    <kerning first="116" second="51" amount="-8" />
+    <kerning first="116" second="52" amount="-4" />
+    <kerning first="116" second="53" amount="-12" />
+    <kerning first="116" second="54" amount="-8" />
+    <kerning first="116" second="55" amount="-11" />
+    <kerning first="116" second="56" amount="-7" />
+    <kerning first="116" second="57" amount="-8" />
+    <kerning first="117" second="48" amount="-5" />
+    <kerning first="117" second="49" amount="-15" />
+    <kerning first="117" second="50" amount="-13" />
+    <kerning first="117" second="51" amount="-9" />
+    <kerning first="117" second="52" amount="-5" />
+    <kerning first="117" second="53" amount="-13" />
+    <kerning first="117" second="54" amount="-9" />
+    <kerning first="117" second="55" amount="-12" />
+    <kerning first="117" second="56" amount="-8" />
+    <kerning first="117" second="57" amount="-9" />
+    <kerning first="118" second="49" amount="-13" />
+    <kerning first="118" second="50" amount="-11" />
+    <kerning first="118" second="51" amount="-7" />
+    <kerning first="118" second="53" amount="-11" />
+    <kerning first="118" second="54" amount="-7" />
+    <kerning first="118" second="55" amount="-10" />
+    <kerning first="118" second="56" amount="-6" />
+    <kerning first="118" second="57" amount="-7" />
+    <kerning first="119" second="48" amount="-4" />
+    <kerning first="119" second="49" amount="-14" />
+    <kerning first="119" second="50" amount="-12" />
+    <kerning first="119" second="51" amount="-8" />
+    <kerning first="119" second="52" amount="-4" />
+    <kerning first="119" second="53" amount="-12" />
+    <kerning first="119" second="54" amount="-8" />
+    <kerning first="119" second="55" amount="-11" />
+    <kerning first="119" second="56" amount="-7" />
+    <kerning first="119" second="57" amount="-8" />
+    <kerning first="120" second="48" amount="-4" />
+    <kerning first="120" second="49" amount="-14" />
+    <kerning first="120" second="50" amount="-12" />
+    <kerning first="120" second="51" amount="-8" />
+    <kerning first="120" second="52" amount="-4" />
+    <kerning first="120" second="53" amount="-12" />
+    <kerning first="120" second="54" amount="-8" />
+    <kerning first="120" second="55" amount="-11" />
+    <kerning first="120" second="56" amount="-7" />
+    <kerning first="120" second="57" amount="-8" />
+    <kerning first="121" second="48" amount="-4" />
+    <kerning first="121" second="49" amount="-14" />
+    <kerning first="121" second="50" amount="-12" />
+    <kerning first="121" second="51" amount="-8" />
+    <kerning first="121" second="52" amount="-4" />
+    <kerning first="121" second="53" amount="-12" />
+    <kerning first="121" second="54" amount="-8" />
+    <kerning first="121" second="55" amount="-11" />
+    <kerning first="121" second="56" amount="-7" />
+    <kerning first="121" second="57" amount="-8" />
+    <kerning first="122" second="48" amount="-6" />
+    <kerning first="122" second="49" amount="-16" />
+    <kerning first="122" second="50" amount="-14" />
+    <kerning first="122" second="51" amount="-10" />
+    <kerning first="122" second="52" amount="-6" />
+    <kerning first="122" second="53" amount="-14" />
+    <kerning first="122" second="54" amount="-10" />
+    <kerning first="122" second="55" amount="-13" />
+    <kerning first="122" second="56" amount="-9" />
+    <kerning first="122" second="57" amount="-10" />
+    <kerning first="46" second="48" amount="-6" />
+    <kerning first="46" second="49" amount="-16" />
+    <kerning first="46" second="50" amount="-14" />
+    <kerning first="46" second="51" amount="-10" />
+    <kerning first="46" second="52" amount="-6" />
+    <kerning first="46" second="53" amount="-14" />
+    <kerning first="46" second="54" amount="-10" />
+    <kerning first="46" second="55" amount="-13" />
+    <kerning first="46" second="56" amount="-9" />
+    <kerning first="46" second="57" amount="-10" />
+    <kerning first="44" second="48" amount="-6" />
+    <kerning first="44" second="49" amount="-16" />
+    <kerning first="44" second="50" amount="-14" />
+    <kerning first="44" second="51" amount="-10" />
+    <kerning first="44" second="52" amount="-6" />
+    <kerning first="44" second="53" amount="-14" />
+    <kerning first="44" second="54" amount="-10" />
+    <kerning first="44" second="55" amount="-13" />
+    <kerning first="44" second="56" amount="-9" />
+    <kerning first="44" second="57" amount="-10" />
+    <kerning first="58" second="48" amount="-7" />
+    <kerning first="58" second="49" amount="-17" />
+    <kerning first="58" second="50" amount="-15" />
+    <kerning first="58" second="51" amount="-11" />
+    <kerning first="58" second="52" amount="-7" />
+    <kerning first="58" second="53" amount="-15" />
+    <kerning first="58" second="54" amount="-11" />
+    <kerning first="58" second="55" amount="-14" />
+    <kerning first="58" second="56" amount="-10" />
+    <kerning first="58" second="57" amount="-11" />
+    <kerning first="59" second="48" amount="-6" />
+    <kerning first="59" second="49" amount="-16" />
+    <kerning first="59" second="50" amount="-14" />
+    <kerning first="59" second="51" amount="-10" />
+    <kerning first="59" second="52" amount="-6" />
+    <kerning first="59" second="53" amount="-14" />
+    <kerning first="59" second="54" amount="-10" />
+    <kerning first="59" second="55" amount="-13" />
+    <kerning first="59" second="56" amount="-9" />
+    <kerning first="59" second="57" amount="-10" />
+    <kerning first="33" second="48" amount="-9" />
+    <kerning first="33" second="49" amount="-19" />
+    <kerning first="33" second="50" amount="-17" />
+    <kerning first="33" second="51" amount="-13" />
+    <kerning first="33" second="52" amount="-9" />
+    <kerning first="33" second="53" amount="-17" />
+    <kerning first="33" second="54" amount="-13" />
+    <kerning first="33" second="55" amount="-16" />
+    <kerning first="33" second="56" amount="-12" />
+    <kerning first="33" second="57" amount="-13" />
+    <kerning first="63" second="48" amount="-11" />
+    <kerning first="63" second="49" amount="-21" />
+    <kerning first="63" second="50" amount="-19" />
+    <kerning first="63" second="51" amount="-15" />
+    <kerning first="63" second="52" amount="-11" />
+    <kerning first="63" second="53" amount="-19" />
+    <kerning first="63" second="54" amount="-15" />
+    <kerning first="63" second="55" amount="-18" />
+    <kerning first="63" second="56" amount="-14" />
+    <kerning first="63" second="57" amount="-15" />
+    <kerning first="41" second="48" amount="-12" />
+    <kerning first="41" second="49" amount="-22" />
+    <kerning first="41" second="50" amount="-20" />
+    <kerning first="41" second="51" amount="-16" />
+    <kerning first="41" second="52" amount="-12" />
+    <kerning first="41" second="53" amount="-20" />
+    <kerning first="41" second="54" amount="-16" />
+    <kerning first="41" second="55" amount="-19" />
+    <kerning first="41" second="56" amount="-15" />
+    <kerning first="41" second="57" amount="-16" />
+    <kerning first="40" second="48" amount="-12" />
+    <kerning first="40" second="49" amount="-22" />
+    <kerning first="40" second="50" amount="-20" />
+    <kerning first="40" second="51" amount="-16" />
+    <kerning first="40" second="52" amount="-12" />
+    <kerning first="40" second="53" amount="-20" />
+    <kerning first="40" second="54" amount="-16" />
+    <kerning first="40" second="55" amount="-19" />
+    <kerning first="40" second="56" amount="-15" />
+    <kerning first="40" second="57" amount="-16" />
+    <kerning first="37" second="48" amount="-7" />
+    <kerning first="37" second="49" amount="-17" />
+    <kerning first="37" second="50" amount="-15" />
+    <kerning first="37" second="51" amount="-11" />
+    <kerning first="37" second="52" amount="-7" />
+    <kerning first="37" second="53" amount="-15" />
+    <kerning first="37" second="54" amount="-11" />
+    <kerning first="37" second="55" amount="-14" />
+    <kerning first="37" second="56" amount="-10" />
+    <kerning first="37" second="57" amount="-11" />
+    <kerning first="36" second="48" amount="-4" />
+    <kerning first="36" second="49" amount="-14" />
+    <kerning first="36" second="50" amount="-12" />
+    <kerning first="36" second="51" amount="-8" />
+    <kerning first="36" second="52" amount="-4" />
+    <kerning first="36" second="53" amount="-12" />
+    <kerning first="36" second="54" amount="-8" />
+    <kerning first="36" second="55" amount="-11" />
+    <kerning first="36" second="56" amount="-7" />
+    <kerning first="36" second="57" amount="-8" />
+    <kerning first="43" second="48" amount="-8" />
+    <kerning first="43" second="49" amount="-18" />
+    <kerning first="43" second="50" amount="-16" />
+    <kerning first="43" second="51" amount="-12" />
+    <kerning first="43" second="52" amount="-8" />
+    <kerning first="43" second="53" amount="-16" />
+    <kerning first="43" second="54" amount="-12" />
+    <kerning first="43" second="55" amount="-15" />
+    <kerning first="43" second="56" amount="-11" />
+    <kerning first="43" second="57" amount="-12" />
+    <kerning first="45" second="48" amount="-7" />
+    <kerning first="45" second="49" amount="-17" />
+    <kerning first="45" second="50" amount="-15" />
+    <kerning first="45" second="51" amount="-11" />
+    <kerning first="45" second="52" amount="-7" />
+    <kerning first="45" second="53" amount="-15" />
+    <kerning first="45" second="54" amount="-11" />
+    <kerning first="45" second="55" amount="-14" />
+    <kerning first="45" second="56" amount="-10" />
+    <kerning first="45" second="57" amount="-11" />
+    <kerning first="215" second="48" amount="-15" />
+    <kerning first="215" second="49" amount="-25" />
+    <kerning first="215" second="50" amount="-23" />
+    <kerning first="215" second="51" amount="-19" />
+    <kerning first="215" second="52" amount="-15" />
+    <kerning first="215" second="53" amount="-23" />
+    <kerning first="215" second="54" amount="-19" />
+    <kerning first="215" second="55" amount="-22" />
+    <kerning first="215" second="56" amount="-18" />
+    <kerning first="215" second="57" amount="-19" />
+    <kerning first="47" second="49" amount="-13" />
+    <kerning first="47" second="50" amount="-11" />
+    <kerning first="47" second="51" amount="-7" />
+    <kerning first="47" second="53" amount="-11" />
+    <kerning first="47" second="54" amount="-7" />
+    <kerning first="47" second="55" amount="-10" />
+    <kerning first="47" second="56" amount="-6" />
+    <kerning first="47" second="57" amount="-7" />
+  </kernings>
+</font>

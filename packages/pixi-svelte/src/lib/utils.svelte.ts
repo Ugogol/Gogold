@@ -1,4 +1,3 @@
-import WebFont from 'webfontloader';
 
 import type { PixiPoint, Sizes } from './types';
 
@@ -58,26 +57,25 @@ export function detectWebGL() {
 	return -1;
 }
 
-export const preloadFont = () =>
-	new Promise<void>((resolve) => {
-		try {
-			WebFont.load({
-				typekit: {
-					id: 'aba0ebl',
-				},
-				active: () => {
-					resolve();
-				},
-				inactive: () => {
-					console.error('Web font load inactive');
-					resolve();
-				},
-			});
-		} catch (error) {
-			console.error(error);
-			resolve();
-		}
-	});
+/**
+ * [DIVERGENCE GOGOLD] Attend la police de l'UI (`proxima-nova`) telle que la
+ * page l'a DÉCLARÉE (`@font-face` ou `FontFace`), au lieu de la télécharger
+ * depuis Typekit (`use.typekit.net`, kit `aba0ebl`) : un build Stake doit être
+ * autonome, sans ressource externe. L'app choisit la source de la police ;
+ * `apps/lines` garde la feuille Typekit de son `app.html`.
+ *
+ * Seules les graisses utilisées par l'UI sont demandées, sur un texte latin :
+ * avec `unicode-range`, seul l'alphabet utile est téléchargé. Plafonné à 3 s :
+ * une police absente ne bloque jamais le démarrage (repli système).
+ */
+export const preloadFont = async () => {
+	if (typeof document === 'undefined' || !('fonts' in document)) return;
+	const weights = ['400', '600', '700', '900'];
+	const loading = Promise.all(
+		weights.map((weight) => document.fonts.load(`${weight} 16px proxima-nova`, 'Aa0')),
+	).catch((error) => console.error('Font preload failed', error));
+	await Promise.race([loading, new Promise((resolve) => setTimeout(resolve, 3000))]);
+};
 
 export function propsSyncEffect<TProps extends object, TTarget>({
 	props,

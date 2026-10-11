@@ -1,0 +1,29 @@
+{
+  "spin": {
+    "hitArea": {
+      "type": "circle",
+      "radius": 0.45,
+      "units": "logical sprite width"
+    },
+    "states": {
+      "idle": "spin-idle",
+      "hover": "spin-hover",
+      "pressed": "spin-pressed",
+      "disabled": "spin-disabled"
+    },
+    "transitionMs": 90
+  },
+  "liveButtonFallback": {
+    "asset": "win-panel-blank",
+    "labelIsText": true,
+    "hitArea": "contentRect"
+  },
+  "loading": {
+    "railAsset": "loading",
+    "progress": "live 0..1 mask; no percentage baked"
+  },
+  "paperTemplates": {
+    "paytable": "16 base/premium slots; actual values and Wild rules from game",
+    "rules": "Existing illustrative diagrams must match actual game rules"
+  }
+}

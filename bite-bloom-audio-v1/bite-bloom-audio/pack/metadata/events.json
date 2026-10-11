@@ -1,0 +1,298 @@
+{
+  "schema": "bite-bloom.audio-events/v1",
+  "ownership": "Le jeu fournit événements, cellules, valeurs, paliers et modes. Aucun calcul de gain ici.",
+  "triggers": {
+    "ui_hover": "Entrée du pointeur sur un bouton ; facultatif sur mobile.",
+    "ui_click": "Validation du clic sur un contrôle standard.",
+    "ui_toggle": "Changement de réglage, son ou vitesse.",
+    "ui_open": "Ouverture aide, règles, mise, paramètres ou confirmation.",
+    "ui_close": "Fermeture du panneau.",
+    "ui_confirm": "Action confirmée après validation par le jeu.",
+    "ui_cancel": "Annulation ou retour.",
+    "ui_error": "Action indisponible ou erreur ; une seule fois par retour affiché.",
+    "ui_bet_step": "Changement de mise confirmé.",
+    "ui_autoplay": "Départ autoplay confirmé.",
+    "ui_replay": "Départ replay.",
+    "spin_start": "Départ du spin ; variante par spin.",
+    "spin_loop": "Démarrage du mouvement de grille ; arrêter à la pose finale et au skip.",
+    "spin_stop": "Début de la phase de décélération.",
+    "spin_finish": "Grille entièrement posée, une fois.",
+    "no_win": "Fin de résultat sans gain, facultatif ; ne pas superposer un jingle de gain.",
+    "symbol_fall": "Une vague de symboles entre en chute ; éviter un son par cellule.",
+    "land_seed": "Contact des symboles de matière graine, selon symbolLanding.",
+    "land_petal": "Contact des symboles de matière pétale, selon symbolLanding.",
+    "land_sap": "Contact des symboles de matière sève, selon symbolLanding.",
+    "land_insect": "Contact des symboles insectes, selon symbolLanding.",
+    "land_premium": "Contact de coquille ou gemme, selon symbolLanding.",
+    "land_combius": "Contact du symbole Combius.",
+    "cluster_win": "Pic visuel du cluster ; grouper les cellules en une vague.",
+    "symbol_clear": "Début de la disparition des symboles ; une fois par vague.",
+    "cascade_swoosh": "Début du mouvement de la cascade.",
+    "cascade_settle": "Fin de la cascade ; une fois par vague.",
+    "wild_appear": "Apparition d’un Wild fourni par le résultat ; grouper les créations simultanées.",
+    "wild_hop": "Départ du déplacement d’un Wild.",
+    "multiplier_place": "Placement d’un multiplicateur fourni par le jeu.",
+    "multiplier_up": "Actualisation à la hausse d’un multiplicateur fourni par le jeu.",
+    "multiplier_reset": "Réinitialisation visuelle du multiplicateur.",
+    "bud_open": "Ouverture d’un bourgeon.",
+    "charge_1": "Nouveau palier visuel de charge 1 fourni par le jeu.",
+    "charge_2": "Nouveau palier visuel de charge 2 fourni par le jeu.",
+    "charge_3": "Nouveau palier visuel de charge 3 fourni par le jeu.",
+    "charge_4": "Nouveau palier visuel de charge 4 fourni par le jeu.",
+    "charge_reset": "Remise à zéro visuelle de la charge.",
+    "bloom_ready": "Annonce du bonus prêt.",
+    "bonus_entry": "Ouverture du bonus ; puis setMode(\"bonus\").",
+    "bonus_spin": "Annonce d’un spin bonus ; éviter de doubler spin_start au même instant.",
+    "bonus_retrigger": "Annonce de spins ajoutés au bonus, nombre fourni par le jeu.",
+    "bonus_exit": "Sortie du bonus ; puis setMode(\"base\").",
+    "bonus_total": "Présentation du total bonus.",
+    "win_small": "Gain palier petit fourni par le jeu ; jingle exclusif.",
+    "win_medium": "Gain palier moyen fourni par le jeu ; jingle exclusif.",
+    "win_big": "Gain palier grand fourni par le jeu ; jingle exclusif.",
+    "win_epic": "Gain palier épique fourni par le jeu ; jingle exclusif.",
+    "win_max": "Gain maximum confirmé par le jeu ; jingle exclusif.",
+    "win_count_loop": "Début du compteur de gain ; arrêter à la fin ou au skip.",
+    "win_count_finish": "Arrivée du compteur à sa valeur finale.",
+    "rage_start": "Début de la préparation Rage.",
+    "rage_voice": "Vocalisation Rage pendant la préparation.",
+    "rage_impact": "Impact / secousse visuelle Rage.",
+    "root_grow": "Départ de la traînée Racine.",
+    "root_convert": "Conversion des cellules fournies, groupée par vague.",
+    "root_end": "Fin de la présentation Racine.",
+    "split_start": "Début de la préparation Split.",
+    "split_pop": "Division / séparation visuelle.",
+    "split_end": "Fin de la présentation Split.",
+    "combius_idle": "Vocalisation idle facultative, espacée ; pas chaque boucle Spine.",
+    "vorax_idle": "Vocalisation idle facultative, espacée ; pas chaque boucle Spine.",
+    "vorax_wake": "Réveil visuel de Vorax.",
+    "vorax_inhale": "Préparation / inspiration de Vorax.",
+    "vorax_lunge": "Départ de l’attaque.",
+    "vorax_bite": "Événement Spine attack_peak à 720 ms de vorax_attack en vitesse normale.",
+    "vorax_gulp": "Déglutition après l’impact ; optionnelle selon la présentation.",
+    "vorax_settle": "Événement Spine return_to_idle à 1550 ms en vitesse normale.",
+    "vorax_multiplier": "Actualisation du multiplicateur de Vorax fourni par le jeu.",
+    "music_base": "Mode base, après déverrouillage audio utilisateur.",
+    "music_bonus": "Mode bonus, après transition visuelle.",
+    "music_anticipation": "Mode anticipation, uniquement si le jeu prévoit cette présentation.",
+    "ambience_base": "Ambiance du jardin en base / anticipation.",
+    "ambience_bonus": "Ambiance du jardin pendant le bonus."
+  },
+  "symbolContact": {
+    "event": "contact",
+    "callback": "director.land(currentSkinId)",
+    "mapping": {
+      "diamond": "land_premium",
+      "club": "land_seed",
+      "heart": "land_petal",
+      "spade": "land_seed",
+      "seed": "land_seed",
+      "drop": "land_sap",
+      "berry": "land_sap",
+      "shell": "land_premium",
+      "orchid": "land_petal",
+      "moth": "land_insect",
+      "combius": "land_combius",
+      "beetle": "land_insect",
+      "pod": "land_seed",
+      "cocoon": "land_seed",
+      "bloom": "land_petal",
+      "firefly": "land_insect",
+      "wild": "wild_appear"
+    }
+  },
+  "symbolWin": {
+    "event": "win_peak",
+    "timeNormalMs": 160,
+    "callback": "director.play(\"cluster_win\")",
+    "scope": "Une fois par vague de cluster, pas par skeleton."
+  },
+  "symbolClear": {
+    "callback": "director.play(\"symbol_clear\")",
+    "scope": "Au début de la disparition groupée ; cleared (300 ms) indique sa fin."
+  },
+  "voraxSpine": {
+    "attack_peak": "vorax_bite",
+    "return_to_idle": "vorax_settle"
+  },
+  "recipes": {
+    "cluster": [
+      {
+        "atMs": 160,
+        "cue": "cluster_win"
+      }
+    ],
+    "cascade": [
+      {
+        "atMs": 0,
+        "cue": "symbol_clear"
+      },
+      {
+        "atMs": 300,
+        "cue": "cascade_swoosh"
+      },
+      {
+        "atMs": 900,
+        "cue": "cascade_settle"
+      }
+    ],
+    "charge": [
+      {
+        "atMs": 0,
+        "cue": "bud_open"
+      }
+    ],
+    "split": [
+      {
+        "atMs": 0,
+        "cue": "split_start"
+      },
+      {
+        "atMs": 300,
+        "cue": "split_pop"
+      },
+      {
+        "atMs": 450,
+        "cue": "wild_appear"
+      },
+      {
+        "atMs": 750,
+        "cue": "split_end"
+      }
+    ],
+    "root": [
+      {
+        "atMs": 0,
+        "cue": "root_grow"
+      },
+      {
+        "atMs": 600,
+        "cue": "root_convert"
+      },
+      {
+        "atMs": 1000,
+        "cue": "root_end"
+      }
+    ],
+    "rage": [
+      {
+        "atMs": 0,
+        "cue": "rage_start"
+      },
+      {
+        "atMs": 100,
+        "cue": "rage_voice"
+      },
+      {
+        "atMs": 420,
+        "cue": "rage_impact"
+      }
+    ],
+    "bite": [
+      {
+        "atMs": 0,
+        "cue": "vorax_inhale"
+      },
+      {
+        "atMs": 300,
+        "cue": "vorax_lunge"
+      },
+      {
+        "atMs": 720,
+        "cue": "vorax_bite"
+      },
+      {
+        "atMs": 950,
+        "cue": "vorax_gulp"
+      },
+      {
+        "atMs": 1550,
+        "cue": "vorax_settle"
+      }
+    ],
+    "bonus": [
+      {
+        "atMs": 0,
+        "cue": "bonus_entry"
+      }
+    ],
+    "bonus-entry": [
+      {
+        "atMs": 0,
+        "cue": "bonus_entry"
+      }
+    ],
+    "retrigger": [
+      {
+        "atMs": 0,
+        "cue": "bonus_retrigger"
+      }
+    ],
+    "bonus-total": [
+      {
+        "atMs": 0,
+        "cue": "bonus_total"
+      }
+    ],
+    "big-win": [
+      {
+        "atMs": 0,
+        "cue": "win_big"
+      }
+    ],
+    "max-win": [
+      {
+        "atMs": 0,
+        "cue": "win_max"
+      }
+    ],
+    "confirm": [
+      {
+        "atMs": 0,
+        "cue": "ui_open"
+      }
+    ]
+  },
+  "charge": {
+    "callback": "director.play(\"charge_\" + suppliedStage)",
+    "allowedStages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "La recette charge ne choisit aucun palier ; jouer une seule note finale si plusieurs paliers sont sautés."
+  },
+  "winTier": {
+    "allowedCues": [
+      "win_small",
+      "win_medium",
+      "win_big",
+      "win_epic",
+      "win_max"
+    ],
+    "note": "Seuils et sélection exclusivement fournis par la mécanique."
+  },
+  "stopRules": {
+    "spin_loop": "À la pose finale ou au skip.",
+    "win_count_loop": "À la fin du compteur ou au skip.",
+    "pendingPresentation": "stopPresentation() lors de remplacement, cancel ou skip."
+  },
+  "timing": {
+    "normal": 1,
+    "turbo": 0.45,
+    "instant": 0,
+    "music": "Conserver le BPM.",
+    "nativeEvents": "Préférer les événements natifs ; ne pas ajouter une recette programmée en parallèle."
+  },
+  "coverage": {
+    "cueFamilies": 74,
+    "physicalClips": 129,
+    "symbolSkins": 17,
+    "allCueFamiliesDocumented": true
+  },
+  "limitations": [
+    "Les événements du backend final restent à brancher.",
+    "Les recettes audio sont des repères de présentation ; le compteur réel pilote ses boucles.",
+    "Le mix final et les codecs doivent être écoutés dans le vrai jeu sur les appareils cibles."
+  ]
+}

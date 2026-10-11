@@ -13,9 +13,9 @@
  *
  * Usage :
  *   node tooling/debug/sync-math-books.mjs \
- *       --math-game math/games/0_0_plant_vs_wild \
- *       --config    apps/plant-vs-wild/src/dev/mathBooks.config.json \
- *       --out       apps/plant-vs-wild/src/dev/generated-books \n *       --contract  apps/plant-vs-wild/src/game/typesBookEvent.ts
+ *       --math-game math/games/0_0_bite_bloom \
+ *       --config    apps/bite-bloom/src/dev/mathBooks.config.json \
+ *       --out       apps/bite-bloom/src/dev/generated-books \n *       --contract  apps/bite-bloom/src/game/typesBookEvent.ts
  *
  * `--contract` (optionnel) verifie que la liste `allowedEvents` et l'union
  * TypeScript decrivent le meme contrat. `--check` ne synchronise rien : il

@@ -1,0 +1,10 @@
+vorax-attack.png
+size: 1032, 1032
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+vorax_body
+  bounds: 4, 4, 1024, 1024
+  rotate: false
+  index: -1

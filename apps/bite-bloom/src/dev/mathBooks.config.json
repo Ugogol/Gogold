@@ -1,0 +1,150 @@
+{
+	"_comment": [
+		"Configuration de sync-math-books pour BITE BLOOM — DEV uniquement.",
+		"Elle décrit ce que le contrat frontend attend d'un Book Math ; le script",
+		"refuse tout Book qui s'en écarte, sans jamais le corriger.",
+		"Voir apps/bite-bloom/src/game/typesBookEvent.ts.",
+		"math/.../freeze_balancing.py. Ils ne sont ni",
+		"rejoues ni retouches.",
+		"Les books prefixes v5- et buy- proviennent d'un balancing anterieur au Super Wild. Ils restent valides vis-a-vis du contrat et servent les stories ; le prochain gel les remplacera."
+	],
+	"board": {
+		"reels": 5,
+		"paddedRows": 7,
+		"visibleRows": 5
+	},
+	"oneSetTotalWinPerReveal": true,
+	"allowedEvents": [
+		"reveal",
+		"winInfo",
+		"updateTumbleWin",
+		"updateGrid",
+		"tumbleBoard",
+		"setWin",
+		"setTotalWin",
+		"finalWin",
+		"freeSpinTrigger",
+		"freeSpinRetrigger",
+		"updateFreeSpin",
+		"freeSpinEnd",
+		"wildMove",
+		"wildFeature",
+		"wincap",
+		"createBonusSnapshot"
+	],
+	"scenarios": [
+		{
+			"name": "math-base-no-win",
+			"label": "No Win"
+		},
+		{
+			"name": "math-simple-cluster",
+			"label": "Simple Cluster"
+		},
+		{
+			"name": "math-multi-cascade",
+			"label": "Multi Cascade"
+		},
+		{
+			"name": "math-wild-connection",
+			"label": "Wild Connection"
+		},
+		{
+			"name": "math-multipliers",
+			"label": "Multipliers"
+		},
+		{
+			"name": "math-bonus-trigger",
+			"label": "Bonus Trigger"
+		},
+		{
+			"name": "math-super-bonus",
+			"label": "Super Bonus"
+		},
+		{
+			"name": "math-free-spins",
+			"label": "Free Spins"
+		},
+		{
+			"name": "math-retrigger",
+			"label": "Retrigger"
+		},
+		{
+			"name": "math-rage",
+			"label": "Rage"
+		},
+		{
+			"name": "math-snake",
+			"label": "Wild Snake"
+		},
+		{
+			"name": "math-split",
+			"label": "Wild Split"
+		},
+		{
+			"name": "v5-zero",
+			"label": "V5 — Zéro"
+		},
+		{
+			"name": "v5-basegame",
+			"label": "V5 — Base Game"
+		},
+		{
+			"name": "v5-freegame-low",
+			"label": "V5 — Bonus Low"
+		},
+		{
+			"name": "v5-freegame-medium",
+			"label": "V5 — Bonus Medium"
+		},
+		{
+			"name": "v5-freegame-medium-long",
+			"label": "V5 — Bonus Medium Long"
+		},
+		{
+			"name": "v5-freegame-high",
+			"label": "V5 — Bonus High"
+		},
+		{
+			"name": "v5-freegame-mega",
+			"label": "V5 — Bonus Mega"
+		},
+		{
+			"name": "v5-wincap",
+			"label": "V5 — Max Win"
+		},
+		{
+			"name": "buy-low",
+			"label": "Buy — Low"
+		},
+		{
+			"name": "buy-medium",
+			"label": "Buy — Medium"
+		},
+		{
+			"name": "buy-high",
+			"label": "Buy — High"
+		},
+		{
+			"name": "buy-mega",
+			"label": "Buy — Mega"
+		},
+		{
+			"name": "buy-wincap",
+			"label": "Buy — Max Win"
+		}
+	],
+	"genericSeries": [
+		"math-base-no-win",
+		"math-simple-cluster",
+		"math-multi-cascade",
+		"math-wild-connection",
+		"math-multipliers",
+		"math-base-no-win",
+		"math-super-bonus",
+		"math-rage",
+		"math-snake",
+		"math-split",
+		"math-free-spins"
+	]
+}

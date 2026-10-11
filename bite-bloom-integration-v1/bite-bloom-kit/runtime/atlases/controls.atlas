@@ -1,0 +1,62 @@
+controls.png
+size: 2048, 1024
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+spin-idle
+  rotate: false
+  xy: 4, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+spin-hover
+  rotate: false
+  xy: 396, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+spin-pressed
+  rotate: false
+  xy: 788, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+spin-disabled
+  rotate: false
+  xy: 1180, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+control-replay
+  rotate: false
+  xy: 1572, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+control-history
+  rotate: false
+  xy: 4, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+control-menu
+  rotate: false
+  xy: 396, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+spin
+  rotate: false
+  xy: 788, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1

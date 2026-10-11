@@ -1,0 +1,115 @@
+{
+  "symbolsSpine": {
+    "type": "spine",
+    "preload": true,
+    "src": {
+      "skeleton": "/bite-bloom-motion/runtime/spine/symbols/symbols.json",
+      "atlas": "/bite-bloom-motion/runtime/spine/symbols/symbols.atlas"
+    }
+  },
+  "voraxSpine": {
+    "type": "spine",
+    "preload": true,
+    "src": {
+      "skeleton": "/bite-bloom-motion/runtime/spine/vorax/vorax.json",
+      "atlas": "/bite-bloom-motion/runtime/spine/vorax/vorax.atlas"
+    }
+  },
+  "cocoon": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/cocoon.png"
+  },
+  "bonus-panel-blank": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/bonus-panel-blank.png"
+  },
+  "moth": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/moth.png"
+  },
+  "firefly": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/firefly.png"
+  },
+  "bud-open": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/bud-open.png"
+  },
+  "seed": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/seed.png"
+  },
+  "club": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/club.png"
+  },
+  "drop": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/drop.png"
+  },
+  "orchid": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/orchid.png"
+  },
+  "win-panel-blank": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/win-panel-blank.png"
+  },
+  "spade": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/spade.png"
+  },
+  "shell": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/shell.png"
+  },
+  "combius": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/combius.png"
+  },
+  "pod": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/pod.png"
+  },
+  "wild": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/wild.png"
+  },
+  "bud-closed": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/bud-closed.png"
+  },
+  "diamond": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/diamond.png"
+  },
+  "multiplier-ring-blank": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/multiplier-ring-blank.png"
+  },
+  "beetle": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/beetle.png"
+  },
+  "bloom": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/bloom.png"
+  },
+  "cell-win-frame": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/cell-win-frame.png"
+  },
+  "berry": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/berry.png"
+  },
+  "heart": {
+    "type": "sprite",
+    "src": "/bite-bloom-motion/runtime/sprites/heart.png"
+  },
+  "victoryFont": {
+    "type": "font",
+    "preload": true,
+    "src": "/bite-bloom-motion/runtime/fonts/BiteBloomVictory.fnt"
+  }
+}

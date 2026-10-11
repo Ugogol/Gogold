@@ -1,0 +1,549 @@
+{
+  "files": [
+    {
+      "path": "runtime/sprites/bitten-cell.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/control-replay.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/paytable.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/plant-awake.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/buy.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/control-history.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/wild.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/beetle.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/bloom.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/rules.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/bite.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/cocoon.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/moth.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/cell.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/icon.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/spin-disabled.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/win-panel-blank.png",
+      "width": 1536,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/club.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/combius.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/spin-hover.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/berry.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/loading.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/control-menu.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/plant-restless.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/multiplier-ring-blank.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/snake-start.png",
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/bud-closed.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/heart.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/spin.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/firefly.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/plant-idle.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/wild-hop.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/bonus-panel-blank.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/pod.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/bud-open.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/frame.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/diamond.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/rage-start.png",
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/split-start.png",
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/seed.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/drop.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/cell-win-frame.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/spin-pressed.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/spade.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/plant.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/orchid.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/spin-idle.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/logo.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/sprites/shell.png",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/atlases/symbols.png",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/atlases/controls.png",
+      "width": 2048,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/spine/symbols/symbols.png",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/spine/vorax/vorax-attack.png",
+      "width": 1032,
+      "height": 1032,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "runtime/spine/diamond-original/diamond-land.png",
+      "width": 520,
+      "height": 520,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    }
+  ],
+  "checks": [
+    "single-cell opening alpha0 at400x400",
+    "shared bud baseline",
+    "12px minimum margin on all six new components"
+  ]
+}

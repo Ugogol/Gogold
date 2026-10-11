@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "FX cancellation restores transforms",
+    "Instant fades resolve immediately",
+    "Charge renders exact supplied state",
+    "FX ticker is removed on destroy",
+    "Victory layouts fit responsive widths",
+    "Target conversion supports Pixi y-down and host transforms",
+    "Motion/audio events do not leave the count loop running"
+  ]
+}

@@ -1,0 +1,211 @@
+/*
+ * MODALES HTML DE STAKE SUR TÉLÉPHONE — mise, jeu auto, réglages, confirmation
+ * d'achat.
+ *
+ * Ces modales viennent de `components-ui-html` et sont dimensionnées pour un
+ * écran de bureau : sur téléphone, les choix de mise tenaient dans la moitié de
+ * l'écran, en texte de 14 px, et en paysage la fenêtre débordait en hauteur.
+ *
+ * On ne touche pas au package : ce fichier restyle depuis le jeu, par des
+ * sélecteurs STRUCTURELS sous `.pop-up-wrap` (le conteneur de `Popup`), qui ne
+ * correspondent qu'aux composants Stake. Le cadre de la fenêtre n'est
+ * redimensionné que s'il contient une primitive Stake (grille d'options, bouton
+ * pleine largeur, curseur de volume) : nos propres pages (règles, table des
+ * gains, achat de bonus) passent par le même `Popup` mais ont leur propre mise
+ * en page en `--u`.
+ *
+ * Les tailles fixées en ligne par le package (`style="font-size: 1rem"`) ne se
+ * surchargent qu'avec `!important` : c'est le seul cas où il est employé.
+ */
+
+/*
+ * DOUBLE-TAP : pas de zoom (règle Engine #223). `user-scalable=no` ne suffit pas
+ * sur iOS Safari. Le SDK pose `touch-action: auto` en ligne sur le canvas Pixi,
+ * pour permettre de faire défiler une page qui le contiendrait ; la page du jeu
+ * ne défile pas (`overflow: hidden`), d'où le `!important`.
+ */
+html,
+body,
+canvas {
+	touch-action: manipulation !important;
+}
+
+/* ── Base de taille ───────────────────────────────────────────────────────────
+ * La feuille globale de Stake passe `html` à 50 % sous 500 px de large : tout
+ * le texte des modales tombait à 8 px. `html:root` est plus spécifique que son
+ * `html` et l'emporte. */
+@media screen and (max-width: 500px) {
+	html:root {
+		font-size: 16px;
+	}
+}
+
+/* ── Téléphone en portrait : grosses cibles tactiles, pleine largeur ───────── */
+@media screen and (max-width: 500px) and (orientation: portrait) {
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) {
+		width: calc(100vw - 32px);
+		max-height: calc(100dvh - 4rem);
+		gap: 1.25rem;
+	}
+
+	.pop-up-wrap .ui-modal-title-wrap {
+		font-size: 1.6rem;
+		font-weight: 800;
+		letter-spacing: 0.04em;
+	}
+
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range)
+		> .content.column {
+		width: 100%;
+		min-height: 0;
+		font-size: 1.15rem;
+	}
+
+	/* Grilles d'options (choix de la mise, nombre de tours, limites). */
+	.pop-up-wrap .wrap > .content-wrap {
+		width: 100%;
+	}
+	.pop-up-wrap .wrap:has(> .content-wrap > .grid) {
+		min-width: 0;
+		width: 100%;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid {
+		gap: 0.75rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 3.5rem;
+		border-radius: 14px;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 1.4rem !important;
+		font-weight: 700;
+	}
+
+	/* Limites du jeu auto (« Advanced ») : grilles `miniSize`, 3 colonnes, dans
+	 * un cadre pleine largeur au lieu d'un cadre rétréci sur son contenu. */
+	.pop-up-wrap .content.column > div:has(> .wrap > .content-wrap > .grid.miniSize) {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid.miniSize {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid.miniSize .rectangle {
+		height: 3rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid.miniSize .base-button-content span {
+		font-size: 1.25rem !important;
+	}
+
+	/* − montant + du menu de mise. */
+	.pop-up-wrap .toggle-wrap {
+		gap: 1.25rem;
+	}
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 3.75rem;
+		height: 3.75rem;
+		border-radius: 14px;
+	}
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 7ch;
+		font-size: 1.9rem;
+		font-weight: 800;
+	}
+
+	/* Boutons pleine largeur : CONFIRM, START AUTOPLAY. */
+	.pop-up-wrap .ui-modal-button-wrap .rectangle {
+		height: 4rem;
+		border-radius: 16px;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .base-button-content span {
+		font-size: 1.35rem !important;
+		font-weight: 800;
+	}
+
+	/* Réglages : pleine largeur, bouton ON/OFF et curseur plus grands. */
+	.pop-up-wrap .content.column > .wrap:not(:has(> .content-wrap)) {
+		width: 100%;
+		gap: 1.5rem;
+	}
+	.pop-up-wrap .col > .row {
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.pop-up-wrap .col > .row > .button-wrap .rectangle {
+		width: 3.75rem;
+		height: 3.25rem;
+	}
+	.pop-up-wrap .col > .row > .range {
+		height: 2.5rem;
+	}
+	.pop-up-wrap .col > .row > .value {
+		font-size: 1.3rem;
+	}
+}
+
+/* ── Téléphone en paysage : peu de hauteur, on compacte et on élargit ─────── */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) {
+		width: min(calc(100vw - 8rem), 46rem);
+		max-height: 100dvh;
+		padding: 0.75rem 0;
+		box-sizing: border-box;
+		gap: 0.6rem;
+	}
+
+	.pop-up-wrap .ui-modal-title-wrap {
+		font-size: 1.25rem;
+		font-weight: 800;
+	}
+
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range)
+		> .content.column {
+		width: 100%;
+		min-height: 0;
+		gap: 0.6rem;
+	}
+
+	.pop-up-wrap .wrap:has(> .content-wrap > .grid) {
+		min-width: 0;
+		width: 100%;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid {
+		grid-template-columns: repeat(6, 1fr);
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 2.75rem;
+	}
+	.pop-up-wrap .content.column > div:has(> .wrap > .content-wrap > .grid.miniSize) {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.5rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 1.2rem !important;
+		font-weight: 700;
+	}
+
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 7ch;
+		font-size: 1.5rem;
+		font-weight: 800;
+	}
+
+	.pop-up-wrap .ui-modal-button-wrap .rectangle {
+		height: 3rem;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .base-button-content span {
+		font-size: 1.2rem !important;
+		font-weight: 800;
+	}
+}

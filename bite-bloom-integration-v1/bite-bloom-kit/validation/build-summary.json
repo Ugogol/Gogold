@@ -1,0 +1,16 @@
+{
+  "assets": 52,
+  "symbols": 17,
+  "references": 62,
+  "controllerRecipes": 13,
+  "spineRigs": 3,
+  "gpuBrowserValidated": false,
+  "stakeTargetRepositoryValidated": false,
+  "siteOriginalPublished": false,
+  "notes": [
+    "Independent Vorax jaw/eyes/tongue animation requires articulated artwork/rig; current weighted mesh animates the full body.",
+    "Combius powers use full sprites, host movement and effects; separate hands/cap/facial rig is not supplied.",
+    "Sound/music/voice assets are not supplied.",
+    "Stake integration snippets follow official documentation; they must be typechecked in the actual game repository with its SDK version."
+  ]
+}

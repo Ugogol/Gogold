@@ -1,0 +1,250 @@
+{
+  "name": "Bite Bloom animations v2",
+  "version": 2,
+  "kind": "Animation supplement for visual-v1 and audio-v1",
+  "spineVersion": "4.2",
+  "alpha": "straight",
+  "textureFilter": "linear",
+  "textureRotation": false,
+  "symbolCanvas": [
+    384,
+    384
+  ],
+  "symbolOrigin": [
+    192,
+    192
+  ],
+  "plantOrigin": "ground, skeleton-local y-up; use plantContactFromPixi for Pixi points",
+  "symbolRig": "runtime/spine/symbols/symbols.json",
+  "plantRig": "runtime/spine/vorax/vorax.json",
+  "plantArtParts": 21,
+  "plantBones": 30,
+  "plantSlots": 22,
+  "symbolSkins": {
+    "diamond": {
+      "skin": "diamond",
+      "idle": "idle_diamond",
+      "durationSeconds": 3.8,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "club": {
+      "skin": "club",
+      "idle": "idle_club",
+      "durationSeconds": 4.6,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "heart": {
+      "skin": "heart",
+      "idle": "idle_heart",
+      "durationSeconds": 3.4,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "spade": {
+      "skin": "spade",
+      "idle": "idle_spade",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "seed": {
+      "skin": "seed",
+      "idle": "idle_seed",
+      "durationSeconds": 4.4,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "drop": {
+      "skin": "drop",
+      "idle": "idle_drop",
+      "durationSeconds": 3.6,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "berry": {
+      "skin": "berry",
+      "idle": "idle_berry",
+      "durationSeconds": 4.0,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "shell": {
+      "skin": "shell",
+      "idle": "idle_shell",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": false,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "orchid": {
+      "skin": "orchid",
+      "idle": "idle_orchid",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "moth": {
+      "skin": "moth",
+      "idle": "idle_moth",
+      "durationSeconds": 3.2,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "combius": {
+      "skin": "combius",
+      "idle": "idle_combius",
+      "durationSeconds": 4.6,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "beetle": {
+      "skin": "beetle",
+      "idle": "idle_beetle",
+      "durationSeconds": 4.0,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "pod": {
+      "skin": "pod",
+      "idle": "idle_pod",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "cocoon": {
+      "skin": "cocoon",
+      "idle": "idle_cocoon",
+      "durationSeconds": 5.2,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "bloom": {
+      "skin": "bloom",
+      "idle": "idle_bloom",
+      "durationSeconds": 4.2,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "firefly": {
+      "skin": "firefly",
+      "idle": "idle_firefly",
+      "durationSeconds": 3.4,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    },
+    "wild": {
+      "skin": "wild",
+      "idle": "idle_wild",
+      "durationSeconds": 4.8,
+      "loop": true,
+      "framedOuterRingHeld": true,
+      "method": "Weighted interior mesh; original artwork retained; C1 periodic Bezier curves."
+    }
+  },
+  "symbolActions": {
+    "land": 0.4,
+    "win": 0.55,
+    "win_loop": 2,
+    "hover": 2.4,
+    "appear": 0.45,
+    "clear": 0.34,
+    "anticipation": 1.8
+  },
+  "plantLoops": {
+    "idle": 6,
+    "blink_loop": 6,
+    "look_loop": 6,
+    "restless_loop": 3.6,
+    "sleep_loop": 6,
+    "anticipation_loop": 2.4,
+    "celebrate_loop": 3
+  },
+  "plantActions": {
+    "attack": 1.8,
+    "wake": 0.75,
+    "blink": 0.28,
+    "gulp": 0.65,
+    "settle": 0.6
+  },
+  "plantEvents": {
+    "attack_start": 0.3,
+    "attack_peak": 0.72,
+    "gulp": 0.95,
+    "return_to_idle": 1.55
+  },
+  "font": {
+    "family": "BiteBloomVictory",
+    "sourceTypeface": "Lilita One",
+    "bitmap": "runtime/fonts/BiteBloomVictory.fnt",
+    "bitmapMetrics": "runtime/fonts/BiteBloomVictory.metrics.json",
+    "texture": "runtime/fonts/BiteBloomVictory.png",
+    "vectorFallback": "runtime/fonts/LilitaOne-Regular.woff2",
+    "license": "runtime/fonts/OFL-LilitaOne.txt",
+    "glyphCount": 226,
+    "supportedCharacters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬­®°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŁłŒœŠšŸŽžƒˆˇ˚˜ –—‘’‚“”„†‡•… ‰‹›⁄€™−",
+    "tabularBitmapDigits": true,
+    "purpose": "Animated amounts, multipliers, free-spin counters and victory titles. Amounts are supplied by the game.",
+    "note": "The bitmap includes the painted cream/coral/burgundy treatment. The unchanged vector font provides the same letter shapes, with colors/outlines applied by the renderer."
+  },
+  "fx": {
+    "pulse": {
+      "durationMs": 2400,
+      "loop": true
+    },
+    "pop": {
+      "durationMs": 440
+    },
+    "fade": {
+      "durationMs": 260
+    },
+    "move": {
+      "durationMs": 420
+    },
+    "charge": {
+      "durationMs": 440
+    },
+    "petals": {
+      "durationMs": 850
+    }
+  },
+  "winPresentation": {
+    "enterMs": 460,
+    "loopMs": 4000,
+    "exitMs": 260,
+    "backendSuppliesTier": true,
+    "backendSuppliesExactMinorUnits": true
+  },
+  "migration": {
+    "replace": [
+      "visual-v1 symbol rig",
+      "visual-v1 plant rig"
+    ],
+    "retain": [
+      "visual-v1 backgrounds and controls",
+      "audio-v1"
+    ],
+    "newPlantGroundOriginRequiresLayoutAdjustment": true
+  },
+  "preview": "preview/index.html",
+  "guide": "README-CLAUDE.md",
+  "validation": "validation/motion-validation.json",
+  "source": "source",
+  "notIncluded": "Editable binary .spine editor project; GPU validation in target game"
+}

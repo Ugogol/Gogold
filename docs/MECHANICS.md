@@ -252,6 +252,15 @@ Statuts : `PRIMITIVE STAKE` · `PATTERN SAMPLE` · `NON IDENTIFIÉ`.
 | **Max win handling** | PRIMITIVE STAKE | `WinManager.max_allowed_win` + `Executables.evaluate_wincap()` | `wincap` (`amount`) | tous | Réutiliser | Math force (obligatoire) |
 | **Gestion des totaux de win** | PRIMITIVE STAKE | `wins/win_manager.py` | `setWin`, `setTotalWin`, `finalWin` | tous | Réutiliser | — |
 
+> ⚠️ **Max win et Free Spins.** `evaluate_wincap()` arrête les cascades du spin
+> en cours, mais la boucle `run_freespin` des gabarits (`template`, `0_0_cluster`,
+> `0_0_lines`…) ne teste pas `wincap_triggered` : les Free Spins restants se
+> jouaient sans pouvoir rien payer. Seul `0_0_expwilds` l'arrête. Bite Bloom fait
+> comme lui (`while self.fs < self.tot_fs and not self.wincap_triggered`, et
+> aucun Bonus ni retrigger ouvert après le plafond) : test `test_49b`, versions
+> `BALANCING_V12` / `BONUS_BUY_V8` / `SUPER_BONUS_BUY_V4`. À reprendre dans
+> toute future slot à Free Spins.
+
 **Aucune ligne n'est marquée `À CRÉER`.** C'est le résultat attendu de A7 : à ce
 stade, aucune mécanique auditée ne justifie une bibliothèque Gogold.
 

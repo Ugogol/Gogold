@@ -1,0 +1,493 @@
+{
+  "skeleton": {
+    "spine": "4.2.120",
+    "x": -192,
+    "y": -192,
+    "width": 384,
+    "height": 384,
+    "fps": 30,
+    "images": "./"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "symbol",
+      "parent": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "symbol",
+      "bone": "symbol",
+      "attachment": "symbol"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "diamond",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "diamond",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "diamond",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "club",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "club",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "heart",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "heart",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "spade",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "spade",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "seed",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "seed",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "drop",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "drop",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "berry",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "berry",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "shell",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "shell",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "orchid",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "orchid",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "moth",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "moth",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "combius",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "combius",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "beetle",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "beetle",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "pod",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "pod",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "cocoon",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "cocoon",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "bloom",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "bloom",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "firefly",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "firefly",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    },
+    {
+      "name": "wild",
+      "attachments": {
+        "symbol": {
+          "symbol": {
+            "type": "region",
+            "path": "wild",
+            "width": 384,
+            "height": 384
+          }
+        }
+      }
+    }
+  ],
+  "events": {
+    "contact": {},
+    "settled": {},
+    "win_peak": {},
+    "cleared": {}
+  },
+  "animations": {
+    "idle": {
+      "bones": {
+        "symbol": {
+          "scale": [
+            {
+              "time": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "time": 1.2,
+              "x": 1.025,
+              "y": 0.985
+            },
+            {
+              "time": 2.4,
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 1.2,
+              "value": 1
+            },
+            {
+              "time": 2.4,
+              "value": 0
+            }
+          ]
+        }
+      }
+    },
+    "land": {
+      "bones": {
+        "symbol": {
+          "scale": [
+            {
+              "time": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "time": 0.07,
+              "x": 1.16,
+              "y": 0.84
+            },
+            {
+              "time": 0.18,
+              "x": 0.95,
+              "y": 1.05
+            },
+            {
+              "time": 0.34,
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.18,
+              "y": 13
+            },
+            {
+              "time": 0.34,
+              "y": 0
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "time": 0,
+          "name": "contact"
+        },
+        {
+          "time": 0.34,
+          "name": "settled"
+        }
+      ]
+    },
+    "win": {
+      "bones": {
+        "symbol": {
+          "scale": [
+            {
+              "time": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "time": 0.16,
+              "x": 1.11,
+              "y": 1.11
+            },
+            {
+              "time": 0.42,
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.1,
+              "value": -3
+            },
+            {
+              "time": 0.24,
+              "value": 3
+            },
+            {
+              "time": 0.42,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "time": 0.16,
+          "name": "win_peak"
+        }
+      ]
+    },
+    "clear": {
+      "bones": {
+        "symbol": {
+          "scale": [
+            {
+              "time": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "time": 0.09,
+              "x": 1.1,
+              "y": 1.1
+            },
+            {
+              "time": 0.3,
+              "x": 0.15,
+              "y": 0.15
+            }
+          ]
+        }
+      },
+      "slots": {
+        "symbol": {
+          "rgba": [
+            {
+              "time": 0,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.3,
+              "color": "ffffff00"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "time": 0.3,
+          "name": "cleared"
+        }
+      ]
+    },
+    "appear": {
+      "bones": {
+        "symbol": {
+          "scale": [
+            {
+              "time": 0,
+              "x": 0.2,
+              "y": 0.2
+            },
+            {
+              "time": 0.22,
+              "x": 1.14,
+              "y": 1.14
+            },
+            {
+              "time": 0.42,
+              "x": 1,
+              "y": 1
+            }
+          ]
+        }
+      },
+      "slots": {
+        "symbol": {
+          "rgba": [
+            {
+              "time": 0,
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.1,
+              "color": "ffffffff"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "time": 0.42,
+          "name": "settled"
+        }
+      ]
+    }
+  }
+}

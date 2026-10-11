@@ -1,0 +1,427 @@
+{
+	"_comment": "Banque audio BITE BLOOM. Musiques et jingles : composés par tooling/audio/compose_bite_bloom.py (FluidSynth + GeneralUser GS). Effets sonores : site de présentation Bite Bloom. Construite par tooling/assets/build-audio-sprite.py (voir docs/ASSETS.md). Les sources WAV vivent dans source-assets/, non versionné.",
+	"sourceDir": "../../source-assets/bite-bloom/audio",
+	"gapMs": 400,
+	"cues": [
+		{
+			"name": "music_base",
+			"file": "composed/music_base.wav",
+			"loop": true,
+			"volume": 0.45
+		},
+		{
+			"name": "music_bonus",
+			"file": "composed/music_bonus.wav",
+			"loop": true,
+			"volume": 0.45
+		},
+		{
+			"name": "music_bonus_intense",
+			"file": "composed/music_bonus_intense.wav",
+			"loop": true,
+			"volume": 0.45
+		},
+		{
+			"name": "sting_welcome",
+			"file": "composed/sting_welcome.wav",
+			"loop": false,
+			"volume": 0.5
+		},
+		{
+			"name": "sting_anticipation",
+			"file": "composed/sting_anticipation.wav",
+			"loop": false,
+			"volume": 0.5
+		},
+		{
+			"name": "sting_bonus_trigger",
+			"file": "composed/sting_bonus_trigger.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "sting_bonus_transition",
+			"file": "composed/sting_bonus_transition.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "sting_extra_spins",
+			"file": "composed/sting_extra_spins.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "sting_super_wild",
+			"file": "composed/sting_super_wild.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "bud_bloom_1",
+			"file": "composed/bud_bloom_1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bud_bloom_2",
+			"file": "composed/bud_bloom_2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bud_bloom_3",
+			"file": "composed/bud_bloom_3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bud_bloom_4",
+			"file": "composed/bud_bloom_4.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "win_rollup",
+			"file": "composed/win_rollup.wav",
+			"loop": true,
+			"volume": 0.5
+		},
+		{
+			"name": "sting_bonus_end",
+			"file": "composed/sting_bonus_end.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "sting_return_base",
+			"file": "composed/sting_return_base.wav",
+			"loop": false,
+			"volume": 0.5
+		},
+		{
+			"name": "ui_click_01",
+			"file": "bite-bloom-site/sfx/ui-click.wav",
+			"loop": false,
+			"volume": 0.45
+		},
+		{
+			"name": "ui_click_02",
+			"file": "bite-bloom-site/sfx/ui-click-v1.wav",
+			"loop": false,
+			"volume": 0.45
+		},
+		{
+			"name": "ui_click_03",
+			"file": "bite-bloom-site/sfx/ui-click-v2.wav",
+			"loop": false,
+			"volume": 0.45
+		},
+		{
+			"name": "ui_click_04",
+			"file": "bite-bloom-site/sfx/ui-click-v3.wav",
+			"loop": false,
+			"volume": 0.45
+		},
+		{
+			"name": "spin_start",
+			"file": "bite-bloom-site/sfx/spin-start.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "reel_loop",
+			"file": "bite-bloom-site/sfx/reel-loop.wav",
+			"loop": true,
+			"volume": 0.14
+		},
+		{
+			"name": "reel_stop_1",
+			"file": "bite-bloom-site/sfx/reel-stop-1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "reel_stop_2",
+			"file": "bite-bloom-site/sfx/reel-stop-2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "reel_stop_3",
+			"file": "bite-bloom-site/sfx/reel-stop-3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "reel_stop_4",
+			"file": "bite-bloom-site/sfx/reel-stop-4.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "reel_stop_5",
+			"file": "bite-bloom-site/sfx/reel-stop-5.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "symbol_hit_01",
+			"file": "bite-bloom-site/sfx/symbol-hit.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "symbol_hit_02",
+			"file": "bite-bloom-site/sfx/symbol-hit-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "symbol_hit_03",
+			"file": "bite-bloom-site/sfx/symbol-hit-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "symbol_hit_04",
+			"file": "bite-bloom-site/sfx/symbol-hit-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "premium_hit_01",
+			"file": "bite-bloom-site/sfx/premium-hit.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "premium_hit_02",
+			"file": "bite-bloom-site/sfx/premium-hit-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "premium_hit_03",
+			"file": "bite-bloom-site/sfx/premium-hit-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "premium_hit_04",
+			"file": "bite-bloom-site/sfx/premium-hit-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "cascade_clear",
+			"file": "bite-bloom-site/sfx/cascade-clear.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "cascade_fall",
+			"file": "bite-bloom-site/sfx/cascade-fall.wav",
+			"loop": false,
+			"volume": 0.5
+		},
+		{
+			"name": "cascade_land",
+			"file": "bite-bloom-site/sfx/cascade-land.wav",
+			"loop": false,
+			"volume": 0.5
+		},
+		{
+			"name": "wild_land_01",
+			"file": "bite-bloom-site/sfx/wild-land.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "wild_land_02",
+			"file": "bite-bloom-site/sfx/wild-land-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "wild_land_03",
+			"file": "bite-bloom-site/sfx/wild-land-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "wild_land_04",
+			"file": "bite-bloom-site/sfx/wild-land-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "wild_hop_01",
+			"file": "bite-bloom-site/sfx/wild-hop.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "wild_hop_02",
+			"file": "bite-bloom-site/sfx/wild-hop-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "wild_hop_03",
+			"file": "bite-bloom-site/sfx/wild-hop-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "wild_hop_04",
+			"file": "bite-bloom-site/sfx/wild-hop-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bud_charge_01",
+			"file": "bite-bloom-site/sfx/bud-charge.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "bud_charge_02",
+			"file": "bite-bloom-site/sfx/bud-charge-v1.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "bud_charge_03",
+			"file": "bite-bloom-site/sfx/bud-charge-v2.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "bud_charge_04",
+			"file": "bite-bloom-site/sfx/bud-charge-v3.wav",
+			"loop": false,
+			"volume": 0.55
+		},
+		{
+			"name": "bud_open_01",
+			"file": "bite-bloom-site/sfx/bud-open.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bud_open_02",
+			"file": "bite-bloom-site/sfx/bud-open-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bud_open_03",
+			"file": "bite-bloom-site/sfx/bud-open-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bud_open_04",
+			"file": "bite-bloom-site/sfx/bud-open-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_wake_01",
+			"file": "bite-bloom-site/sfx/vorax-wake.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_wake_02",
+			"file": "bite-bloom-site/sfx/vorax-wake-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_wake_03",
+			"file": "bite-bloom-site/sfx/vorax-wake-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_wake_04",
+			"file": "bite-bloom-site/sfx/vorax-wake-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_bite_01",
+			"file": "bite-bloom-site/sfx/vorax-bite.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_bite_02",
+			"file": "bite-bloom-site/sfx/vorax-bite-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_bite_03",
+			"file": "bite-bloom-site/sfx/vorax-bite-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "vorax_bite_04",
+			"file": "bite-bloom-site/sfx/vorax-bite-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "root_grow_01",
+			"file": "bite-bloom-site/sfx/root-grow.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "root_grow_02",
+			"file": "bite-bloom-site/sfx/root-grow-v1.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "root_grow_03",
+			"file": "bite-bloom-site/sfx/root-grow-v2.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "root_grow_04",
+			"file": "bite-bloom-site/sfx/root-grow-v3.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "multiplier_up",
+			"file": "bite-bloom-site/sfx/multiplier-up.wav",
+			"loop": false,
+			"volume": 0.5
+		},
+		{
+			"name": "win_end",
+			"file": "bite-bloom-site/sfx/win-end.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bonus_open",
+			"file": "bite-bloom-site/sfx/bonus-open.wav",
+			"loop": false,
+			"volume": 0.6
+		},
+		{
+			"name": "bonus_close",
+			"file": "bite-bloom-site/sfx/bonus-close.wav",
+			"loop": false,
+			"volume": 0.6
+		}
+	]
+}

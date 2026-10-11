@@ -1,0 +1,56 @@
+{
+  "win-panel-blank": {
+    "contentRect": [
+      0.23,
+      0.38,
+      0.54,
+      0.23
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "font": "BiteBloom-Numbers",
+    "color": "#531936"
+  },
+  "bonus-panel-blank": {
+    "contentRect": [
+      0.23,
+      0.33,
+      0.55,
+      0.35
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "font": "BiteBloom-Numbers",
+    "color": "#531936"
+  },
+  "multiplier-ring-blank": {
+    "contentRect": [
+      0.31,
+      0.34,
+      0.38,
+      0.33
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "font": "BiteBloom-Numbers",
+    "color": "#531936"
+  },
+  "bud": {
+    "pivot": [
+      0.5,
+      0.859375
+    ],
+    "baselinePx": 440,
+    "states": [
+      "bud-closed",
+      "bud-open"
+    ]
+  },
+  "rules": "Texte, montant, coût, nombre de tours et multiplicateur sont des valeurs du frontend, jamais des pixels."
+}

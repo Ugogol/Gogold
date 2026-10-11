@@ -1,0 +1,112 @@
+{
+	"clips": {
+		"idle": {
+			"frames": [
+				"vorax-idle-000",
+				"vorax-idle-001",
+				"vorax-idle-002",
+				"vorax-idle-003",
+				"vorax-idle-004",
+				"vorax-idle-005",
+				"vorax-idle-006",
+				"vorax-idle-007",
+				"vorax-idle-008",
+				"vorax-idle-009",
+				"vorax-idle-010",
+				"vorax-idle-011",
+				"vorax-idle-012",
+				"vorax-idle-013",
+				"vorax-idle-014",
+				"vorax-idle-015",
+				"vorax-idle-016",
+				"vorax-idle-017",
+				"vorax-idle-018",
+				"vorax-idle-019",
+				"vorax-idle-020",
+				"vorax-idle-021",
+				"vorax-idle-022",
+				"vorax-idle-023",
+				"vorax-idle-024",
+				"vorax-idle-025",
+				"vorax-idle-026",
+				"vorax-idle-027",
+				"vorax-idle-028",
+				"vorax-idle-029",
+				"vorax-idle-030",
+				"vorax-idle-031",
+				"vorax-idle-032",
+				"vorax-idle-033",
+				"vorax-idle-034",
+				"vorax-idle-035",
+				"vorax-idle-036",
+				"vorax-idle-037",
+				"vorax-idle-038",
+				"vorax-idle-039",
+				"vorax-idle-040",
+				"vorax-idle-041",
+				"vorax-idle-042",
+				"vorax-idle-043",
+				"vorax-idle-044",
+				"vorax-idle-045",
+				"vorax-idle-046",
+				"vorax-idle-047",
+				"vorax-idle-048",
+				"vorax-idle-049",
+				"vorax-idle-050",
+				"vorax-idle-051",
+				"vorax-idle-052",
+				"vorax-idle-053",
+				"vorax-idle-054",
+				"vorax-idle-055",
+				"vorax-idle-056",
+				"vorax-idle-057",
+				"vorax-idle-058",
+				"vorax-idle-059",
+				"vorax-idle-060",
+				"vorax-idle-061",
+				"vorax-idle-062",
+				"vorax-idle-063"
+			],
+			"fps": 24.0,
+			"loop": true,
+			"anchor": {
+				"x": 0.51748,
+				"y": 0.98748
+			},
+			"size": {
+				"w": 429,
+				"h": 462
+			}
+		}
+	},
+	"pages": [
+		{
+			"json": "vorax-0.json",
+			"size": [
+				1724,
+				1856
+			]
+		},
+		{
+			"json": "vorax-1.json",
+			"size": [
+				1724,
+				1856
+			]
+		},
+		{
+			"json": "vorax-2.json",
+			"size": [
+				1724,
+				1856
+			]
+		},
+		{
+			"json": "vorax-3.json",
+			"size": [
+				1724,
+				1856
+			]
+		}
+	]
+}

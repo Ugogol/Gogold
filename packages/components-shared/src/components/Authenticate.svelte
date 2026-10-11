@@ -66,6 +66,12 @@
 				stateConfig.betMenuOptions = stateConfig.betAmountOptions.filter((_, index) =>
 					MOST_USED_BET_INDEXES.includes(index),
 				);
+				// [DIVERGENCE GOGOLD] Mise de départ = `defaultBetLevel` du RGS (règle
+				// Engine #242) ; elle restait à 1. Un round actif la remplace plus bas.
+				if (authenticateData.config?.defaultBetLevel) {
+					stateBet.betAmount = authenticateData.config.defaultBetLevel / API_AMOUNT_MULTIPLIER;
+					stateBet.wageredBetAmount = stateBet.betAmount;
+				}
 			}
 
 			// round
@@ -110,23 +116,37 @@
 		stateBet.betAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
 		stateBet.wageredBetAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
 		stateBet.activeBetModeKey = stateUrlDerived.mode();
+		// [DIVERGENCE GOGOLD] Devise de l'URL (règle Engine #172) ; USD sinon.
+		if (stateUrlDerived.currency()) stateBet.currency = stateUrlDerived.currency();
 
-		const data = await requestReplay({
-			rgsUrl: stateUrlDerived.rgsUrl(),
-			game: stateUrlDerived.game(),
-			mode: stateUrlDerived.mode(),
-			version: stateUrlDerived.version(),
-			event: stateUrlDerived.event(),
-		});
+		// [DIVERGENCE GOGOLD] Un échec de chargement affiche une erreur (règle
+		// Engine #171) au lieu d'une exception silencieuse.
+		try {
+			const data = await requestReplay({
+				rgsUrl: stateUrlDerived.rgsUrl(),
+				game: stateUrlDerived.game(),
+				mode: stateUrlDerived.mode(),
+				version: stateUrlDerived.version(),
+				event: stateUrlDerived.event(),
+			});
 
-		if(data) {
 			// @ts-ignore
-			stateBet.betToResume = {
+			if (data?.error || !data?.state) throw data ?? { error: 'Empty replay' };
+
+			const bet = {
 				...data,
 				event: '0',
 				active: true,
 				mode: stateUrlDerived.mode(),
 			};
+			// @ts-ignore
+			stateBet.betToResume = bet;
+			// Copie pour le bouton « rejouer » (`UIReplay`).
+			// @ts-ignore
+			stateBet.replayBet = bet;
+		} catch (error) {
+			console.error(error);
+			stateModal.modal = { name: 'error', error };
 		}
 	};
 
