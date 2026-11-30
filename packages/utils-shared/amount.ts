@@ -3,9 +3,12 @@ import { stateI18n } from 'state-shared';
 import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 import { stateBet } from 'state-shared';
 
+// [DIVERGENCE GOGOLD] Monnaies sociales affichées GC / SC (retour Engine
+// 2026-11-28) : XEC s'écrivait « XEC 1,000.00 » ; il s'affiche SC, comme XSC.
 const NO_LOCALISATION_CURRENCY_MAP: Record<string, string> = {
 	XGC: 'GC',
 	XSC: 'SC',
+	XEC: 'SC',
 };
 
 // bookEventAmount: is the amount or win numbers in the events of books, e.g. the amount in setTotalWin bookEvent
@@ -44,6 +47,14 @@ const currencyDigits = (currency: string) => {
 	}
 };
 
+// [DIVERGENCE GOGOLD] Cryptomonnaies (règle Engine #219) : `Intl` ne connaît
+// pas leurs décimales (BTC sortait « BTC 10.00 ») ou plante sur les codes de
+// plus de 3 lettres. Format Engine : « 10.000000 BTC », code APRÈS le montant.
+// N'ajouter une devise ici que si la doc RGS d'Engine en donne le format.
+const CRYPTO_CURRENCY_DIGITS: Record<string, number> = {
+	BTC: 6,
+};
+
 const fractionDigitsFor = (value: number, digits: number) => {
 	const absolute = Math.abs(value);
 	if (absolute === 0 || absolute >= 10 ** -digits) return digits;
@@ -57,6 +68,11 @@ export const numberToCurrencyString = (value: number) => {
 	if (stateBet.currency in NO_LOCALISATION_CURRENCY_MAP) {
 		const digits = fractionDigitsFor(amount, 2);
 		return `${amount.toFixed(digits)} ${NO_LOCALISATION_CURRENCY_MAP[stateBet.currency]}`;
+	}
+
+	if (stateBet.currency in CRYPTO_CURRENCY_DIGITS) {
+		const digits = fractionDigitsFor(amount, CRYPTO_CURRENCY_DIGITS[stateBet.currency]);
+		return `${amount.toFixed(digits)} ${stateBet.currency}`;
 	}
 
 	const digits = currencyDigits(stateBet.currency);

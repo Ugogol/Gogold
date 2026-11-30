@@ -53,7 +53,7 @@
 		{#if props.content}
 			<BaseContent maxWidth="100%">
 				<BaseScrollable type="column">
-					{@render props.content({ list: buyList, select })}
+					{@render props.content({ list: buyList, activateList, select })}
 				</BaseScrollable>
 			</BaseContent>
 		{:else}

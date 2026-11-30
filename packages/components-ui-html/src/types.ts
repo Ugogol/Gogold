@@ -11,5 +11,7 @@ export type EmitterEventModal =
  */
 export type BuyBonusContent = {
 	list: import('state-shared').BetModeData[];
+	/** Modes à activer (`type: 'activate'`), affichés par le SDK dans le même panneau. */
+	activateList: import('state-shared').BetModeData[];
 	select: (mode: string) => void;
 };

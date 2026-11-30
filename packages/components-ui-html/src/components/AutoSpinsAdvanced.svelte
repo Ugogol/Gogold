@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { slide } from 'svelte/transition';
-	import { stateBetDerived } from 'state-shared';
 	import { DropdownToggle } from 'components-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 
@@ -24,9 +23,14 @@
 	});
 </script>
 
+<!--
+	[DIVERGENCE GOGOLD] Toujours ouvrable : il était désactivé dès qu'un mode de
+	spin à activer était en cours (Wild Spins, x32 Spins), et un clic ne faisait
+	rien (retour Engine 2026-11-28). Les limites se mesurent sur le SOLDE
+	(`createIntermediateMachineAutoBet`) : elles valent pour tous les modes.
+-->
 <DropdownToggle
 	{open}
-	disabled={stateBetDerived.activeBetMode().type === 'activate'}
 	onchange={(value) => {
 		open = value;
 		eventEmitter.broadcast({ type: 'soundPressGeneral' });

@@ -62,13 +62,19 @@ function createPlayer<TSoundName extends string, TPlay extends Function>(playerO
 		if (existingSound) {
 			existingSound.soundVolume = fadeOptions.to;
 
+			const from = fadeOptions.from * playerVolume * existingSound.soundConfig.volume;
+			const to = fadeOptions.to * playerVolume * existingSound.soundConfig.volume;
+			// [DIVERGENCE GOGOLD] Howler 2.2.4 ne termine jamais un fondu dont les
+			// deux bornes sont égales (son intervalle tourne indéfiniment) — c'est le
+			// cas de TOUT fondu quand le joueur a coupé le son (`playerVolume` = 0).
+			// Le volume est alors posé directement.
+			if (from === to) {
+				playerOptions.howl.volume(to, existingSound.soundId);
+				return;
+			}
+
 			//Adjust the whole player volume	howl
-			playerOptions.howl.fade(
-				fadeOptions.from * playerVolume * existingSound.soundConfig.volume,
-				fadeOptions.to * playerVolume * existingSound.soundConfig.volume,
-				fadeOptions.duration,
-				existingSound.soundId,
-			);
+			playerOptions.howl.fade(from, to, fadeOptions.duration, existingSound.soundId);
 		}
 	};
 

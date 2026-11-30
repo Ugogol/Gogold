@@ -15,20 +15,22 @@
 	const disabled = $derived(!stateXstateDerived.isIdle());
 	const active = $derived(stateBetDerived.activeBetMode()?.type === 'activate');
 
+	// [DIVERGENCE GOGOLD] voir `skin.ts`.
+	const uiSkin = getContextUiSkin();
+
 	const openModal = () => (stateModal.modal = { name: 'buyBonus' });
 	const disableActiveBetMode = () => (stateBet.activeBetModeKey = 'BASE');
 	const onpress = () => {
 		eventEmitter.broadcast({ type: 'soundPressGeneral' });
 
-		if (active) {
+		// [DIVERGENCE GOGOLD] voir `skin.ts` (`buyBonusOpensMenu`).
+		if (active && !uiSkin?.buyBonusOpensMenu) {
 			disableActiveBetMode();
 		} else {
 			openModal();
 		}
 	};
 
-	// [DIVERGENCE GOGOLD] voir `skin.ts`.
-	const uiSkin = getContextUiSkin();
 	const showLabel = !uiSkin?.hidesLabel?.('buyBonus');
 	const hidden = uiSkin?.hides?.('buyBonus') ?? false;
 

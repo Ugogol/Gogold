@@ -20,12 +20,22 @@ export function createPlayOnce<TSoundName extends string>(options: {
 
 		options.initSoundVolume(sound.soundName);
 
-		options.howl.on('end', (soundIdOnEnd) => {
-			if (soundIdOnEnd === soundId) {
+		// [DIVERGENCE GOGOLD] `once(…, soundId)` au lieu de `on` : chaque son joué
+		// ajoutait un écouteur `end` jamais retiré sur le Howl partagé. Ils
+		// s'accumulaient sur toute la session (des milliers) et tous étaient
+		// rappelés à chaque fin de son, boucles de musique comprises.
+		options.howl.once(
+			'end',
+			() => {
 				options.howl.stop(soundId);
-				delete options.getSoundMap()[sound.soundName];
-			}
-		});
+				// Le son a pu être relancé entre-temps (`forcePlay`) : ne l'oublier
+				// que s'il s'agit encore de celui-ci.
+				if (options.getSoundMap()[sound.soundName]?.soundId === soundId) {
+					delete options.getSoundMap()[sound.soundName];
+				}
+			},
+			soundId,
+		);
 	};
 
 	const soundPlayMap = {

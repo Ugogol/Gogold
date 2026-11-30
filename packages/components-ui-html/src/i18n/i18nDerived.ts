@@ -1,9 +1,10 @@
-import { stateI18nDerived, stateUrlDerived } from 'state-shared';
+import { stateConfig, stateI18nDerived, stateUrlDerived } from 'state-shared';
 
 // [DIVERGENCE GOGOLD] Vocabulaire social (`social=true`, règles Engine #77) pour
 // les libellés qui emploient un mot réservé — même procédé que
-// `components-ui-pixi/src/i18n/i18nDerived.ts` (`bet`, `buyBonus`).
-const social = () => stateUrlDerived.social();
+// `components-ui-pixi/src/i18n/i18nDerived.ts` (`bet`, `buyBonus`). Le mode
+// social vient de l'URL OU de la juridiction (`socialCasino`), comme dans le jeu.
+const social = () => stateUrlDerived.social() || Boolean(stateConfig.jurisdiction?.socialCasino);
 
 export const i18nDerived = {
 	bet: () => (social() ? 'PLAY' : stateI18nDerived.translate('BET')),

@@ -46,6 +46,12 @@ export type UiSkin = {
 	 * Seul `buyBonus` le consulte aujourd'hui.
 	 */
 	hides?: (key: string) => boolean;
+	/**
+	 * Le bouton d'achat ouvre TOUJOURS le panneau d'achat, même quand un mode à
+	 * activer est en cours (le SDK le désactive alors d'un appui). Pour un jeu
+	 * dont les modes à activer se gèrent dans le panneau lui-même.
+	 */
+	buyBonusOpensMenu?: boolean;
 	/** Style des libellés et montants (`UiLabel`) — fusionné à celui de Stake. */
 	labelStyle?: Record<string, unknown>;
 	/**

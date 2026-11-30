@@ -26,7 +26,11 @@
 			multiView: false,
 			antialias: true,
 			clearBeforeRender: true,
-			preference: 'webgpu',
+			// [DIVERGENCE GOGOLD] WebGL plutôt que WebGPU. La page de jeu de Stake
+			// interdit `eval` (CSP) : sans le module `pixi.js/unsafe-eval` Pixi ne
+			// démarre pas (écran noir), et avec lui le rendu WebGPU de Pixi 8.8.1 est
+			// corrompu sur un vrai GPU. WebGL + ce module : rendu correct, vérifié.
+			preference: 'webgl',
 			powerPreference: 'high-performance',
 			resolution: devicePixelRatio.current,
 			resizeTo: window,
