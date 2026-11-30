@@ -55,7 +55,8 @@ apps/<game>/
         ├── audio/
         ├── fonts/
         ├── spines/
-        └── sprites/
+        ├── sprites/
+        └── video/        [CONVENTION GOGOLD] intro studio uniquement
 ```
 
 Un **runtime asset** est un fichier réellement chargé par le jeu lorsque le
@@ -69,6 +70,13 @@ images/ graphics/ textures/  → utiliser sprites/
 animations/                  → utiliser spines/ ou sprites/
 sounds/                      → utiliser audio/
 ```
+
+**[CONVENTION GOGOLD]** `video/` ne contient que l'intro du studio,
+`video/gogoldIntro.mp4`, lue par `GoGoldIntro` (`packages/gogold-ui`). C'est
+un fichier statique comme les autres, PAS un import Vite : le build Stake
+intègre tout import en `data:` (`assetsInlineLimit: Infinity`), ce qui
+mettrait 1 Mo de base64 dans le JavaScript. Format : MP4 H.264, `yuv420p`,
+sans piste audio, métadonnées (`moov`) en tête de fichier, quelques secondes.
 
 ## 3. Convention générale : camelCase — **[PATTERN SAMPLE]** → **[CONVENTION GOGOLD]**
 
@@ -504,56 +512,90 @@ mesurables d'un art du pack. Masters dans `source-assets/bite-bloom/ui/`.
 | Runtime | Source | Transformation |
 | --- | --- | --- |
 | `sprites/ui/cell-win-frame-thick.webp` | `cell-win-frame.png` (kit) | bordure peinte étirée vers l'intérieur de 21 à 42 px (remappage radial du contour), même texture |
-| `sprites/ui/multiplier-ring.webp` | `multiplier-ring-blank.png` (kit) | niveaux de gris éclaircis, pour être TEINTÉ par le jeu (rampe vert → rouge flamme) |
-| `sprites/ui/ui-button-blank.webp` | `spin-idle.png` (kit) | flèche effacée : disque crème rempli par diffusion depuis son bord (centre 199,8 ; 190,1 ; rayon 123 sur 384) |
+| `sprites/multiplier-cells/multiplier-cells.{json,webp}` | pack « Bite_Bloom_Multipliers_v8 » (`source-assets/bite-bloom/multipliers-v8/`) | **GÉNÉRÉ** par `apps/bite-bloom/rig/multiplier_cells.py` : poses fixes du pack (`static/512`) réduites à 256 — case classique et pierres colorées `mcell-back-<v>`, rebords et chiffres `mcell-front-<v>` — plus le masque (`mcell-wipe`) et la lumière (`mcell-band`) de la vague dessinée, et la lueur blanche des cases (`mcell-glow`, calquée sur la silhouette de la pierre, teintée par le jeu). Étalonnage runtime (`grade`, pack inchangé) : saturation baissée, relief renforcé sur les pierres colorées, dalle classique apaisée au centre ; il s'applique aussi aux douze montées. 2048 × 1030, 0,4 Mo. Remplace la planche v2 (archivée dans `board/runtime-multipliers-v2/`) |
+| `sprites/multiplier-anim/upgrade_*.{json,webp}` | montées du pack, profil 256 (`animations/256/`) | **GÉNÉRÉ** par le même script : une planche par montée (12), une image sur deux (30 images/s, la dernière gardée), calques `-b-` et `-f-`. 2048 × 1288 (×4096 : 2048 × 1804), 0,32 à 0,56 Mo. Chargées à la demande par le jeu. Les retours à la case classique du pack ne sont pas exportés : refaits en Pixi |
+| `sprites/ui/multiplier-cell-x{2,16,32,256,4096}.webp` | `static/512/cell_xNNNN.png` du pack v8 | cases complètes réduites (320 px ; 384 pour ×32) : règles du jeu, carte MULTIPLIERS du chargement (×256), emblème de la carte x32 SPINS (×32) |
+| ~~`sprites/ui/ui-button-blank.webp`~~ (retiré : barre GoGold, `packages/gogold-ui`) | `spin-idle.png` (kit) | flèche effacée : disque crème rempli par diffusion depuis son bord (centre 199,8 ; 190,1 ; rayon 123 sur 384) |
+| ~~`sprites/ui/badge-x32.webp`~~ (remplacé par `multiplier-cell-x32.webp`) | `multiplier-ring.webp` + police `BiteBloomVictory` | badge ×32 recomposé par `tooling/assets/multiplier-badge.py` ; archivé dans `board/runtime-before-multipliers-v2/` |
+| `sprites/ui/buy-wild.webp` | case `wild` de l'atlas `symbols` | découpée telle quelle (384²) : emblème de l'offre BONUS du menu d'achat GoGold |
 | `sprites/paytable/*.webp` | sprites de symboles du kit | 128 px, pour la table de gains HTML |
-| ~~`spines/vorax/vorax.json`~~ (retiré, remplacé par les images de `sprites/vorax/`) | rig du pack `bite-bloom-motion-v2` (inchangé) | POSE DE REPOS seule retouchée, pour retrouver la gueule plus fermée de la première version (`bite-bloom-integration-v1`) : `jaw_upper` y −30, `eye_left`/`eye_right` y −14, `jaw_lower` rotation −3°. Les animations s'ajoutent à cette pose et ne changent pas |
-| `sprites/ui/loading.webp` | `loading.png` du site (onglet Interface) | barre entière à ses proportions (2152 × 700 → 1400 × 455) ; remplace la version carrée 768 px du kit (`source-assets/bite-bloom/ui/unused/loading-kit-768.webp`) |
-| `sprites/ui/rules-header.webp`, `paytable-header.webp` | gabarits `rules.png` / `paytable.png` du kit | couronne découpée en entier (pleine largeur), bas fondu en dégradé dans le papier au lieu d'une coupe nette ; schémas sous le titre effacés. Remplacent `info-header-rules` / `info-header-petals` (mal recadrés), conservés dans `source-assets/bite-bloom/ui/unused/` |
-| `sprites/ui/hud-rail.webp` | `hud.png` du site (onglet Interface) | rail ENTIER, couronne comprise (la rogner laissait une coupe nette), 1600 px, WebP q92 ; master `source-assets/bite-bloom/ui/interface/` |
-| `fonts/BiteBloomVictory.webp`, `spines/symbols/symbols.webp`, `spines/vorax/vorax-parts.webp` | atlas du pack (pages 2048² remplies à 25 %) | REPACKÉS par `tooling/assets/repack-atlas.py` : police sans réduction (1208×1784), symboles ×0,833 (régions 320 px, 976×1948), Vorax ×0,85 (1800×1336). Taille affichée inchangée (elle vient du squelette / de la taille de police). Originaux dans `source-assets/bite-bloom/atlas-originals/` |
-| `sprites/ui/win-panel-blank.webp`, `bonus-panel-blank.webp` | pack | réduits à leur taille d'affichage max (~1,5 px par unité, écran 1440p) : 1400, 1200 px |
-| `sprites/vorax/vorax-{0..4}.{json,webp}`, `vorax.frames.json` | packs `bite-bloom-idle-slot-pack` et `bite-bloom-reactions-slot-pack` (384 px), dans `source-assets/bite-bloom/vorax-frames/` | repackés par `tooling/assets/pack-frame-animation.py` idle seul, version HD 512 : rogné à son enveloppe commune (ancrage recalculé), 64 images à 24 i/s, WebP q82. 4 pages, ~49 Mio décodés, 3,6 Mo. Les réactions ont été retirées (pages archivées dans `vorax-frames/runtime-with-reactions/`). Chargés hors téléphone uniquement. L'ancien rig Spine est archivé dans `source-assets/bite-bloom/vorax-spine-v2/` |
+| ~~`spines/vorax/vorax.json`~~ (ancien rig, retiré ; le nom est repris par le Spine de 2026-10) | rig du pack `bite-bloom-motion-v2` (inchangé) | POSE DE REPOS seule retouchée, pour retrouver la gueule plus fermée de la première version (`bite-bloom-integration-v1`) : `jaw_upper` y −30, `eye_left`/`eye_right` y −14, `jaw_lower` rotation −3°. Les animations s'ajoutent à cette pose et ne changent pas |
+| `sprites/ui/loading.webp` | `loading.png` du site (onglet Interface) | barre entière à ses proportions (2152 × 700 → 1400 × 455), puis ×1,5 par Real-ESRGAN (2100 × 682) ; remplace la version carrée 768 px du kit (`source-assets/bite-bloom/ui/unused/loading-kit-768.webp`) |
+| ~~`sprites/ui/rules-header.webp`, `paytable-header.webp`~~ (retirés : pages d'infos dans la DA GoGold, `GoGoldInfoCard`) | gabarits `rules.png` / `paytable.png` du kit | couronne découpée en entier (pleine largeur), bas fondu en dégradé dans le papier au lieu d'une coupe nette ; schémas sous le titre effacés. Remplacent `info-header-rules` / `info-header-petals` (mal recadrés), conservés dans `source-assets/bite-bloom/ui/unused/` |
+| ~~`sprites/ui/hud-rail.webp`~~ (retiré : barre GoGold, `packages/gogold-ui`) | `hud.png` du site (onglet Interface) | rail ENTIER, couronne comprise (la rogner laissait une coupe nette), VIERGE (les mots sont écrits par `RailWords` ; version peinte dans `ui/painted-text/`), agrandi par Real-ESRGAN à la définition du master (2172 × 692), WebP q92 — ne jamais repartir de `hud.png`, qui porte les mots peints ; master `source-assets/bite-bloom/ui/interface/` |
+| `fonts/BiteBloomVictory.webp`, `spines/symbols/symbols.webp`, `spines/vorax/vorax-parts.webp` | atlas du pack (pages 2048² remplies à 25 %) | REPACKÉS par `tooling/assets/repack-atlas.py` : police sans réduction (1208×1784), symboles d'abord ×0,833 (régions 320 px) puis **remontés à ×1 (régions 384 px, 1168×2332, 690 Ko)** : 320 px manquaient de définition sur Retina, Vorax ×0,85 (1800×1336). Taille affichée inchangée (elle vient du squelette / de la taille de police). Originaux dans `source-assets/bite-bloom/atlas-originals/` |
+| `sprites/ui/bonus-panel-blank.webp` | pack | réduit à sa taille d'affichage max (~1,5 px par unité, écran 1440p) : 1200 px. L'ancien `win-panel-blank.webp` est archivé dans `source-assets/bite-bloom/ui/runtime-before-win-celebrations/` |
+| `sprites/win-celebrations/{core,bloom,wings,title-<palier>}.webp` + `wings.json` | pack « Bite Bloom — Floraison des gains » v1 (copie intégrale : `source-assets/bite-bloom/win-celebrations-v1/`) | **GÉNÉRÉ** par `apps/bite-bloom/rig/win_celebrations.py` : résidus de détourage effacés (poussières et liseré semi-transparents loin des formes, jusqu'à 36 % d'opacité : ils traçaient des contours fantômes par-dessus les ailes), couronne, floraison arrière, ailes à 75 % (1330 × 665 : jamais plus de ~720 px à l'écran ; images renommées `win-wing-left` / `-right`) et cinq titres peints, toiles entières, WebP q90 (~0,9 Mo en tout). NON repris, à la demande : effets lumineux `fx/` (halo elliptique, anneau), fond sombre ovale du montant (`amount-plate.png`), police du pack (le montant garde `BiteBloomVictory`). Poses : `src/game/winCelebration.ts` (recopie de `design.json`) |
+| `spines/vorax/vorax.{json,atlas,webp}` | **livraison v5 « cou corrigé pendant la mastication »** (`source-assets/bite-bloom/vorax-spine-v5/delivered/`, LISEZ-MOI, `validation-cou.json`), sur la v4 « raccord du ventre » : tronc et cou en un seul maillage pondéré, idle continu de 6,04 s (`idle_curieux`, alias `idle`), `breathe` 4,8 s. La v5 ajoute l'os `neck_base` et le slot `neck_continuity` (attachement commun derrière les deux têtes, région `closed_head`), et porte la rotation de tête du croc (`video_rebuild`) sur l'os `head` au lieu de déformations. Atlas et page identiques à la v4. Slot `neck_bridge` conservé sans attachement : ne pas le réactiver ; garder `neck_continuity` derrière les têtes | JSON allégé par `apps/bite-bloom/rig/vorax.py` (maillages du setup intacts ; clés interpolables retirées, déformations compactées) : 3,1 → 1,3 Mo (224 Ko gzip), écart ≤ 0,09 unité (< 0,2 px en 4K) mesuré sur les 4 animations à 120 i/s avec `spine-core`, aucun triangle retourné. Page 2048 de la v4 réencodée WebP q90 (2,2 → 0,52 Mo, ~38 dB, alpha identique). Le jeu joue `idle` en boucle au repos et `video_rebuild` sur certains gains (`VoraxDirector`). ~16 Mio décodés. Chargé hors téléphone uniquement. Runtimes précédents archivés dans `vorax-spine-v4/runtime-before-v4/` (v3) et `vorax-spine-v5/runtime-before-v5/` (v4) |
 | `fonts/montserrat-{latin,latin-ext,cyrillic,vietnamese}-wght-normal.woff2` | `@fontsource-variable/montserrat` 5.3.0 (OFL 1.1, archive dans `source-assets/bite-bloom/fonts/`) | police de l'UI Stake, enregistrée sous le nom `proxima-nova` par `src/game/fonts.ts` (Proxima Nova est commerciale, chargée avant depuis Typekit). Variable : toutes les graisses par fichier ; `unicode-range` → seul l'alphabet affiché est téléchargé (latin 38 Ko). Licence : `fonts/OFL-Montserrat.txt` |
 | `fonts/BiteBloomVictory.fnt` | police du pack | + 1 266 paires de crénage chiffre ↔ lettre / ponctuation (`tooling/assets/kern-bitmap-font.py`) : les chiffres à chasse fixe laissaient un trou avant la ponctuation (« x2 , »). Paires chiffre-chiffre intactes (compteurs). À relancer après tout repack |
-| `sprites/ui/logo.webp` | `source-assets/bite-bloom/ui/logo-master.png` (1536 × 1024, fond sombre) | détouré (`logo.png`, fond et halo retirés), réduit à 800 × 506, WebP q88 |
+| `spines/charge-flower/charge-flower.{json,atlas,webp}` | rig « Floraison v5 » (`source-assets/bite-bloom/charge-flower-v5/delivered/`) : 7 PNG, `rig.json`, `parts.json`, `open-60fps.json` (145 poses, 2,4 s) et lecteur SVG de référence — format MAISON, pas un projet Spine | **GÉNÉRÉ** par `apps/bite-bloom/rig/charge_flower.py`, traduction exacte en Spine 4.2 : un os par pièce (repère SVG Y bas → Spine Y haut ; le `skewX` du lecteur devient `shearY` + `scaleY`), origine à la pointe de la couronne (point d'accroche à la tige). Animations `closed`, `open` (poses livrées), `open_idle` (balancement du lecteur, 0,35°, boucle de 8,98 s), `close` (ouverture rejouée à l'envers, 0,5 s) ; clés allégées (`simplify`). Page refaite depuis les PNG sources ×0,4 (l'atlas livré, 2048² à ×0,75, pesait 16 Mio décodés pour une fleur de ~200 px) : 587 × 1104, 2,5 Mio, 122 Ko ; JSON 29 Ko. Remplace le fondu `bud-closed` → `bud-open` de `ChargeMeter` (`bud-closed.webp` reste pour les règles HTML, `bud-open.webp` pour les astuces et l'écran de chargement) |
+| `spines/logo/logo.{json,atlas,webp}` | Spine 4.2 livré (`source-assets/bite-bloom/logo-spine-v1/delivered/`) | animation `bloom` (16 s) : douze pétales et feuilles qui oscillent, reflet additif découpé aux lettres. **Piste du reflet remplacée par Gogold** (`apps/bite-bloom/rig/logo_sheen.py`, qui écrit le JSON runtime) : livrée, elle traversait en 12 s sur une course deux fois plus large que le mot ; désormais 1,1 s d'un bord à l'autre des lettres, deux fois par boucle. Page 2048² rognée à sa partie utile (1971 × 1056, WebP q90, 0,2 Mo), Dessin 800 × 506 centré sur l'origine, toile 960 × 620 : `GAME_LOGO.canvasRatio`. Écran de chargement et colonne de gauche. Remplace `sprites/ui/logo.webp` (image fixe, archivée dans `ui/runtime-before-logo-spine/`) |
 
 | `spines/symbols/symbols.json`, `spines/vorax/vorax.json` | exports Spine | nombres arrondis à 4 décimales, JSON compact : 1,75 Mo → 0,42 Mo et 1,07 Mo → 0,28 Mo (parsing plus rapide sur mobile). Originaux dans `atlas-originals/` |
-| `sprites/background/bonus-world.webp` | `bonus-world.jpg` | JPEG → WebP q88 : 507 → 239 Ko |
+| ~~`sprites/background/bonus-world.webp`~~ (remplacé par le décor de nuit Spine) | `bonus-world.jpg` | JPEG → WebP q88 : 507 → 239 Ko |
 | ~~`stake-engine-loader.webp`~~ (retiré) | `stake-engine-loader.gif` du sample | Le chargeur « Powered By Stake engine » est interdit par les règles d'approbation Engine (#275) : `LoaderStakeEngine` n'est plus monté. Fichiers archivés dans `source-assets/bite-bloom/ui/` |
 
 `repack-atlas.py` couvre les deux formats que le preset TexturePacker validé
 (`pixijs4`) ne produit pas : atlas Spine et police bitmap BMFont. Les feuilles
 PixiJS restent faites avec TexturePacker.
 | `sprites/ui/super-wild.webp` | `guaranteed-wild.png` du site Bite Bloom (le site n'a pas de visuel « Super Wild ») | 384 px ; master `source-assets/bite-bloom/symbols/super-wild-guaranteed-wild-1254.png` |
-| `sprites/fx/petals.{json,webp}` | pétales, feuille et pollen du kit | spritesheet 6 frames de 96 px pour le `ParticleEmitter` du SDK (panneaux de gain) ; master `source-assets/bite-bloom/fx/petals.png` |
+| `spines/symbols/symbols.json` | `apps/bite-bloom/rig/symbols.base.json` (export du pack, arrondi) | **GÉNÉRÉ** par `tooling/assets/rig-spine-mesh.py` depuis la spec `apps/bite-bloom/rig/symbol_motion.py` : maillage refait en grille 19 × 19, 3 à 4 os par symbole à ses articulations dessinées, poids par masques doux ; ajoute `idle_/win_/land_/clear_<skin>` pour les 9 symboles joués. Aucune image redessinée ni découpée, atlas inchangé. 0,42 → 0,66 Mo (103 Ko gzip). Ne jamais éditer le fichier généré : modifier la spec et relancer (commande en tête de `symbol_motion.py`) |
 
-### Décor animé en couches — BITE BLOOM
+### Décors animés jour / nuit (Spine) et cadre du plateau — BITE BLOOM
 
-Le fond Base est découpé par `tooling/assets/split-sky-layers.py` en trois
-couches au même cadre 1672×941 : ciel sans nuages, nuages mobiles, premier
-plan (relief, champignons, plantes). Classement par couleur, calibré sur le ciel
-lavande ; les nuages à animer et les zones fixes (lunes) sont décrits dans
-`source-assets/bite-bloom/backgrounds/world-layers/spec.json`.
+Livraison Spine 4.2 de l'artiste (v5, « Décors, corbeau et ver ») : on prend
+la SCÈNE COMPLÈTE de chaque ambiance — la peinture (région `landscape`), le
+nuage détouré qui traverse le ciel (36 s), les feuilles animées, le corbeau
+(vues et clignements) et le ver qui sort des failles, avec ses pierres et sa
+feuille de premier plan ; la nuit ajoute étoiles scintillantes et pollen. La
+livraison propose aussi décor, corbeau et ver séparés : non retenus, la scène
+garde l'ordre de dessin de l'artiste (feuilles devant le corbeau, pierres
+devant le ver) sans rien replacer. Jour = jeu de base, nuit = Bonus (fondu
+croisé `FadeContainer`). Le cadre du plateau est une image FIXE (page du
+Spine aux plantes carnivores, sans animation).
 
-| Runtime | Rôle |
-| --- | --- |
-| `sprites/background/world/sky.webp` | ciel, nuages mobiles effacés (dégradé du ciel ligne par ligne) |
-| `sprites/background/world/front.webp` | premier plan, alpha net, à partir de `frontTop` |
-| `sprites/background/world/cloud-*.webp` | un sprite par nuage mobile, alpha démélangé du ciel |
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| `spines/world/world-{day,night}.{json,atlas,webp}` | `source-assets/bite-bloom/spine-world-v5/delivered/04_Scene_Complete_{Jour,Nuit}/` | **GÉNÉRÉ** par `apps/bite-bloom/rig/world.py v5 <realesrgan.exe>`. Un squelette par ambiance (la nuit a ses étoiles). Animation livrée `loop` (36 s) SCINDÉE en `sky` (le nuage, 36 s), `life` (corbeau, feuilles, étoiles, pollen : 12 s) et `worm` (le ver, 48 s), jouées ensemble (`WORLD_TRACKS`). **Ver RETIRÉ le 2026-11-23 à la demande** (`drop_worm` : piste `worm` supprimée, pièces du ver sans attachement ; pierres et feuille de la faille conservées) — le paragraphe sur sa retouche ci-après ne s'applique plus : la livraison recopiait trois fois le cycle de 12 s pour suivre le nuage ; le script vérifie la répétition, timeline par timeline, avant de n'en garder qu'un. **Ver retouché par Gogold** (demande : trop fréquent, trop rapide) : un passage toutes les 48 s au lieu de 12, reptation sur la pierre plate ralentie ×2 avec entrée et sortie en douceur ; sortie de la faille et descente à vitesse livrée, clignement intact. Clés retirées quand l'interpolation de leurs voisines les restitue à moins de 0,05 unité ou degré (le ver était échantillonné à 60 images/s, les feuilles en courbes presque droites) ; écart mesuré < 0,07 arrondi compris. JSON 4,7 / 5,6 Mo → 0,47 / 0,57 Mo (`time` et `uvs` à 6 décimales, le reste à 3). Régions ×1,5 une à une (Real-ESRGAN, `upscale_page` de `prepare-spine.py`) et rangées sur la plus petite page (ligne d'horizon, la page livrée était à moitié vide) : 3667 × 1423 / 3664 × 1426, WebP q92 0,71 / 0,89 Mo, ~20 Mo décodés chacune |
+| `sprites/background/world-{day,night}-card.webp` | région `landscape` de la page ×1,5 (même script) | vignettes 1000 px des cartes du menu d'achat |
+| `sprites/board/board-frame.webp` | page du Spine `source-assets/bite-bloom/board/frame-spine-v1/delivered/` | le cadre aux plantes carnivores est affiché FIXE, sans son animation (`fixed_frame_idle`) : le Spine n'avait qu'un maillage sur toute la toile, sa page ×1,5 (1254 → 1881²) suffit, ramenée à 1600² (0,4 Mo, 9,8 Mo décodés contre 13,5 : couvre encore un écran Retina). Runtime Spine complet archivé dans `board/runtime-frame-spine-v1/` |
 
-Superposées sans décalage, les couches redonnent le décor d'origine (écart
-moyen 0,4/255). Positions : `BACKGROUND_MOTION` dans `constants.ts`.
+**Cadre BIOLUMINESCENT (2026-11-27)** — remplace le cadre aux plantes carnivores
+(archivé dans `source-assets/bite-bloom/board/frame-bioluminescent-v1/runtime-before/`).
 
-Les trois nuages du HAUT DÉRIVENT de gauche à droite sur toute la largeur, en
-boucle (`cloudDrift`), derrière les champignons et devant les lunes. Ils sont
-découpés avec `"whole": true` dans le spec : tout ce qui n'est pas du ciel dans
-leur boîte part avec eux (ombrages, fragments), sinon ces pixels restaient
-peints dans le ciel et apparaissaient une fois le nuage parti. Leurs bords
-coupés par le cadre sont fondus irrégulièrement. Le nuage d'horizon
-(`mid-left`), fondu dans la brume, garde un simple balancement. Le fond Bonus, trop texturé pour être découpé proprement, n'est
-animé que par des particules. Régénérer les couches impose de recopier les
-positions de `layers.json` dans `BACKGROUND_MOTION`.
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| `sprites/board/board-frame.webp` (cadre éteint), `board-rim.webp` (liseré), `board-halo.webp`, `board-lamps.{json,webp}` (huit capsules) | livraison « Bite_Bloom_Board_Bioluminescent » (`source-assets/bite-bloom/board/frame-bioluminescent-v1/delivered/` : `board.json`, `board-lights.mjs`, `INTEGRATION.md`, aperçu HTML) | **GÉNÉRÉ** par `apps/bite-bloom/rig/board_bioluminescent.py` : cadre et liseré AMINCIS ×0,5 à la demande (tout ce qui est hors de l'ouverture est ramené vers elle : bandes comprimées dans leur épaisseur, coins réduits uniformément, capsules des milieux recollées réduites uniformément avec un raccord fondu — rien n'est redessiné), halo et atlas en WebP sans perte, feuille PixiJS `lamp-<id>` pour l'atlas. Toile amincie 1076, ouverture 898 : `BOARD_FRAME` vaut 1076/898 dans tous les layouts ; capsules et halos réduits de moitié (`BOARD_LIGHTS`). Lumières : `BoardLights.svelte`, courbes recopiées dans `src/game/boardLights.ts`, positions dans `BOARD_LIGHTS` ; fusion additive (le mode Écran du document demanderait les modes avancés de PIXI) |
+
+Cadre aux lianes tressées sans plantes carnivores (essayé puis écarté) :
+`source-assets/bite-bloom/board/frame-static-v2/`.
+
+Versions ×1,5 intermédiaires : dossiers `x1.5/` à côté des livraisons
+(v5 : `split/`, l'animation scindée avant agrandissement). Décors v4 (douze
+pointes de plantes, `ambient_loop` 20 s, squelette commun) :
+`source-assets/bite-bloom/spine-world-v4/` et
+`backgrounds/runtime-spine-world-v4/` ; v3 : `source-assets/bite-bloom/spine-world-v3/` et
+`backgrounds/runtime-spine-world-v3/` ; v2 (vingt feuilles rigides, nuage) : `source-assets/bite-bloom/spine-world-v2/` et
+`backgrounds/runtime-spine-world-v2/` ; v1 (maillage plein écran) :
+`source-assets/bite-bloom/backgrounds/runtime-spine-world-v1/` ;
+anciens décors en couches et ancien cadre fixe :
+`source-assets/bite-bloom/backgrounds/runtime-before-spine-worlds/`.
+
+Repère inchangé : le décor se dessine en pixels de la peinture d'origine
+(`BACKGROUND_ART` 1672 × 941, squelette de même taille) ; le cadre garde son
+ouverture autour de la grille (`BOARD_FRAME`).
+
+⚠️ **Coordonnées de texture : ne jamais les arrondir.** `merge-spine-packs.py`
+arrondissait tout le JSON à 2 décimales, `uvs` compris : sur une page de 2508 px,
+0,01 d'UV vaut 25 px, d'où un décor, un cadre et un Vorax en gros blocs
+pixelisés. Les clés `time` et `uvs` gardent désormais 6 décimales
+(`PRECISE_KEYS`) ; les trois packs ont été régénérés. Contrôle : comparer une
+capture en jeu à la page de texture au même grossissement.
+
+Coût mesuré de la v1 (rendu logiciel, sans GPU) : 3,8 ms de rendu par image
+avec les maillages contre 1,6 ms sans. Depuis la v2, plus de maillage de décor :
+ce surcoût disparaît ; reste celui du cadre.
 
 ### Musique composée — BITE BLOOM
 
@@ -639,3 +681,82 @@ Il n'invente aucune obligation Stake : tout ce qui n'est pas marqué
 
 Il définit les règles ; leur mise en œuvre viendra avec l'intégration du Web SDK
 Stake Engine.
+
+## Remontée de définition (Real-ESRGAN) — **[CONVENTION GOGOLD]**
+
+Mesure faite : le décor couvre tout l'écran mais n'était livré qu'en 1672 px
+(étiré ×1,15 en 1080p, ×1,5 en 1440p, ×1,8 sur Retina), et aucun master plus
+grand n'existe. Les visuels sans master plus défini ont donc été agrandis par
+[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) `realesrgan-ncnn-vulkan`
+v0.2.5.0 (outil hors dépôt, rien à l'exécution), modèle **`realesrgan-x4plus`**
+(général) : le modèle « anime » lissait le grain peint des rochers. Rendu ×4
+puis réduit en Lanczos à la cible.
+
+| Runtime | Avant → après | Master conservé |
+| --- | --- | --- |
+| `spines/world/world-{day,night}.webp` (pages des décors Spine, voir « Décors animés jour / nuit ») | régions **×1,5** une à une, page neuve (peinture 1672 × 941 → 2508 × 1412) | page livrée : `source-assets/bite-bloom/spine-world-v5/split/` |
+| `spines/board-frame/board-frame.webp` | 1254 → **1881** | `source-assets/bite-bloom/board/frame-spine-v1/x1.5/` |
+| ~~`background/world/*`, `background/bonus-world.webp`, `ui/frame.webp`~~ (remplacés par les Spines) | ×1,5 | `source-assets/bite-bloom/backgrounds/upscaled-x1.5/`, `board/frame-1536-esrgan.png` |
+| ~~`ui/hud-rail.webp`~~ (retiré : barre GoGold, `packages/gogold-ui`) | 1600 → 2172, depuis le rail VIERGE | `source-assets/bite-bloom/ui/hud-rail-blank-2172-esrgan.png` |
+| `ui/loading.webp`, `loading-card.webp`, `loading-prompt.webp` | ×1,5 depuis le runtime (les masters ne correspondent plus aux retouches) | anciens runtimes : `source-assets/bite-bloom/ui/runtime-before-upscale/` |
+
+×1,5 et non ×2 : deux décors pleine taille en ×2 pèseraient environ 64 Mo de
+mémoire graphique décodée, contre environ 37 Mo ici (deux pages 3057 × 1510).
+
+**Le repère ne change pas.** Le décor se dessine toujours en pixels de la
+peinture d'origine (`BACKGROUND_ART` 1672 × 941) : un Spine agrandi garde son
+squelette, seul l'atlas déclare la page plus grande
+(`tooling/assets/upscale-spine-page.py` : tailles et positions de l'atlas ×
+facteur, UV inchangés). Un agrandissement futur ne
+demande que de remplacer les fichiers.
+
+Coût : ≈ +1,1 Mo au total (runtime 14,2 Mo).
+
+## Planches de particules — retirées
+
+`sprites/fx/{glints,poof}` et les pétales découpés ont été retirés du runtime
+à la demande (archivés dans `source-assets/bite-bloom/fx/`). `sprites/fx/petals`
+est revenue à sa version VECTORIELLE d'origine (identique au commit 7f8df4c).
+
+## Transition d'entrée en Bonus
+
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| `spines/transition/transition-bloom.{json,atlas,webp}` | Spine 4.2 livré `transition-bloom` (animation `bonus_transition`, 3 s, 1920 × 1080), dans `source-assets/bite-bloom/fx/transition-bloom/` | PNG → WebP q90 (437 Ko), atlas renommé, JSON sans `images`. Couverture mesurée : fermé de 1,0 à 1,8 s |
+
+## Symboles premium — un Spine par symbole
+
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| `spines/premium/{pod,orchid,bloom,beetle}/premium-*.{json,atlas,webp}` | pack « premium » (Spine 4.2.120, canevas 1254, animation `hit` 1,8 s), dans `source-assets/bite-bloom/symbols/premium-spines/` | `tooling/assets/premium-spine.py` : ajoute `idle` (boucle 3,6 s dérivée des os du `hit`, 30 % de son amplitude — 12 % avant le retour Stake « symbols are static », sans changement d'image), `land` et `clear` (os racine) ; page 2048 → 1024 en WebP q90 (97 à 177 Ko), atlas réécrit. H1 orchid, H2 bloom (Moon Moth), H3 beetle, H4 pod : Venus Pod paie le plus, Orchid le moins (`PREMIUM_SPINES`, `SYMBOL_ASSET_MAP`, images `sprites/paytable/H*.webp` placées selon le même ordre) |
+| `sprites/paytable/H{1..4}.webp` | rendu de la pose `idle` des Spines ci-dessus | 128 px, même cadrage que les autres vignettes ; anciennes dans `symbols/paytable-before-premium-spines/` |
+
+`premium-combius` (le champignon) est conservé, préparé, dans
+`symbols/premium-spines/runtime-combius/` : non branché (voir le Wild).
+
+## Poses des pouvoirs
+
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| ~~`spines/powers/{rage,root,split}/power-*.{json,atlas,webp}`~~ (retirés : l'annonce montre l'illustration fixe) | Spines 4.2 livrés `Powers/` (animation `power`, 4 s, canevas 1254), dans `source-assets/bite-bloom/fx/powers/` | `tooling/assets/prepare-spine.py --upscale 2` (sans `--crossfade` : le fondu entre poses dédoublait le Wild Split) : chaque région agrandie ×2 (Real-ESRGAN `realesrgan-x4plus` puis Lanczos — le pack livrait ses textures à 0,45 de leur taille d'affichage, d'où le flou) et rangée sur une page neuve (≈ 3700–3950 × 1100–1300, WebP q92, 1,0 à 1,2 Mo ; une région à la fois — en lot, le GPU décroche et rend des régions VIDES sans erreur, l'outil vérifie désormais chaque région) ; nombres du JSON arrondis (≈ 0,5 Mo par pouvoir) ; Mouvements des os intacts |
+
+## Super Wild — Spine (2026-11)
+
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| `spines/super-wild/super-wild.{json,atlas,webp}` | livraison « Bite_Bloom_Super_Wild_Spine42 » (Spine 4.2, un maillage 51 × 51, os `body`, `neck`, `cap`, `sprout`, `squint` ; `idle` 2,78 s, `land` 0,56 s, `win` 1,22 s, `clear` 0,46 s), dans `source-assets/bite-bloom/symbols/super-wild-spine-v1/delivered/` | **GÉNÉRÉ** par `apps/bite-bloom/rig/super_wild.py` : `win` renommée `hit` (le Super Wild passe par le chemin des symboles premium, `PREMIUM_SPINES.SW`) ; **amplitudes relevées par Gogold** — livré, le repos ne bougeait que de 1,3 % de la taille du symbole et le gain de 5,8 % (mesure `spine-core`), désormais 3,9 % et 10 % (`MOTION_GAIN` : repos ×3, gain ×1,7, plissement des yeux moins amplifié), temps et événements inchangés ; page 1024 → 640 WebP q90 (131 Ko), atlas réécrit `pma: false`, JSON arrondi (221 Ko) |
+| `sprites/ui/super-wild.webp` | pose fixe de la même livraison | même script : recadrée au centre ×1,08 puis réduite à 384 — le dessin y occupe la même part que l'ancien visuel (≈ 92 %). Vol (`WildFlight`), règles, chargement, menu d'achat |
+
+Remplace l'ancien Super Wild (champignon violet : image fixe + séquence de hit
+de 97 images, 3,9 Mo chargés à la demande). Ancien runtime et son chargeur
+`superWildHit.svelte.ts` : `source-assets/bite-bloom/symbols/super-wild-spine-v1/runtime-before/`.
+Les lignes « Hit du Wild » ci-dessous qui parlent de `super-wild-hit` décrivent
+cet ancien visuel.
+
+## Hit du Wild
+
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| `sprites/super-wild-hit/superwildhit-{0..3}.{json,webp}`, `superwildhit.frames.json` | séquence livrée « anim-bigwild » (GoGold Atlas Studio : 49 images 288 × 256, 25 i/s, 1,96 s, palette 256 couleurs), dans `source-assets/bite-bloom/symbols/super-wild-hit-v2/` | Real-ESRGAN ×1,25 (360 × 320 : dessin de 288 px de haut, au-dessus de sa taille d'affichage maximale ; palette lissée), puis cadence DOUBLÉE par interpolation de mouvement RIFE `rife-v4.6` (`rife-ncnn-vulkan`, outil hors dépôt ; alpha retrouvé en interpolant sur fond noir et sur fond blanc) : 97 images à 50 i/s. **Régénérée le 2026-10-29** : RIFE était appelé avec `-n 97` pour 49 images et place l'image i à i × 49/97 — les images intercalées dérivaient vers la suivante jusqu'à la doubler (hit saccadé, rythme rapide-lent) ; il est maintenant appelé avec `-n 98` (pas exact de 0,5), écart pair / impair ramené de ~1,6 à 1,08 ; aucun trou comblé (les espaces entre feuilles et chapeau clignotaient en sombre). `pack-frame-animation.py` WebP q85 : 4 pages, ~45 Mio décodés, 3,9 Mo — **chargée à la demande**, libérée au retour en jeu de base, hors `assets.ts` (`superWildHit.svelte.ts`). Préparation : `apps/bite-bloom/rig/super_wild_hit.py`. Ancienne séquence (`Bite_Bloom_Super_Wild_Hit`, 1,2 s) : livraison `symbols/super-wild-hit/`, runtime archivé dans `symbols/runtime-super-wild-hit-v1/` |
+| `sprites/ui/super-wild.webp` | pose de repos du même pack (image 000) | mêmes trous comblés, même agrandissement ×1,132, recentrée dans 384 (`super-wild-hit.py`) ; l'ancien visuel est archivé dans `source-assets/bite-bloom/symbols/super-wild-hit/super-wild-OLD-runtime.webp` |
+| `sprites/wild-hit/wildhit-{0,1}.{json,webp}`, `wildhit.frames.json` | séquence livrée `Bite_Bloom_Wild_Symbol_Hit` (73 images 512, 60 i/s, 1,2 s ; contact image 14), dans `source-assets/bite-bloom/symbols/wild-hit/` | réduite à 384 (alpha prémultiplié), TOUTES les images (60 i/s : à une sur deux, le mouvement saccadait), `pack-frame-animation.py` WebP q85 : recadrée 315 × 334, 73 images, 3 pages, ~30 Mio décodés, 2,9 Mo. Version 30 i/s archivée dans `symbols/runtime-wild-hit-30fps/`. Taille calée sur le symbole (`WILD_HIT.fit` 1,056, mesuré) |

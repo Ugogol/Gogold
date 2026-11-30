@@ -310,6 +310,26 @@ Le nombre de free spins est transporté par l'event `freeSpinTrigger`
 > de `0_0_expwilds` (buy-only, 25x) montre qu'un mode d'achat autonome, sans
 > entrée par scatter, se modélise déjà entièrement avec `BetMode`.
 
+**Modes de Base Game payants — exemple Bite Bloom.** Deux modes reprennent les
+distributions du mode `base` et n'ajoutent qu'une CONDITION de distribution,
+lue par le gamestate du jeu :
+
+| Mode | `BetMode` | Condition | Effet |
+| --- | --- | --- | --- |
+| `wild_spins` | `cost=3`, `is_feature=True`, `is_buybonus=False` (mode à activer, type « ante ») | `guarantee_wild` | un Wild posé au reveal s'il manque (rare en `base` : 1 spin sur 6,4 au reveal) ; fréquence du Bonus fixée par l'optimizer |
+| `spin_x32` | `cost=20`, `is_feature=True`, `is_buybonus=False` (mode à activer, comme `wild_spins`) | `start_mult: 32` | grille de multiplicateurs pré-remplie au début de chaque pari |
+
+Aucune mécanique nouvelle : le jeu est le même, seules la grille de départ ou
+la présence du Wild changent, et les FRÉQUENCES viennent des fences de
+l'optimizer (`game_optimization.py`, `base_game_mode_params`).
+
+> **[PRIMITIVE STAKE]** Les limites « 3 étoiles » de
+> `utils/rgs_verification.py` (`etl40b ≤ 0.9`, `etl10k ≤ 0.8`, `prob5k`,
+> `prob10k`, `cvar ≤ 800`) sont exprimées en mises de BASE, avec un seuil à 40
+> fois le PRIX du mode pour `etl40b`. Un mode cher doit donc garder une queue
+> MINCE au-delà de 40 × son prix : c'est ce qui façonne les fences d'un mode
+> payant, pas seulement le RTP.
+
 ## 11. Mécaniques de wild — conclusion
 
 - **Wild standard** : [PRIMITIVE STAKE] — déclaré dans `Config.special_symbols`.

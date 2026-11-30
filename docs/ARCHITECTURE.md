@@ -45,6 +45,9 @@ Code réellement partagé entre plusieurs jeux.
 Un package n'est créé que lorsqu'un besoin de réutilisation est **constaté**,
 jamais anticipé.
 
+Packages Gogold existants : `gogold-ui` — barre de contrôle et menus GoGold,
+habillage de l'UI Stake commun à toutes les machines (`packages/gogold-ui/README.md`).
+
 ## `tooling/`
 
 Outils internes de fabrication et de vérification des jeux : validation

@@ -189,6 +189,18 @@ fonctionnels » en local) et limité au développement : chargé à la demande,
 absent du build, jamais monté avec `EnableGameActor`. Le vrai chemin reste la
 machine de pari Stake contre un RGS, sans `?book=true`.
 
+Réglages de la session fictive, pour vérifier l'affichage :
+
+```text
+?book=true&currency=XSC     devise (formats, mode social avec &social=true)
+?book=true&levels=long      58 niveaux de mise (0.10 → 1000), pire cas du menu
+?book=true&balance=50       solde de départ
+```
+
+Les scripts de capture (Playwright) ouvrent les fenêtres du SDK par
+`window.__gogoldDev.stateModal.modal = { name: 'betAmountMenu' }` — exposé par
+le pilote, donc en DEV uniquement.
+
 ## Opening the panel
 
 ```powershell
