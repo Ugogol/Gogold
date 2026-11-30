@@ -1,0 +1,141 @@
+/*
+ * MODALES STAKE AU STYLE DU KIT GOGOLD — feuille globale, chargée avec
+ * `GoGoldUiSkin`.
+ *
+ * Les modales restent celles du SDK (`components-ui-html` : jeu automatique,
+ * réglages du son, menu des mises, confirmation d'achat, erreurs) : leur
+ * logique et leur balisage ne changent pas. Seul l'habillage suit le kit
+ * « control-bar » — fenêtre `bar-pop` (noir translucide flouté, contour blanc
+ * fin), boutons inclinés, accent turquoise, Montserrat.
+ *
+ * Cible : les fenêtres qui portent un titre Stake (`.ui-modal-title-wrap`).
+ * Les pages d'un jeu (règles, table des gains) et le menu d'achat GoGold
+ * gardent leur propre présentation.
+ */
+
+.pop-up-wrap .blur-layer {
+	background-color: rgba(8, 6, 6, 0.55);
+	backdrop-filter: blur(7px);
+	-webkit-backdrop-filter: blur(7px);
+}
+
+/* Croix fine du kit, zone d'appui de 48 px. */
+.pop-up-wrap .close-button {
+	width: 56px;
+	height: 56px;
+	margin: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 0;
+	color: #ffffff;
+	font: 300 44px / 1 'Segoe UI', Roboto, Arial, sans-serif;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) {
+	box-sizing: border-box;
+	width: min(520px, calc(100vw - 32px));
+	max-height: calc(100dvh - 32px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 18px 20px 20px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	background: rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color: #ffffff;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) * {
+	font-family: 'GoGold Montserrat', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+}
+.pop-up-wrap .ui-modal-title-wrap {
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/*
+ * Boutons d'option : ligne de fenêtre du kit — forme inclinée (le fond
+ * `.rectangle` seul : le texte reste droit), voile blanc 6 %, contour blanc ;
+ * sélection en turquoise.
+ */
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .rectangle {
+	background: rgba(255, 255, 255, 0.06) !important;
+	border: 1px solid rgba(255, 255, 255, 0.45) !important;
+	border-radius: 6px !important;
+	transform: skewX(-10deg);
+	box-sizing: border-box;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .rectangle[style*='white solid'] {
+	border-color: #19c3cf !important;
+	background: rgba(25, 195, 207, 0.12) !important;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .rectangle[style*='white solid'] + * {
+	color: #19c3cf !important;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) button:hover .rectangle {
+	background: rgba(255, 255, 255, 0.14) !important;
+	border-color: #ffffff !important;
+}
+
+/* Action principale (Confirmer, Lancer) : contour et texte turquoise (`.auto-confirm .go`). */
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .ui-modal-button-wrap .rectangle {
+	background: rgba(25, 195, 207, 0.18) !important;
+	border-color: #19c3cf !important;
+	border-radius: 8px !important;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .ui-modal-button-wrap .base-button-content {
+	color: #ffffff !important;
+	letter-spacing: 0.06em;
+}
+
+.pop-up-wrap input[type='range'] {
+	accent-color: #19c3cf;
+}
+
+/*
+ * Réglages du son (`ModalSettingsSound`) : bouton 15 % + curseur 70 % + valeur
+ * 15 %, plus les écarts, dépassaient la fenêtre — d'où un ascenseur
+ * horizontal. Le curseur prend la place qui reste.
+ */
+/* Leur colonne impose 480 px de large au-delà de 800 px d'écran : elle suit la fenêtre. */
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .content:has(> .wrap input[type='range']) {
+	width: 100%;
+	align-items: stretch;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .wrap:has(input[type='range']) {
+	min-width: 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .row:has(> input[type='range']) {
+	align-items: center;
+	width: 100%;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .row:has(> input[type='range']) > .button-wrap {
+	width: auto;
+	flex: 0 0 auto;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .row > input[type='range'] {
+	width: auto;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .row:has(> input[type='range']) > .value {
+	width: 2.5em;
+	flex: 0 0 auto;
+}
+
+/*
+ * Textes simples des fenêtres Stake (confirmation d'achat, messages) : les
+ * retours à la ligne du texte sont respectés et le texte respire. Seules les
+ * zones qui ne contiennent QUE du texte sont visées : ailleurs, les espaces du
+ * balisage ne doivent pas devenir des lignes vides.
+ */
+.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) .content:not(:has(*)) {
+	white-space: pre-line;
+	line-height: 1.5;
+	font-size: 15px;
+	text-align: center;
+}
