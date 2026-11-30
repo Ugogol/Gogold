@@ -20,6 +20,12 @@
 export const DEV_GAME_ID = 'dev_bite_bloom';
 
 /**
+ * Version du FRONTEND, affichée dans les réglages (`GameVersion`). À garder
+ * alignée sur `package.json` et à monter à chaque dépôt sur Stake.
+ */
+export const GAME_VERSION = '1.0.0';
+
+/**
  * Nombre de connexions du Wild menant au Bonus.
  *
  * Règle de jeu fixe, donc configuration — jamais un champ de bookEvent. Le
@@ -37,6 +43,14 @@ export const WILD_MAX_CHARGE = 4;
  * calcule ni ne plafonne aucun multiplicateur.
  */
 export const MAX_CELL_MULTIPLIER = 4096;
+
+/**
+ * Grille de départ du mode x32 SPINS — `SPIN_X32_START_MULT` de
+ * `math/games/0_0_bite_bloom/game_config.py`. Règle fixe du mode : elle sert à
+ * MONTRER la grille ×32 tant que le mode est actif, entre deux spins. Pendant
+ * un spin, c'est la grille du Book qui fait foi.
+ */
+export const SPIN_X32_START_MULT = 32;
 
 /**
  * Règles FIXES du jeu, reprises de `math/games/0_0_bite_bloom/game_config.py`.
@@ -81,6 +95,20 @@ const config = {
 			cost: 150.0,
 			feature: true,
 			buyBonus: true,
+			rtp: 0.96,
+			max_win: 10000.0,
+		},
+		wild_spins: {
+			cost: 3.0,
+			feature: true,
+			buyBonus: false,
+			rtp: 0.96,
+			max_win: 10000.0,
+		},
+		spin_x32: {
+			cost: 20.0,
+			feature: true,
+			buyBonus: false,
 			rtp: 0.96,
 			max_win: 10000.0,
 		},

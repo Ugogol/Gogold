@@ -18,7 +18,7 @@
 	import { setContext } from '../game/context';
 	import { playBookEvents } from '../game/utils';
 	import book from './data/base_book_cascade';
-	import wincapBook from '../dev/generated-books/v5-wincap.json';
+	import wincapBook from '../dev/generated-books/v14-wincap.json';
 	import buyWincapBook from '../dev/generated-books/buy-wincap.json';
 	import buyMegaBook from '../dev/generated-books/buy-mega.json';
 	import type { BookEvent } from '../game/typesBookEvent';
@@ -30,9 +30,9 @@
 	setContext();
 
 	/**
-	 * Book V5 réel atteignant le plafond de 10 000x — sim 10917, 158 events.
+	 * Book réel atteignant le plafond de 10 000x — V14, sim 9044, 60 events.
 	 *
-	 * Extrait de la population réellement pondérée par BALANCING_V5, sans aucune
+	 * Extrait de la population réellement pondérée par BALANCING_V14, sans aucune
 	 * retouche. C'est la validation principale du support `wincap` : la séquence
 	 * complète, pas l'event isolé. Le Bonus CONTINUE après le plafond, et tous
 	 * les `setTotalWin` suivants valent le montant écrêté.

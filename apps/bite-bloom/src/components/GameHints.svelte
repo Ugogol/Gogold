@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { BitmapText, Container, Graphics, Sprite } from 'pixi-svelte';
+	import { onDestroy, onMount } from 'svelte';
+	import * as PIXI from 'pixi.js';
+	import { BaseSprite, BitmapText, Container, Sprite } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
 	import { GAME_RULES, formatMaxWin } from '../game/config';
@@ -129,19 +130,31 @@
 		return list;
 	});
 	const alpha = $derived(Math.min(1, Math.max(0, now - GAME_HINTS.firstDelayMs) / GAME_HINTS.fadeMs));
+
+	/** Masque de la fenêtre : opaque au centre, fondu sur `edge` de chaque côté. */
+	const fadeMask = (() => {
+		const canvas = document.createElement('canvas');
+		canvas.width = 256;
+		canvas.height = 4;
+		const context2d = canvas.getContext('2d')!;
+		const edge = 0.07;
+		const gradient = context2d.createLinearGradient(0, 0, canvas.width, 0);
+		gradient.addColorStop(0, 'rgba(255,255,255,0)');
+		gradient.addColorStop(edge, 'rgba(255,255,255,1)');
+		gradient.addColorStop(1 - edge, 'rgba(255,255,255,1)');
+		gradient.addColorStop(1, 'rgba(255,255,255,0)');
+		context2d.fillStyle = gradient;
+		context2d.fillRect(0, 0, canvas.width, canvas.height);
+		return PIXI.Texture.from(canvas);
+	})();
+	onDestroy(() => fadeMask.destroy(true));
 </script>
 
 <!-- Monté dans le `MainContainer` du plateau : le zIndex le trie contre ses
      frères (cadre 10, effets 20). -->
 <Container {alpha} zIndex={zIndexes.gameHints}>
-	<Graphics
-		isMask
-		draw={(g) => {
-			g.clear();
-			g.rect(left, y - fontSize, windowWidth, fontSize * 2);
-			g.fill(0xffffff);
-		}}
-	/>
+	<!-- Fenêtre aux bords FONDUS : le texte naît et s'efface au lieu d'être tranché net. -->
+	<BaseSprite isMask texture={fadeMask} x={left} y={y - fontSize} width={windowWidth} height={fontSize * 2} />
 	{#each pieces as piece (piece.key)}
 		{#if piece.hint}
 			<!-- `fill` blanc obligatoire : la couleur est peinte dans la police. -->

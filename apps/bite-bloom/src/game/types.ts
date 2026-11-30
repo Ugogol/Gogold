@@ -32,6 +32,8 @@ export const SYMBOL_STATES = [
 	'static',
 	'spin',
 	'land',
+	/** Apparition SUR PLACE (Rage : la grille renaît sans chute) — joue le `land` du rig. */
+	'appear',
 	'win',
 	'postWinStatic',
 	'explosion',
@@ -40,6 +42,8 @@ export const SYMBOL_STATES = [
 	'hidden',
 	/** Démonstration au repos — voir `IdleShowcase`. Purement décoratif. */
 	'idleShow',
+	/** Rage : rebond « trampoline » de la case — voir `stateRageFx`. */
+	'rageBounce',
 ] as const;
 
 export type SymbolState = CascadingReelSymbolState | (typeof SYMBOL_STATES)[number];

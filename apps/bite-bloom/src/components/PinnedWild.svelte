@@ -18,7 +18,7 @@
 	{@const pin = stateGame.pinnedWild}
 	<BoardContainer zIndex={zIndexes.pinnedWild}>
 		<Container x={getSymbolX(pin.reel)} y={getSymbolY(pin.row - 1)}>
-			<Symbol state="static" rawSymbol={pin.rawSymbol} />
+			<Symbol reel={pin.reel} state="static" rawSymbol={pin.rawSymbol} />
 		</Container>
 	</BoardContainer>
 {/if}

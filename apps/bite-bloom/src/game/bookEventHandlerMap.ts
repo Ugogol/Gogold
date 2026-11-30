@@ -6,11 +6,15 @@ import type { BookEventHandlerMap } from 'utils-book';
 
 import { eventEmitter } from './eventEmitter';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
+import { stateWinFx } from './stateWinFx.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position } from './types';
-import { winLevelDataFor } from './winLevelMap';
-import { WILD_MAX_CHARGE } from './config';
-import { SYMBOL_NAMES, WILD_SYMBOL_NAMES } from './constants';
+import { winLevelDataFor, type WinLevelKey } from './winLevelMap';
+import { shakeBoard } from './stateFx.svelte';
+import { endPower, powerPace, startPower } from './statePower.svelte';
+import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
+import { MAX_WIN_MULTIPLIER, SPIN_X32_START_MULT, WILD_MAX_CHARGE } from './config';
+import { BOARD_DIMENSIONS, CHARGE_METER, FEATURE_FX, SYMBOL_NAMES, WILD_SYMBOL_NAMES } from './constants';
 import { playBookEvent } from './utils';
 
 /**
@@ -109,6 +113,20 @@ const samePosition = (a: Position, b: Position) => a.reel === b.reel && a.row ==
 const clearedBeforeMove = (exploding: Position[], move: BookEventOfType<'wildMove'>) =>
 	exploding.map((position) => (samePosition(position, move.from) ? move.to : position));
 
+/**
+ * Charge que le Book donne au Wild à la suite de cette connexion : celle du
+ * `wildMove` de la même cascade. Ordre relevé sur les 130 `wildMove` des books
+ * de dev : `winInfo → updateTumbleWin → updateGrid → wildMove → tumbleBoard`.
+ * `null` si la cascade n'en a pas (le Wild n'était pas dans la connexion).
+ */
+const chargeAfterConnection = (winInfo: BookEventOfType<'winInfo'>, bookEvents: BookEvent[]) => {
+	for (const event of bookEvents.slice(bookEvents.indexOf(winInfo) + 1)) {
+		if (event.type === 'wildMove') return event.charge;
+		if (event.type === 'tumbleBoard' || event.type === 'winInfo' || event.type === 'reveal') return null;
+	}
+	return null;
+};
+
 const playWildMove = async (bookEvent: BookEventOfType<'wildMove'>) => {
 	eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_hop' });
 	await eventEmitter.broadcastAsync({
@@ -123,7 +141,14 @@ const playWildMove = async (bookEvent: BookEventOfType<'wildMove'>) => {
 
 	// Appât : le plateau s'approche à chaque charge — voir `WildTension`. À une
 	// charge du Bonus, la phrase d'anticipation annonce la transe.
-	if (bookEvent.charge === WILD_MAX_CHARGE - 1) {
+	if (bookEvent.charge === WILD_MAX_CHARGE) {
+		// 4e CONNEXION — la 4e fleur s'ouvre AVANT l'annonce du Bonus : on attend
+		// son éclosion (qui coupe la phrase d'anticipation et sonne son
+		// carillon), puis un temps tenu. Sinon l'anticipation et le carillon
+		// débordaient sur le jingle du Bonus.
+		await eventEmitter.broadcastAsync({ type: 'chargeMeterWait', charge: bookEvent.charge });
+		await waitForTimeout(CHARGE_METER.fullHoldMs / stateBetDerived.timeScale());
+	} else if (bookEvent.charge === WILD_MAX_CHARGE - 1) {
 		// 3e CONNEXION — moment de tension ATTENDU : le jeu retient son souffle
 		// sur le Wild avant de reprendre. C'est l'appât du Bonus.
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sting_anticipation' });
@@ -150,12 +175,32 @@ let superDoublePending = false;
 /** Temps laissé pour lire la grille doublée avant le premier Free Spin. */
 const SUPER_BONUS_DOUBLE_HOLD_MS = 1600;
 
+
 /**
  * Dernier TOTAL de Free Spins lu dans le Book (`freeSpinTrigger.totalFs`,
  * `updateFreeSpin.total`). Il ne sert qu'à l'AFFICHAGE du retrigger : « +5 »
  * est l'écart entre deux totaux du Book, aucun tour n'est compté ici.
  */
 let freeSpinTotal = 0;
+
+/**
+ * TOTAL DU ROUND — dernier `setTotalWin` du Book (spin déclencheur compris en
+ * Bonus). Le champ WIN affiche TOUJOURS ce total, plus le gain en cours du spin
+ * (`updateTumbleWin`) : une addition de deux montants du Book, pour l'affichage
+ * seulement, qui retombe exactement sur le `setTotalWin` suivant. Remis à zéro
+ * au premier `reveal` de base du pari.
+ */
+let roundTotal = 0;
+
+/**
+ * Plafond publié par le Math (`max_win`), en unités du Book. Le gain en cours du
+ * dernier spin d'un Max Win dépasse le plafond avant que l'event `wincap` ne le
+ * ramène : borné, le champ WIN ne monte jamais au-delà puis redescend.
+ */
+const WINCAP_BOOK = MAX_WIN_MULTIPLIER * BOOK_AMOUNT_MULTIPLIER;
+/** Niveau de présentation du plafond (`winLevelMap`, alias `max`). */
+const MAX_WIN_LEVEL = 10;
+const roundWin = (spinWin: number) => Math.min(WINCAP_BOOK, roundTotal + spinWin);
 
 
 
@@ -178,7 +223,12 @@ let previousGrid: number[][] = [];
  * `apps/lines`, qui présente aussi le `winLevel` de `freeSpinEnd`. Retourne
  * `true` si un panneau a été joué.
  */
-const presentWinLevel = async (amount: number, winLevel: number): Promise<boolean> => {
+const presentWinLevel = async (
+	amount: number,
+	winLevel: number,
+	waitForPress = false,
+	levelKey: WinLevelKey = 'standard',
+): Promise<boolean> => {
 	const winLevelData = winLevelDataFor(winLevel);
 
 	/* Un seul jingle par gain : celui que le niveau désigne, jamais plusieurs. */
@@ -211,6 +261,8 @@ const presentWinLevel = async (amount: number, winLevel: number): Promise<boolea
 			presentDuration: winLevelData.presentDuration,
 			amount,
 			alias: winLevelData.alias,
+			waitForPress,
+			levelKey,
 		});
 
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'win_end' });
@@ -225,9 +277,121 @@ const snakeSymbolName = (symbol: string) => {
 	return name ? name.toUpperCase().replace(/LEAF$/, 'LEAVE') + 'S' : 'ONE SYMBOL';
 };
 
+/** Déroulé d'un pouvoir — voir `wildFeature`. Le rythme suit `powerPace`. */
+const playWildFeature = async (bookEvent: BookEventOfType<'wildFeature'>) => {
+	if (bookEvent.feature === 'rage') {
+		// Correspondance du site : Rage réveille Vorax, sur la phrase
+		// d'anticipation.
+		eventEmitter.broadcast({ type: 'soundVariant', family: 'vorax_wake' });
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sting_anticipation' });
+		await eventEmitter.broadcastAsync({
+			type: 'featureAnnounce',
+			title: 'RAGE',
+			subtitle: 'THE WILD JUMPS TO THE CENTRE\nAND THE WHOLE BOARD IS REDRAWN',
+			art: 'rage-start',
+		});
+
+		// Repli AVANT le vol : la machine se ramasse pendant que le Wild
+		// s'élance. C'est ce temps retenu qui donne du poids à l'impact — sans
+		// lui, le recentrage n'est qu'un déplacement de plus.
+		await eventEmitter.broadcastAsync({ type: 'featureWindUp', kind: 'rage' });
+
+		// La charge n'est PAS une donnée de Rage : le Wild se déplace sans
+		// gagner de connexion. On rejoue donc celle qu'il porte déjà — la lire
+		// n'est pas une décision, c'est de l'affichage.
+		const wild =
+			stateGame.board[bookEvent.wildFrom.reel]?.reelState.symbols[bookEvent.wildFrom.row];
+
+		// SAUT : le Wild bondit au centre et s'y écrase (`FEATURE_FX.rage.leap`).
+		// Rend la main après le hit-stop de l'impact.
+		await eventEmitter.broadcastAsync({
+			type: 'boardWildMove',
+			from: bookEvent.wildFrom,
+			to: bookEvent.wildTo,
+			charge: wild?.rawSymbol.charge ?? 0,
+			slow: true,
+		});
+
+		// SÉISME — l'impact frappe : onde, éclat et tremblement du plateau, lancés
+		// ensemble. Vorax mord : c'est le geste qui fait rebondir l'ancienne grille.
+		const impact = eventEmitter.broadcastAsync({
+			type: 'featureImpact',
+			kind: 'rage',
+			at: bookEvent.wildTo,
+		});
+		eventEmitter.broadcast({ type: 'soundVariant', family: 'vorax_bite' });
+		const quake = shakeBoard({
+			...FEATURE_FX.rage.quake,
+			duration: FEATURE_FX.rage.quake.duration / powerPace(),
+		});
+
+		// TRAMPOLINE : l'ancien plateau rebondit vers l'écran en vague depuis le
+		// Wild, retombe, et chaque case reçoit le symbole du Book. Renouvellement
+		// SUR PLACE : pas de `tumbleBoard`, sa chute déplacerait le Wild.
+		await eventEmitter.broadcastAsync({ type: 'boardRageRenew', board: bookEvent.board, at: bookEvent.wildTo });
+
+		await Promise.all([impact, quake]);
+		await waitForTimeout(FEATURE_FX.rage.hold / powerPace());
+		// La grille de multiplicateurs n'est pas touchée : Rage ne la modifie
+		// jamais.
+		return;
+	}
+
+	if (bookEvent.feature === 'wildSnake') {
+		eventEmitter.broadcast({ type: 'soundVariant', family: 'root_grow' });
+		await eventEmitter.broadcastAsync({
+			type: 'featureAnnounce',
+			// Affiché « Wild Surf » (nom joueur) ; l'identifiant Math reste `wildSnake`.
+			title: 'WILD SURF',
+			subtitle: `THE WILD SURFS ACROSS THE BOARD\nTURNING ITS TRAIL INTO ${snakeSymbolName(bookEvent.symbol)}`,
+			art: 'snake-start',
+		});
+		await eventEmitter.broadcastAsync({
+			type: 'boardWildSnake',
+			from: bookEvent.from,
+			path: bookEvent.path,
+			to: bookEvent.to,
+			symbol: bookEvent.symbol,
+		});
+		// Plateau final fourni par le Book : source de vérité. Le frontend ne
+		// reconstruit rien depuis `path`. Les multiplicateurs ne sont pas
+		// touchés — Snake n'émet aucun `updateGrid`.
+		eventEmitter.broadcast({ type: 'boardSettle', board: bookEvent.board });
+		return;
+	}
+
+	if (bookEvent.feature === 'wildSplit') {
+		eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_hop' });
+		await eventEmitter.broadcastAsync({
+			type: 'featureAnnounce',
+			title: 'WILD SPLIT',
+			subtitle: `THE WILD SPLITS INTO ${bookEvent.positions.length} EXTRA WILDS\nFOR THIS SPIN ONLY`,
+			art: 'split-start',
+		});
+		// Même repli que Rage, plus court : le Split est une projection, pas une
+		// frappe. La compression suffit à annoncer l'éclatement.
+		await eventEmitter.broadcastAsync({ type: 'featureWindUp', kind: 'split' });
+
+		await eventEmitter.broadcastAsync({
+			type: 'boardWildSplit',
+			positions: bookEvent.positions,
+		});
+		await waitForTimeout(FEATURE_FX.split.hold / powerPace());
+	}
+};
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>) => {
+		if (bookEvent.gameType === 'basegame') roundTotal = 0;
 		stateGame.gameType = bookEvent.gameType;
+		/*
+		 * Nouveau tirage : aucune connexion n'est à l'écran. Sans cette remise à
+		 * zéro, les symboles du 1er Free Spin restaient assombris — le gain qui
+		 * déclenche le Bonus allume la mise au point (`WIN_FX.dim`) et aucune
+		 * cascade ne vient l'éteindre.
+		 */
+		stateWinFx.active = false;
+		stateWinFx.calm = false;
 		// Un déplacement en attente ne survit jamais à son spin.
 		pendingWildMove = null;
 		/*
@@ -241,13 +405,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		 * soit passé au tour précédent, le fond repart à son niveau normal.
 		 */
 		eventEmitter.broadcast({ type: 'soundMix', level: 'play' });
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'spin_start' });
+		// Nouveau tirage, nouvelle étape : aucune phrase du tour précédent ne
+		// continue sous les rouleaux (entrée en Bonus, Free Spins enchaînés).
+		eventEmitter.broadcast({ type: 'soundCutPhrases' });
 		/*
-		 * Boucle de rouleaux pendant la chute, coupée à l'arrivée de la grille —
-		 * règle du pack. Chaque colonne ajoute son propre arrêt, depuis
-		 * `onReelStopping` (voir `stateGame`), comme dans `apps/lines`.
+		 * Départ des rouleaux : le son du sample Stake (`sfx_btn_spin` d'`apps/lines`),
+		 * joué UNE fois, comme dans le sample — l'ancienne boucle de roulement du
+		 * pack a été retirée à la demande. Chaque colonne ajoute son propre arrêt,
+		 * depuis `onReelStopping` (voir `stateGame`), comme dans `apps/lines`.
 		 */
-		eventEmitter.broadcast({ type: 'soundLoop', name: 'reel_loop' });
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'reel_spin' });
 		// Pas de reels de padding à ce stade : le plateau du book est affiché tel quel.
 		/*
 		 * Entre deux Free Spins, le Wild garde sa case : s'il est déjà à l'écran
@@ -266,14 +433,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			await stateGameDerived.enhancedBoard.spin({ revealEvent: bookEvent });
 		} finally {
 			stateGame.pinnedWild = null;
-			// Dans le `finally` : un spin interrompu ne doit jamais laisser tourner
-			// la boucle de rouleaux (voir aussi le filet de `Sound`).
-			eventEmitter.broadcast({ type: 'soundStop', name: 'reel_loop' });
 		}
 	},
 
 	/** Met en évidence les cases désignées par le Math. Il ne les cherche pas. */
-	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
+	winInfo: async (bookEvent: BookEventOfType<'winInfo'>, { bookEvents }: BookEventContext) => {
 		const positions = _.flatten(bookEvent.wins.map((win) => win.positions));
 
 		/*
@@ -283,6 +447,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		 * symboles concernés quittent le plateau.
 		 */
 		eventEmitter.broadcast({ type: 'winFramesShow', positions });
+		/*
+		 * La fleur du compteur s'ouvre AU MOMENT DE LA CONNEXION, pas une fois le
+		 * Wild déplacé (retour joueur : l'attente était trop longue). La charge
+		 * est celle que le Book donne au `wildMove` de cette cascade — lue plus
+		 * tôt, jamais calculée.
+		 */
+		const charge = chargeAfterConnection(bookEvent, bookEvents);
+		if (charge !== null) eventEmitter.broadcast({ type: 'chargeMeterAnnounce', charge });
 		/*
 		 * UN son par connexion, pas un par case. Les 25 cases d'un gros cluster
 		 * déclencheraient autant de voix simultanées : le pack l'interdit
@@ -295,6 +467,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({
 			type: 'soundVariant',
 			family: hasPremium ? 'premium_hit' : 'symbol_hit',
+		});
+		/* Le montant de CHAQUE connexion, sur la case que le Math désigne. */
+		eventEmitter.broadcast({
+			type: 'connectionWinText',
+			wins: bookEvent.wins.map((win) => ({ amount: win.win, at: win.meta.overlay })),
 		});
 		await animateSymbols({ positions });
 	},
@@ -339,13 +516,13 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({
 			type: 'boardSettle',
 			board: stateGameDerived
-				.tumbleBoardCombined()
+				.tumbleBoardFinal()
 				.map((tumbleReel) => tumbleReel.map((tumbleSymbol) => tumbleSymbol.rawSymbol)),
 		});
 		eventEmitter.broadcast({ type: 'tumbleBoardReset' });
 		eventEmitter.broadcast({ type: 'tumbleBoardHide' });
 
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'cascade_land' });
+		// `cascade_land` sonne au premier impact, dans `tumbleBoardSlideDown`.
 		eventEmitter.broadcast({ type: 'boardShow' });
 		// Un Super Wild peut aussi tomber avec la cascade : même signal sonore qu'à
 		// l'arrêt des rouleaux (voir `onSymbolLand` dans `stateGame`).
@@ -410,6 +587,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
 		/* Le jingle d'entrée passe devant : le fond lui laisse la place. */
 		eventEmitter.broadcast({ type: 'soundMix', level: 'transition' });
+		// L'anticipation de la 3e charge s'efface devant le jingle du Bonus.
+		eventEmitter.broadcast({ type: 'soundCutPhrases' });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'bonus_open' });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sting_bonus_trigger' });
 		superBonus = bookEvent.super === true;
@@ -417,7 +596,17 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'soundVariant', family: 'vorax_bite' });
 		await animateSymbols({ positions: bookEvent.positions });
 
+		/*
+		 * TRANSITION : le rideau de feuillage se ferme ; une fois l'écran couvert,
+		 * le mode bascule (fond Bonus, musique) sans que la bascule se voie, et
+		 * l'annonce des Free Spins apparaît pendant que le rideau se rouvre.
+		 */
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sting_bonus_transition' });
+		await eventEmitter.broadcastAsync({ type: 'bonusTransitionCover' });
+		stateWinFx.active = false;
+		stateGame.gameType = 'freegame';
+		eventEmitter.broadcast({ type: 'soundMusic', name: musicForMode('freegame') });
+
 		eventEmitter.broadcast({ type: 'freeSpinIntroShow' });
 		freeSpinTotal = bookEvent.totalFs;
 		// C'est le joueur qui lance ses Free Spins — comme l'intro d'`apps/lines`.
@@ -429,13 +618,6 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			waitForPress: true,
 			superBonus: bookEvent.super === true,
 		});
-		stateGame.gameType = 'freegame';
-		/*
-		 * Le fond suit le MODE, et le mode change ICI — pas au `reveal` suivant.
-		 * L'intro du Bonus dure plusieurs secondes : les laisser sur la musique du
-		 * Base Game annonçait un changement qui ne s'entendait pas.
-		 */
-		eventEmitter.broadcast({ type: 'soundMusic', name: musicForMode('freegame') });
 		eventEmitter.broadcast({ type: 'soundMix', level: 'play' });
 		eventEmitter.broadcast({ type: 'freeSpinIntroHide' });
 
@@ -494,26 +676,49 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		 * le Bonus — décompte long, transe, pétales — au lieu du bandeau de
 		 * 1,3 s. Sinon, bandeau « BONUS COMPLETE » comme avant.
 		 */
-		const presented = await presentWinLevel(bookEvent.amount, bookEvent.winLevel);
+		/*
+		 * Montant présenté : le TOTAL du round (dernier `setTotalWin`), spin
+		 * déclencheur compris. `freeSpinEnd.amount` ne porte que les Free Spins :
+		 * un Bonus de 400 après un déclencheur de 20 s'affichait 400 au lieu de 420.
+		 * Le niveau (`winLevel`) reste celui du Book.
+		 */
+		const bonusTotal = Math.max(roundTotal, bookEvent.amount);
+		stateBet.winBookEventAmount = bonusTotal;
+
+		/*
+		 * SORTIE DU BONUS — le gain du Bonus s'affiche (grand panneau qui monte
+		 * jusqu'au total, ou bandeau « BONUS COMPLETE »), puis « CLICK TO
+		 * CONTINUE » : c'est le JOUEUR qui valide. À son clic, le rideau de
+		 * feuillage (`BonusTransition`) se ferme PAR-DESSUS ; écran couvert : gain
+		 * retiré, mode Base Game (fond, musique, compteur), et le rideau se rouvre
+		 * sur le jeu de base. Aucun rideau avant le gain.
+		 */
+		const presented = await presentWinLevel(bonusTotal, bookEvent.winLevel, true, 'endFeature');
 		if (!presented) {
 			eventEmitter.broadcast({ type: 'soundOnce', name: 'sting_bonus_end' });
 			eventEmitter.broadcast({ type: 'freeSpinOutroShow' });
 			await eventEmitter.broadcastAsync({
 				type: 'freeSpinOutroCountUp',
-				amount: bookEvent.amount,
+				amount: bonusTotal,
 			});
 		}
+
+		await eventEmitter.broadcastAsync({ type: 'bonusTransitionCover' });
+		eventEmitter.broadcast({ type: 'winPanelHide' });
+		eventEmitter.broadcast({ type: 'freeSpinOutroHide' });
+		eventEmitter.broadcast({ type: 'freeSpinCounterHide' });
+		stateWinFx.active = false;
 		stateGame.gameType = 'basegame';
 		/*
 		 * Symétrique du trigger. Sans cela, la musique du Bonus tournait jusqu'au
 		 * spin suivant — et indéfiniment si le joueur s'arrêtait là.
 		 */
 		superBonus = false;
+		// La phrase de fin du Bonus (7,8 s) ne déborde pas sur le jeu de base.
+		eventEmitter.broadcast({ type: 'soundCutPhrases' });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sting_return_base' });
 		eventEmitter.broadcast({ type: 'soundMusic', name: 'music_base' });
 		eventEmitter.broadcast({ type: 'soundMix', level: 'play' });
-		eventEmitter.broadcast({ type: 'freeSpinOutroHide' });
-		eventEmitter.broadcast({ type: 'freeSpinCounterHide' });
 	},
 
 	/**
@@ -544,8 +749,24 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		 * qui compte pour un joueur qui s'arrête juste après un gros gain.
 		 */
 		eventEmitter.broadcast({ type: 'soundMix', level: 'play' });
-		eventEmitter.broadcast({ type: 'multiplierGridClear' });
-		eventEmitter.broadcast({ type: 'multiplierGridHide' });
+		if (stateBet.activeBetModeKey.toUpperCase() === 'SPIN_X32') {
+			// x32 SPINS toujours actif : la grille RESTE à l'écran et chaque case
+			// revient à ×32 sur place (une case montée à ×64 redevient ×32, celles
+			// restées à ×32 ne bougent pas). C'est la règle du mode, pas un résultat :
+			// le spin suivant réannonce sa grille dans le Book.
+			eventEmitter.broadcast({
+				type: 'multiplierGridUpdate',
+				grid: _.range(BOARD_DIMENSIONS.x).map(() => _.range(BOARD_DIMENSIONS.y).map(() => SPIN_X32_START_MULT)),
+			});
+		} else {
+			eventEmitter.broadcast({ type: 'multiplierGridClear' });
+			eventEmitter.broadcast({ type: 'multiplierGridHide' });
+		}
+		// Plateau rétabli : après un gain maximal, la dernière connexion (cadres
+		// et symboles en état de gain) restait affichée — aucune cascade ne la
+		// retire. Sans effet quand le plateau est déjà au repos.
+		eventEmitter.broadcast({ type: 'winFramesHide' });
+		eventEmitter.broadcast({ type: 'boardRestore', resetCharge: stateGame.wincapReached });
 		// Le total final du pari, tel que le Book le donne.
 		stateBet.winBookEventAmount = bookEvent.amount;
 
@@ -563,101 +784,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	 *
 	 * Les trois features sont traitées : Rage, Wild Snake, Wild Split.
 	 */
+	/**
+	 * Pouvoirs du Bonus. Pendant qu'ils se jouent, le joueur peut cliquer pour
+	 * fermer l'annonce et accélérer la suite (`statePower`, `PowerSkip`).
+	 */
 	wildFeature: async (bookEvent: BookEventOfType<'wildFeature'>) => {
-		if (bookEvent.feature === 'rage') {
-			// Correspondance du site : Rage réveille Vorax, sur la phrase
-			// d'anticipation.
-			eventEmitter.broadcast({ type: 'soundVariant', family: 'vorax_wake' });
-			eventEmitter.broadcast({ type: 'soundOnce', name: 'sting_anticipation' });
-			await eventEmitter.broadcastAsync({
-				type: 'featureAnnounce',
-				title: 'RAGE',
-				subtitle: 'THE WILD JUMPS TO THE CENTRE\nAND THE WHOLE BOARD IS REDRAWN',
-				art: 'rage-start',
-			});
-
-			// Repli AVANT le vol : la machine se ramasse pendant que le Wild
-			// s'élance. C'est ce temps retenu qui donne du poids à l'impact — sans
-			// lui, le recentrage n'est qu'un déplacement de plus.
-			await eventEmitter.broadcastAsync({ type: 'featureWindUp', kind: 'rage' });
-
-			// La charge n'est PAS une donnée de Rage : le Wild se déplace sans
-			// gagner de connexion. On rejoue donc celle qu'il porte déjà — la lire
-			// n'est pas une décision, c'est de l'affichage.
-			const wild =
-				stateGame.board[bookEvent.wildFrom.reel]?.reelState.symbols[bookEvent.wildFrom.row];
-
-			await eventEmitter.broadcastAsync({
-				type: 'boardWildMove',
-				from: bookEvent.wildFrom,
-				to: bookEvent.wildTo,
-				charge: wild?.rawSymbol.charge ?? 0,
-			});
-
-			// L'impact est lancé SANS être attendu, puis le plateau est renouvelé
-			// immédiatement : les 24 cases changent donc au tout début de l'onde, et
-			// non après elle. Attendre l'impact d'abord ferait apparaître le nouveau
-			// plateau une fois le calme revenu — la feature se lirait alors comme
-			// deux événements sans rapport plutôt que comme une cause et son effet.
-			const impact = eventEmitter.broadcastAsync({
-				type: 'featureImpact',
-				kind: 'rage',
-				at: bookEvent.wildTo,
-			});
-			// Vorax mord au moment où le plateau se renouvelle — sa morsure est le
-			// geste qui « arrache » l'ancienne grille.
-			eventEmitter.broadcast({ type: 'soundVariant', family: 'vorax_bite' });
-
-			// Renouvellement SUR PLACE, via l'event Stake `boardSettle` déjà utilisé
-			// par la cascade. Pas de `tumbleBoard` : sa physique de chute
-			// déplacerait le Wild qu'on vient de recentrer.
-			eventEmitter.broadcast({ type: 'boardSettle', board: bookEvent.board });
-
-			await impact;
-			// La grille de multiplicateurs n'est pas touchée : Rage ne la modifie
-			// jamais.
-			return;
-		}
-
-		if (bookEvent.feature === 'wildSnake') {
-			eventEmitter.broadcast({ type: 'soundVariant', family: 'root_grow' });
-			await eventEmitter.broadcastAsync({
-				type: 'featureAnnounce',
-				// Affiché « Wild Surf » (nom joueur) ; l'identifiant Math reste `wildSnake`.
-				title: 'WILD SURF',
-				subtitle: `THE WILD SURFS ACROSS THE BOARD\nTURNING ITS TRAIL INTO ${snakeSymbolName(bookEvent.symbol)}`,
-				art: 'snake-start',
-			});
-			await eventEmitter.broadcastAsync({
-				type: 'boardWildSnake',
-				from: bookEvent.from,
-				path: bookEvent.path,
-				to: bookEvent.to,
-				symbol: bookEvent.symbol,
-			});
-			// Plateau final fourni par le Book : source de vérité. Le frontend ne
-			// reconstruit rien depuis `path`. Les multiplicateurs ne sont pas
-			// touchés — Snake n'émet aucun `updateGrid`.
-			eventEmitter.broadcast({ type: 'boardSettle', board: bookEvent.board });
-			return;
-		}
-
-		if (bookEvent.feature === 'wildSplit') {
-			eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_hop' });
-			await eventEmitter.broadcastAsync({
-				type: 'featureAnnounce',
-				title: 'WILD SPLIT',
-				subtitle: `THE WILD SPLITS INTO ${bookEvent.positions.length} EXTRA WILDS\nFOR THIS SPIN ONLY`,
-				art: 'split-start',
-			});
-			// Même repli que Rage, plus court : le Split est une projection, pas une
-			// frappe. La compression suffit à annoncer l'éclatement.
-			await eventEmitter.broadcastAsync({ type: 'featureWindUp', kind: 'split' });
-
-			await eventEmitter.broadcastAsync({
-				type: 'boardWildSplit',
-				positions: bookEvent.positions,
-			});
+		startPower();
+		try {
+			await playWildFeature(bookEvent);
+		} finally {
+			endPower();
 		}
 	},
 
@@ -673,12 +809,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	 * la séquence Stake complète soit consommée plutôt que signalée manquante.
 	 */
 	updateTumbleWin: async (bookEvent: BookEventOfType<'updateTumbleWin'>) => {
-		stateBet.winBookEventAmount = bookEvent.amount;
+		// Total du round + gain en cours du spin : le champ WIN ne redescend jamais.
+		stateBet.winBookEventAmount = roundWin(bookEvent.amount);
 	},
 
 	/** Gain du spin, cascades comprises. Même remarque que ci-dessus. */
 	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
-		stateBet.winBookEventAmount = bookEvent.amount;
+		// Le champ WIN garde le total du round ; le panneau de gain, lui, montre
+		// le gain du SPIN (`presentWinLevel(bookEvent.amount, …)` ci-dessous).
+		stateBet.winBookEventAmount = roundWin(bookEvent.amount);
 
 		/*
 		 * Panneau de gros gain. Le NIVEAU vient du Book — `winLevel` — et non d'un
@@ -700,6 +839,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	 * de zéro à chaque spin — qui alimente le TOTAL WIN.
 	 */
 	setTotalWin: async (bookEvent: BookEventOfType<'setTotalWin'>) => {
+		roundTotal = bookEvent.amount;
 		stateBet.winBookEventAmount = bookEvent.amount;
 	},
 
@@ -720,8 +860,21 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	 */
 	wincap: async (bookEvent: BookEventOfType<'wincap'>) => {
 		stateBet.winBookEventAmount = bookEvent.amount;
+		roundTotal = bookEvent.amount;
 		stateGame.wincapReached = true;
 		// ASSIGNE le total écrêté. Le `setTotalWin` qui suit porte la même valeur :
 		// additionner ici doublerait le gain.
+
+		/*
+		 * MAX WIN EN JEU DE BASE — le Math arrête le pari au plafond et n'émet
+		 * PAS de `setWin` (seulement `wincap`, `setTotalWin`, `finalWin`) : sans
+		 * ceci, le joueur ne voyait aucun panneau pour le plus gros gain du jeu.
+		 * Le niveau est celui du SDK pour le plafond (`winLevelMap` 10, `max`) :
+		 * c'est l'event `wincap` qui l'annonce, le frontend ne décide rien. En
+		 * Bonus, `freeSpinEnd` présente déjà le total.
+		 */
+		if (stateGame.gameType !== 'freegame') {
+			await presentWinLevel(bookEvent.amount, MAX_WIN_LEVEL);
+		}
 	},
 };

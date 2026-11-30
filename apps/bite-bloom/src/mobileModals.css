@@ -174,8 +174,9 @@ canvas {
 		min-width: 0;
 		width: 100%;
 	}
+	/* Colonnes selon la place (6 fixes se chevauchaient en popout S). */
 	.pop-up-wrap .wrap > .content-wrap > .grid {
-		grid-template-columns: repeat(6, 1fr);
+		grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr));
 		gap: 0.6rem;
 	}
 	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
@@ -207,5 +208,151 @@ canvas {
 	.pop-up-wrap .ui-modal-button-wrap .base-button-content span {
 		font-size: 1.2rem !important;
 		font-weight: 800;
+	}
+}
+
+/* ── Ligne − montant + du menu des mises, à toutes les tailles ───────────────
+ * Le montant tient sur une ligne et ne rétrécit jamais : il passait sur deux
+ * lignes (« 1.00 / SC ») ou glissait sous le bouton +. */
+.pop-up-wrap .toggle-wrap {
+	justify-content: center;
+	flex-wrap: nowrap;
+}
+.pop-up-wrap .toggle-wrap .amount {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	padding: 0 0.15em;
+}
+
+/* ── Menu des mises : le sous-titre répète le titre ──────────────────────────
+ * « PLAY AMOUNT » puis « SELECT YOUR PLAY AMOUNT » : sur petit écran, la ligne
+ * en double prend la place des mises (deux lignes en Mobile S). */
+@media screen and (max-width: 500px), screen and (max-height: 500px) {
+	.pop-up-wrap .content.column:has(> .toggle-wrap, > * > .toggle-wrap) > span:first-child {
+		display: none;
+	}
+}
+
+/* ── Téléphone étroit (Mobile S, 320 px) : la ligne − montant + sortait du cadre ── */
+@media screen and (max-width: 360px) and (orientation: portrait) {
+	.pop-up-wrap .toggle-wrap {
+		gap: 0.5rem;
+	}
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 2.6rem;
+		height: 2.6rem;
+	}
+	/* « 1000.00 SC » doit tenir entre − et + dans 256 px. */
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 0;
+		font-size: 1.2rem;
+		white-space: nowrap;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 3rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 1.2rem !important;
+	}
+	/* Texte des confirmations (même sélecteur que la règle « portrait » qu'il remplace). */
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) > .content.column:not(:has(*)) {
+		font-size: 0.95rem;
+		line-height: 1.4;
+	}
+}
+
+/* ── Très peu de hauteur (Popout S, 400 × 225) ────────────────────────────────
+ * Tout doit tenir dans ~210 px : titre, choix, action. Les tailles « paysage »
+ * ci-dessus laissaient une seule rangée de mises, coupée. On resserre tout ; la
+ * zone des choix défile, le titre et le bouton restent visibles. */
+@media screen and (max-height: 300px) {
+	.pop-up-wrap .close-button {
+		width: 40px;
+		height: 40px;
+		margin: 4px 4px 0 0;
+		font-size: 32px;
+	}
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) {
+		width: min(calc(100vw - 96px), 40rem);
+		max-height: calc(100dvh - 8px);
+		padding: 6px 12px 6px;
+		gap: 0.3rem;
+		overflow: hidden;
+	}
+	.pop-up-wrap .ui-modal-title-wrap {
+		font-size: 0.9rem;
+		letter-spacing: 0.06em;
+	}
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) > .content.column {
+		width: 100%;
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+		gap: 0.4rem;
+		font-size: 0.75rem;
+	}
+	.pop-up-wrap .toggle-wrap {
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 1.9rem;
+		height: 1.9rem;
+	}
+	.pop-up-wrap .toggle-wrap .base-button-content span {
+		font-size: 1.3rem !important;
+	}
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 0;
+		font-size: 1.1rem;
+		white-space: nowrap;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid {
+		grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+		gap: 0.35rem 0.45rem;
+		padding: 0 0.2rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 1.85rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 0.85rem !important;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .rectangle {
+		height: 2rem;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .base-button-content span {
+		font-size: 0.95rem !important;
+	}
+	/* Texte des confirmations : un seul paragraphe continu — les lignes vides
+	 * entre paragraphes repoussaient la dernière phrase hors de la fenêtre. */
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) > .content.column:not(:has(*)) {
+		display: block;
+		white-space: normal;
+		font-size: 0.76rem;
+		line-height: 1.3;
+	}
+	/* Réglages du son : trois réglages visibles sans défiler. */
+	.pop-up-wrap .content.column > .wrap:not(:has(> .content-wrap)) {
+		gap: 0.3rem;
+	}
+	.pop-up-wrap .col {
+		gap: 0.15rem;
+	}
+	.pop-up-wrap .col > span {
+		font-size: 0.72rem;
+	}
+	.pop-up-wrap .col > .row {
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .col > .row > .button-wrap .rectangle {
+		width: 2.6rem;
+		height: 1.7rem;
+	}
+	.pop-up-wrap .col > .row > .button-wrap span {
+		font-size: 0.72rem !important;
+	}
+	.pop-up-wrap .col > .row > .value {
+		font-size: 0.8rem;
 	}
 }

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { stateBet, stateBetDerived, stateConfig } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfig, stateModal } from 'state-shared';
 	import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 
 	import { getContext } from '../game/context';
 	import { playBookEvents } from '../game/utils';
-	import { loadBasePool, loadBuyPool, loadSuperBuyPool, type RealBook } from './debugScenarios';
+	import { loadBasePool, loadBuyPool, loadSuperBuyPool, loadWildSpinsPool, loadX32Pool, type RealBook } from './debugScenarios';
 
 	/**
 	 * PILOTE DE PARI LOCAL — DÉVELOPPEMENT UNIQUEMENT (`?book=true`).
@@ -28,14 +28,29 @@
 	 */
 	const context = getContext();
 
+	/**
+	 * Session fictive. Réglable par l'URL pour tester l'affichage :
+	 *   `currency=XSC`   devise de la session ;
+	 *   `levels=long`    une longue liste de mises, comme certaines sessions
+	 *                    Stake (0.10 → 1000, 58 niveaux) ;
+	 *   `balance=50`     solde de départ.
+	 */
+	const param = (name: string) => new URLSearchParams(window.location.search).get(name);
+	const LONG_LEVELS = [
+		0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9, 10, 12,
+		14, 16, 18, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 250, 300, 350, 400, 450, 500,
+		600, 700, 800, 900, 1000,
+	];
 	const LOCAL_SESSION = {
-		currency: 'USD',
-		balance: 10_000,
+		currency: param('currency') || 'USD',
+		balance: Number(param('balance')) || 10_000,
 		betAmount: 1,
-		betLevels: [0.1, 0.2, 0.4, 0.6, 0.8, 1, 2, 4, 5, 8, 10, 20, 50, 100],
+		betLevels: param('levels') === 'long' ? LONG_LEVELS : [0.1, 0.2, 0.4, 0.6, 0.8, 1, 2, 4, 5, 8, 10, 20, 50, 100],
 	};
 
 	onMount(() => {
+		// Accès des scripts de capture (Playwright) aux fenêtres du SDK — DEV.
+		(window as unknown as { __gogoldDev: unknown }).__gogoldDev = { stateModal, stateBet };
 		stateBet.currency = LOCAL_SESSION.currency;
 		stateBet.balanceAmount = LOCAL_SESSION.balance;
 		stateBet.betAmount = LOCAL_SESSION.betAmount;
@@ -44,17 +59,26 @@
 		context.stateXstate.value = 'idle';
 	});
 
-	type PoolKind = 'base' | 'buy' | 'superbuy';
+	type PoolKind = 'base' | 'buy' | 'superbuy' | 'x32' | 'wild';
 	const pools: Record<PoolKind, { books: RealBook[]; next: number }> = {
 		base: { books: [], next: 0 },
 		buy: { books: [], next: 0 },
 		superbuy: { books: [], next: 0 },
+		x32: { books: [], next: 0 },
+		wild: { books: [], next: 0 },
 	};
 	const loaders: Record<PoolKind, () => Promise<RealBook[]>> = {
 		base: loadBasePool,
 		buy: loadBuyPool,
 		superbuy: loadSuperBuyPool,
+		x32: loadX32Pool,
+		wild: loadWildSpinsPool,
 	};
+	/** Réserve de books du mode actif — un mode par réserve, comme le RGS. */
+	const poolFor = (key: string): PoolKind =>
+		({ SUPER_BONUS: 'superbuy', BONUS: 'buy', SPIN_X32: 'x32', WILD_SPINS: 'wild' } as Record<string, PoolKind>)[
+			key
+		] ?? 'base';
 
 	const draw = async (kind: PoolKind) => {
 		const pool = pools[kind];
@@ -77,7 +101,7 @@
 		stateBet.wageredBetAmount = stateBet.betAmount;
 		stateBet.winBookEventAmount = 0;
 
-		const book = await draw(buying ? (mode.mode === 'SUPER_BONUS' ? 'superbuy' : 'buy') : 'base');
+		const book = await draw(poolFor(mode?.mode ?? 'BASE'));
 		await playBookEvents(book.events);
 
 		stateBet.balanceAmount += (stateBet.betAmount * book.payoutMultiplier) / BOOK_AMOUNT_MULTIPLIER;

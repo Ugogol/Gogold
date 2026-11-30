@@ -18,7 +18,7 @@
 	import { setContext } from '../game/context';
 	import { playBookEvent, playBookEvents } from '../game/utils';
 	import book from './data/base_book_cascade';
-	import wincapBook from '../dev/generated-books/v5-wincap.json';
+	import wincapBook from '../dev/generated-books/v14-wincap.json';
 	import type { BookEvent } from '../game/typesBookEvent';
 
 	/**
@@ -66,6 +66,30 @@
 	{template}
 />
 
+<!--
+	Célébration des gros gains : la montée passe par chaque palier jusqu'à celui
+	du Book (`winLevel`). Montants de démonstration, niveaux du `winLevelMap`.
+-->
+<Story
+	name="setWin — montée jusqu'au Mega Win"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: [book.reveal, { index: 1, type: 'setWin', amount: 7500, winLevel: 8 } as BookEvent],
+		action: async (data) => await playBookEvents(data),
+	})}
+	{template}
+/>
+
+<Story
+	name="setWin — montée jusqu'au Max Win"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: [book.reveal, { index: 1, type: 'setWin', amount: 1000000, winLevel: 10 } as BookEvent],
+		action: async (data) => await playBookEvents(data),
+	})}
+	{template}
+/>
+
 <Story
 	name="winInfo — cluster mis en évidence"
 	args={templateArgs({
@@ -97,7 +121,7 @@
 />
 
 <Story
-	name="wincap — plafond atteint (Book V5 réel)"
+	name="wincap — plafond atteint (Book réel)"
 	args={templateArgs({
 		skipLoadingScreen: true,
 		data: wincapPair,

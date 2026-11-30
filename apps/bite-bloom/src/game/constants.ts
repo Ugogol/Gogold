@@ -16,7 +16,7 @@ import type { RawSymbol, SymbolState } from './types';
  *   landscape  1920×1080  1,7778   ←  1344×756   1,7778
  *   portrait   1080×1920  0,5625   ←   580×1031  0,5626
  *
- * C'est ce qui rend `LAYOUT_BANDS.gameBar` fiable : les deux espaces subissent
+ * C'est ce qui rend la bande de la barre (`gameBarBand`) stable : les deux espaces subissent
  * alors le même rapport de mise à l'échelle quel que soit le viewport, donc la
  * bande réservée à l'UI Stake ne dérive jamais. Ne pas casser cet alignement.
  */
@@ -62,47 +62,19 @@ export const MAIN_SIZES_MAP = {
 	// Tablette (≈ carré) : élargi pour ouvrir deux bandes latérales au logo et au
 	// Buy Bonus — sans elles ils recouvraient le plateau. Ratio 1:1 conservé.
 	tablet: { width: 1140, height: 1140 },
-	landscape: { width: 1652, height: 966 },
+	// 966 → 1030 : la barre GoGold (profil compact du kit) est plus haute que
+	// l'ancienne barre du jeu ; sans cela le cadre passait sous le Spin.
+	landscape: { width: 1652, height: 1030 },
 	portrait: { width: 704, height: 1252 },
 };
 
 export type LayoutType = keyof typeof MAIN_SIZES_MAP;
 
-/** Hauteurs des espaces standard Stake, relevées dans `createLayout.svelte.ts`. */
-const STANDARD_HEIGHTS: Record<LayoutType, number> = {
-	desktop: 1080,
-	tablet: 1920,
-	landscape: 1080,
-	portrait: 1920,
-};
-
-/**
- * Hauteur réellement occupée par la game bar Stake, en unités de son espace
- * STANDARD. Ces valeurs sont MESURÉES dans `packages/components-ui-pixi`, pas
- * choisies : chaque layout y positionne son bloc par rapport au bas de l'espace
- * standard, et les libellés montent au-dessus du bloc.
- *
- *   desktop    bloc à H-145 (BASE 135 + 10), libellés à -160  → ~240
- *   tablet     bloc à H-165 (BASE 135 + 30), libellés à -220  → ~320
- *   landscape  bloc à H-205 (BASE 165 + 40), éléments à  -90  → ~215
- *   portrait   drawer déplié, élément le plus haut à H-670    → ~670
- *
- * À revérifier si l'UI Stake est mise à jour.
- */
-export const GAME_BAR_STANDARD: Record<LayoutType, number> = {
-	// Barres DU JEU (`GameBarWide` / `GameBarTall`, voir `GAME_BAR`) : hauteur
-	// réellement occupée depuis le bas de l'écran, fleur Spin comprise.
-	desktop: 236,
-	tablet: 236,
-	landscape: 236,
-	portrait: 655,
-};
-
 /**
  * Bande haute réservée, sous l'heure, en haut de l'ÉCRAN.
  *
- * Portrait (téléphone) : la rangée Buy Bonus (gauche) + grappe de charge
- * (droite). Le logo n'est pas affiché sur téléphone. Les layouts couchés n'en
+ * Portrait (téléphone) : la grappe de charge (droite) — le BUY est passé dans
+ * la barre GoGold, au-dessus d'elle. Le logo n'est pas affiché sur téléphone. Les layouts couchés n'en
  * ont pas besoin : ces éléments vivent dans les bandes latérales.
  */
 const TOP_BAND: Record<LayoutType, number> = {
@@ -219,14 +191,9 @@ export const LAYOUT_BANDS = Object.fromEntries(
 		{
 			top: TOP_BAND[layoutType],
 			hints: HINTS_BAND[layoutType],
-			// La barre RÉELLEMENT montée est celle de Stake, sur tous les layouts —
-			// la barre mobile simplifiée (`MOBILE_BAR`) n'a pas été construite.
-			gameBar:
-				(GAME_BAR_STANDARD[layoutType] * MAIN_SIZES_MAP[layoutType].height) /
-				STANDARD_HEIGHTS[layoutType],
 		},
 	]),
-) as Record<LayoutType, { top: number; hints: number; gameBar: number }>;
+) as Record<LayoutType, { top: number; hints: number }>;
 
 /**
  * Géométrie de la grille, en unités logiques.
@@ -277,6 +244,9 @@ export const CELL_GAP = 2;
 
 /** Côté de la case dessinée. */
 export const CELL_SIZE = SYMBOL_SIZE - CELL_GAP;
+
+/** Fond des joints du dallage (`BoardCells`), rentré sous les bords des dalles. */
+export const BOARD_GROUT = { color: 0xa58bc9, inset: 6 } as const;
 
 /**
  * Décalage horizontal des colonnes, en fraction du pas.
@@ -355,15 +325,22 @@ export const SPIN_OPTIONS_DEFAULT = {
 	...SPIN_OPTIONS_SHARED,
 	// Vitesses : divisées.
 	symbolFallInSpeed: 3.5 / SPIN_PACE,
-	symbolFallInBounceSpeed: 0.15 / SPIN_PACE,
+	/*
+	 * REBOND D'ARRIVÉE — celui de `createReelForCascading` est COUPÉ
+	 * (`symbolFallInBounceSizeMulti: 0`) : il posait le symbole un peu
+	 * au-dessus de sa case puis l'y ramenait en 90 ms, un rattrapage sec. Le
+	 * symbole arrive désormais à pleine vitesse sur sa case — le ressort de
+	 * `SymbolWrap` l'écrase — et `ReelSymbol` joue les rebonds de la cascade
+	 * (`CASCADE_DROP.bounces`) : même atterrissage au spin et en cascade.
+	 */
+	symbolFallInBounceSpeed: 0.15,
 	symbolFallOutSpeed: 3.5 / SPIN_PACE,
 	// Délais : multipliés.
 	symbolFallInInterval: 30 * SPIN_PACE,
 	symbolFallOutInterval: 20 * SPIN_PACE,
 	reelFallInDelay: 80 * SPIN_PACE,
 	reelFallOutDelay: 145 * SPIN_PACE,
-	// Géométrie du rebond, inchangée.
-	symbolFallInBounceSizeMulti: 0.5,
+	symbolFallInBounceSizeMulti: 0,
 };
 
 /** Turbo : valeurs brutes, volontairement hors de `SPIN_PACE`. */
@@ -377,7 +354,7 @@ export const SPIN_OPTIONS_FAST = {
 	symbolFallInSpeed: 5,
 	symbolFallInInterval: 12,
 	symbolFallInBounceSpeed: 0.22,
-	symbolFallInBounceSizeMulti: 0.3,
+	symbolFallInBounceSizeMulti: 0,
 	symbolFallOutSpeed: 5,
 	symbolFallOutInterval: 8,
 	reelFallInDelay: 90,
@@ -441,40 +418,75 @@ export const BACKGROUND_RATIO = {
  * Pixi TEINTE le glyphe par cette valeur — son noir par défaut éteindrait tout.
  */
 /**
- * Panneau de GROS GAIN — voir `WinPanel.svelte`.
+ * Célébration des GROS GAINS — voir `WinPanel.svelte` et `winCelebration.ts`.
  *
- * Le TEXTE et la DURÉE viennent de `winLevelMap`, qui traduit le `winLevel` du
- * Book. Rien ici ne décide qu'un gain est « gros » : ce bloc ne contient que la
- * géométrie du panneau.
- *
- * `artWidth` / `artHeight` sont les dimensions de `win-panel-blank`, utilisées
- * pour conserver son ratio quelle que soit la largeur affichée.
+ * Le palier final, le TEXTE et la DURÉE viennent de `winLevelMap`, qui traduit
+ * le `winLevel` du Book. Rien ici ne décide qu'un gain est « gros » : ce bloc
+ * ne règle que la mise en scène.
  */
 export const WIN_PANEL = {
-	/** Panneau du pack, agrandi pour que le montant domine l'écran. */
-	width: 900,
-	artWidth: 1536,
-	artHeight: 768,
-	titleOffsetY: -90,
-	titleSize: 92,
-	amountOffsetY: 50,
-	amountSize: 150,
-	/** Largeur utile du montant, en fraction du panneau — zone de texte du pack. */
-	amountFit: 0.6,
+	/** Plan logique des poses du pack ; il occupe au plus `fit` de la zone de jeu. */
+	logical: { width: 1920, height: 1080 },
+	fit: 1,
+	/**
+	 * Téléphone debout : largeur logique ramenée à la couronne (1270 au plus)
+	 * et sa marge — titre et montant restent lisibles ; seules les pointes des
+	 * ailes et de la floraison peuvent sortir de l'écran.
+	 */
+	portraitWidth: 1350,
+	/** Fin de Bonus : invite « CLICK TO CONTINUE » sous la couronne (écart, taille). */
+	promptGap: 70,
+	promptSize: 64,
 	/** Part de la présentation occupée par le décompte — voir `WinPanel`. */
 	countUpShare: 0.75,
 	/** Maintien du montant après un appui qui saute le décompte. */
 	holdAfterSkipMs: 1400,
-	veilColor: 0x1a0612,
-	veilAlpha: 0.55,
+	/** Couleur du voile du pack ; son opacité suit le palier (`winCelebration`). */
+	veilColor: 0x160c25,
 	/**
-	 * Entrée et respiration, valeurs du pack (`winPresentation`). Le maintien est
-	 * volontairement lent : 4 s par oscillation, pour une amplitude de quelques
-	 * pixels. Le panneau ne doit pas bouger plus que le montant qui défile.
+	 * Durées du pack (`motion.json`) : entrée, montée d'un palier au suivant
+	 * (plus longue vers le Max), sortie.
 	 */
-	motion: { enterMs: 460, loopMs: 4000 },
+	motion: { enterMs: 700, upgradeMs: 600, maxUpgradeMs: 900, exitMs: 320 },
+	/**
+	 * Rythme de la montée (`WinPanel`) : arrêt sur le seuil d'un palier
+	 * (`pauseMs` — on croit que c'est fini), puis le montant repart `resumeMs`
+	 * après le début du rebond. Une tranche de décompte ne descend jamais sous
+	 * `minSliceMs` : chaque palier se lit, même au cinquième.
+	 *
+	 * Profil de vitesse d'une tranche (`count`), en part de sa durée :
+	 *   0 → launch     le compteur prend son élan (accélération) ;
+	 *   launch → brake vitesse CONSTANTE : les chiffres défilent lisiblement ;
+	 *   brake → 1      freinage de puissance `brakePower` jusqu'à l'arrêt sur
+	 *                  le seuil — la tension avant le palier suivant.
+	 * Un décompte qui file d'abord à toute vitesse (ease-out pur) donne
+	 * l'impression que le gain est « déjà monté » : on ne le voit pas grandir.
+	 */
+	climb: {
+		pauseMs: 520,
+		resumeMs: 280,
+		minSliceMs: 2600,
+		count: { launch: 0.08, brake: 0.6, brakePower: 2 },
+	},
 	/** Au-dessus de tout le plateau, sous les bandeaux de Free Spins. */
 	zIndex: 30,
+} as const;
+
+/**
+ * SONS DE LA MONTÉE — la musique de la machine est COUPÉE pendant un gros gain
+ * (`AUDIO_MIX.levels.win`) : seuls le bruit d'argent et les carillons jouent.
+ * À chaque palier franchi, dans l'ordre big → max :
+ *   chime      ponctuation (carillons d'éclosion, du plus grave au plus aigu) ;
+ *   rollupRate vitesse du bruit d'argent (`win_rollup`), un demi-ton de plus
+ *              par palier : il s'emballe à mesure que le gain grossit.
+ * Convention Gogold, réglée à l'oreille ; aucun son ajouté à la banque.
+ */
+export const WIN_TIER_AUDIO = {
+	big: { chime: null, rollupRate: 1 },
+	super: { chime: 'bud_bloom_1', rollupRate: 1.059 },
+	mega: { chime: 'bud_bloom_2', rollupRate: 1.122 },
+	epic: { chime: 'bud_bloom_3', rollupRate: 1.189 },
+	max: { chime: 'bud_bloom_4', rollupRate: 1.26 },
 } as const;
 
 /**
@@ -504,6 +516,20 @@ export const AUDIO_MIX = {
 	/** Assez court pour suivre l'image, assez long pour ne pas s'entendre. */
 	fadeDuration: 320,
 	/**
+	 * REMONTÉE du fond (fin d'un gros gain, d'une transition) : plus lente que la
+	 * descente. Revenir en 0,32 s faisait surgir la musique sous le spin suivant.
+	 */
+	riseDuration: 1100,
+	/**
+	 * CHANGEMENT DE MUSIQUE (entrée / sortie de Bonus, Super Bonus) : l'ancienne
+	 * s'efface (`musicOutMs`), puis la nouvelle monte (`musicInMs`). Un vrai
+	 * fondu croisé est impossible : `players.music` du SDK met en pause toutes
+	 * les autres musiques dès qu'une piste démarre. Avant : coupure sèche et
+	 * nouvelle piste à plein niveau, par-dessus le jingle de transition.
+	 */
+	musicOutMs: 700,
+	musicInMs: 2200,
+	/**
 	 * Rattrapage d'un fond qui vient de démarrer au mauvais niveau. Court, mais
 	 * JAMAIS nul : Howler divise la durée du fondu, et `0` donne un volume `NaN`
 	 * et un intervalle qui ne s'arrête plus.
@@ -511,11 +537,17 @@ export const AUDIO_MIX = {
 	snapDuration: 24,
 	/** Durée de la phrase d'accueil (`sting_welcome`, 5,5 s) : le fond remonte après. */
 	welcomeMs: 5200,
+	/** Fondu de sortie d'une phrase coupée au changement d'étape (`soundCutPhrases`). */
+	phraseCutMs: 160,
 	levels: {
 		/** Jeu courant. Le mix du pack, sans retouche. */
 		play: { music: 1, ambience: 1 },
-		/** Présentation d'un gros gain : le fond s'efface derrière le panneau. */
-		win: { music: 0.3, ambience: 0 },
+		/**
+		 * Présentation d'un gros gain : la musique de la machine est COUPÉE —
+		 * seuls le bruit d'argent et les carillons du gain jouent. Elle revient
+		 * à la fin du pari (`finalWin`) ou au spin suivant (`reveal`).
+		 */
+		win: { music: 0, ambience: 0 },
 		/** Entrée et sortie de Bonus : rien ne doit masquer le jingle. */
 		transition: { music: 0.45, ambience: 0 },
 	},
@@ -524,7 +556,9 @@ export const AUDIO_MIX = {
 export type AudioMixLevel = keyof typeof AUDIO_MIX.levels;
 
 /**
- * Habillage de l'UI Stake — voir `GameUiSkin.svelte`.
+ * Ancien habillage de l'UI Stake (barre fleurie, remplacée par la barre
+ * GoGold `gogold-ui`) — seul `labelStyle` sert encore, au nom du jeu
+ * (`GameName`).
  */
 export const UI_SKIN = {
 	/** Couleur des icônes peintes du pack (flèche du Spin), relevée sur l'art. */
@@ -599,14 +633,32 @@ export const LOADING_SCREEN = {
 	 * rapport hauteur / largeur et ZONE INTÉRIEURE (le fond prune, en fractions de
 	 * l'image), mesurée sur l'image : le texte et l'illustration s'y logent.
 	 */
-	cardWidth: 1180,
-	cardAspect: 310 / 1300,
-	cardInner: { left: 0.088, right: 0.91, top: 0.207, bottom: 0.859 },
+	/** Agrandie (940 → 1040) : les illustrations et le texte y respirent. */
+	cardWidth: 1040,
+	cardAspect: 452 / 1300,
+	cardInner: { left: 0.058, right: 0.94, top: 0.145, bottom: 0.917 },
 	cardY: 0.57,
+	/**
+	 * Illustrations des cartes : partie DESSINÉE de chaque image (fractions de
+	 * la texture, mesurées sur les fichiers) — largeur, hauteur et centre. La
+	 * mise en page dimensionne et centre ce dessin, pas la toile : les toiles
+	 * ont des marges transparentes très inégales (la fleur n'occupe que 55 % de
+	 * la sienne, la case ×256 toute la sienne).
+	 */
+	art: {
+		'bud-open': { w: 0.7, h: 0.55, cx: 0.5, cy: 0.59 },
+		// La case occupe 78 % de sa toile, la lueur le reste.
+		'multiplier-cell-card': { w: 0.78, h: 0.78, cx: 0.5, cy: 0.5 },
+		'super-wild': { w: 0.92, h: 0.93, cx: 0.5, cy: 0.5 },
+		'rage-start': { w: 0.93, h: 0.94, cx: 0.5, cy: 0.5 },
+	} as Record<string, { w: number; h: number; cx: number; cy: number }>,
+	/** Hauteur du dessin, en fraction de la zone intérieure ; écart dessin / texte. */
+	artHeight: 0.78,
+	artGap: 0.16,
 	/** Cadre du « PRESS TO PLAY » (`loading-prompt.webp`), même principe. */
-	promptAspect: 243 / 700,
-	promptInner: { left: 0.058, right: 0.94, top: 0.145, bottom: 0.917 },
-	promptWidth: 470,
+	promptAspect: 191 / 800,
+	promptInner: { left: 0.088, right: 0.91, top: 0.207, bottom: 0.859 },
+	promptWidth: 520,
 	errorWidth: 900,
 	slideMs: 4000,
 	/** Durée de la première carte (gain maximal). */
@@ -647,11 +699,17 @@ export const zIndexes = {
 	/** Wild épinglé entre deux Free Spins : au-dessus des rouleaux qui chutent. */
 	pinnedWild: 2.5,
 	/**
-	 * Badges de multiplicateur : AU-DESSUS du cadre organique. Les gueules des
-	 * coins mordent sur les cases d'angle, et le badge y est posé en bas à
-	 * droite — une information de jeu ne doit jamais être masquée par le décor.
+	 * Cases à multiplicateur (`MultiplierGrid`) : ATTACHÉES À LA CASE, sous le
+	 * symbole — pierre colorée, lueur, puis rebord et chiffre, tous au-dessus
+	 * des dalles classiques et SOUS les symboles (décision produit : le symbole
+	 * passe devant son multiplicateur, y compris pendant son zoom de gain). Le
+	 * pack prévoyait le premier plan au-dessus des symboles.
 	 */
-	multiplierGrid: 11,
+	multiplierStone: -4.5,
+	/** Flammes et halo des multiplicateurs (`MultiplierFlameFilter`), sur la pierre. */
+	multiplierFlames: -4.45,
+	multiplierGlow: -4.4,
+	multiplierGrid: -4.3,
 	wildFlight: 4,
 	/** Traînée du Snake : derrière le Wild qui la laisse, devant les symboles. */
 	featureTrail: 5,
@@ -671,6 +729,8 @@ export const zIndexes = {
 	buyBonus: 12,
 	/** Ondes de choc et éclats, au-dessus du plateau et sous les bandeaux. */
 	featureFx: 20,
+	/** Voile du bait : au-dessus de tout le contenu de la machine (logo, Buy Bonus, jauge). */
+	baitVeil: 30,
 	/** Vignettage de transe : au-dessus du jeu, sous les panneaux de gain. */
 	trance: 24,
 	/** Astuces sur la liane basse : au-dessus du cadre, sous les effets. */
@@ -681,6 +741,8 @@ export const zIndexes = {
 	 * aujourd'hui, mais si la grille grandit c'est elle qui doit gagner.
 	 */
 	mainCharacter: -10,
+	/** Vignetage d'ambiance (`SCENE_VIGNETTE`) : sur les décors, sous le personnage. */
+	sceneVignette: -15,
 };
 
 /**
@@ -715,24 +777,55 @@ export const zIndexes = {
  * Remonter encore éloigne le cadre des cases mais rapetisse toute la grille :
  * c'est sa hauteur VISIBLE qui fixe `MAIN_SIZES_MAP`.
  */
+/*
+ * Cadre aux plantes carnivores dans les coins (page du Spine livré, 1254 px,
+ * affichée FIXE) : son ouverture occupe 79,6 % de sa toile contre 77,8 % pour
+ * l'ancienne image — débordements réduits d'autant (× 0,977) pour garder
+ * EXACTEMENT la même ouverture autour de la grille.
+ */
+/*
+ * CADRE BIOLUMINESCENT (2026-11-27), AMINCI ×0,5 (`rig/board_bioluminescent.py`) :
+ * toile de 1076 px dont l'ouverture fait 898 px. Pour que l'ouverture tombe
+ * EXACTEMENT sur la grille, la toile vaut 1076 / 898 fois la grille dans tous
+ * les layouts (l'ancien cadre se réglait au jugé, 1,329 et 1,29 en portrait).
+ */
+const BOARD_FRAME_OVERFLOW = 1076 / 898;
 export const BOARD_FRAME: Record<LayoutType, { overflow: number }> = {
-	desktop: { overflow: 1.36 },
-	tablet: { overflow: 1.36 },
-	landscape: { overflow: 1.36 },
-	/*
-	 * Le portrait est limité par la LARGEUR. À 1.22 les lianes mordaient sur les
-	 * cases de bord (symboles peu lisibles sur téléphone) ; à 1.32 elles s'en
-	 * écartent, au prix d'une grille ~7 % plus petite.
-	 */
-	portrait: { overflow: 1.32 },
+	desktop: { overflow: BOARD_FRAME_OVERFLOW },
+	tablet: { overflow: BOARD_FRAME_OVERFLOW },
+	landscape: { overflow: BOARD_FRAME_OVERFLOW },
+	portrait: { overflow: BOARD_FRAME_OVERFLOW },
 };
 
 /**
- * Part de la texture du cadre réellement peinte — son alpha occupe 93,7 % × 93,3 %
- * de `frame.webp`, le reste est du vide. Le placement du plateau compte cette
- * partie visible, pas la texture.
+ * Lumières du cadre bioluminescent — `BoardLights`. Positions de `board.json`
+ * passées par l'amincissement (`rig/board_bioluminescent.py` les affiche) :
+ * toile, ouverture, et pour chaque capsule (ordre horaire) son centre et le
+ * diamètre de son halo, en px de la toile amincie. `lampSize` : côté d'une
+ * capsule de l'atlas (144) réduit comme le cadre.
  */
-export const BOARD_FRAME_VISIBLE = 0.935;
+export const BOARD_LIGHTS = {
+	canvas: 1076,
+	grid: 898,
+	lampSize: 72,
+	lamps: [
+		{ id: 'topLeft', x: 63, y: 65.5, halo: 139 },
+		{ id: 'top', x: 538, y: 57.5, halo: 107.5 },
+		{ id: 'topRight', x: 1013, y: 65.5, halo: 139 },
+		{ id: 'right', x: 1019, y: 533, halo: 107.5 },
+		{ id: 'bottomRight', x: 1013.5, y: 1012.5, halo: 139 },
+		{ id: 'bottom', x: 538, y: 1017, halo: 107.5 },
+		{ id: 'bottomLeft', x: 62.5, y: 1012.5, halo: 139 },
+		{ id: 'left', x: 57.5, y: 533, halo: 107.5 },
+	],
+} as const;
+
+/**
+ * Part de la toile du cadre réellement peinte — son alpha occupe 96,3 % × 95,9 %
+ * de la toile, le reste est du vide. Le placement du plateau compte cette
+ * partie visible, pas la toile.
+ */
+export const BOARD_FRAME_VISIBLE = 0.987;
 
 /**
  * Cadre de gain posé sur une case — voir `WinFrames.svelte`.
@@ -798,37 +891,40 @@ export const CHARGE_METER = {
 		{ x: 871 / 1254, y: 565 / 600 },
 		{ x: 1134 / 1254, y: 600 / 600 },
 	],
-	/** Toile d'un bourgeon (512 px), en largeur de liane. */
-	budSize: 580 / 1254,
 	/**
-	 * Point d'accroche de chaque état dans sa toile 512 : la pointe du bourgeon
-	 * fermé, le haut des pétales de la fleur. Le bourgeon recouvre le bout de
+	 * Toile de la fleur (512 unités du rig `chargeFlower`), en largeur de liane.
+	 * Même toile que les anciens bourgeons (580 / 1254), réduite à 0,68 : ouverte,
+	 * la fleur occupe presque toute sa toile et deux fleurs voisines se
+	 * recouvraient à moitié (tiges espacées de ~0,24 liane).
+	 */
+	budSize: (580 / 1254) * 0.68,
+	/**
+	 * Point d'accroche dans la toile 512 : la pointe de la couronne, origine du
+	 * squelette (`HANG` de `rig/charge_flower.py`). La fleur recouvre le bout de
 	 * tige de `stemOverlap` pour que la coupe ne se voie jamais.
 	 */
-	hangAnchor: { closed: 95 / 512, open: 165 / 512 },
-	/** Bas du bourgeon dans sa toile — ligne de base du pack. */
-	budBottom: 442 / 512,
+	hang: 64 / 512,
+	/** Bas de la fleur (calice) dans sa toile. */
+	budBottom: 470 / 512,
+	/** Cœur de la fleur ouverte sous le point d'accroche, en toile : halo et pollen en partent. */
+	heartY: (250 - 64) / 512,
 	stemOverlap: 18 / 1254,
 	/**
-	 * ÉCLOSION — voir `bloomPose` dans `ChargeMeter.svelte`. Plus longue que le
-	 * fondu de `fx.charge` (440 ms) : en 440 ms on ne pouvait montrer qu'un
-	 * fondu, pas un bouton qui gonfle, hésite et s'ouvre.
+	 * ÉCLOSION — l'animation `open` du rig (2,4 s, anticipation puis pétales).
+	 * `duration` ne règle plus que le halo et le pollen, qui partent quand
+	 * l'étincelle touche la fleur (`swellEnd`).
 	 */
 	bloom: {
 		duration: 1150,
 		/**
-		 * Fin de l'anticipation (bouton qui gonfle et oscille), en fraction. Elle
-		 * dure exactement le trajet de l'étincelle (`spark.travel`) : le bouton
-		 * « se charge » pendant qu'elle arrive, et s'ouvre quand elle le touche.
+		 * Arrivée de l'étincelle, en fraction : elle dure le trajet de
+		 * l'étincelle (`spark.travel`). Le rig joue son anticipation pendant ce
+		 * temps, ses pétales s'ouvrent ensuite.
 		 */
 		swellEnd: 0.45,
-		/** Le bouton a disparu, la fleur est entièrement visible. */
-		swapEnd: 0.6,
 		/** Gerbe de pollen : nombre de grains, portée en taille de bourgeon. */
 		pollenCount: 12,
 		pollenReach: 0.8,
-		/** Dépassement de taille à l'ouverture (« pop »). */
-		pop: 0.22,
 		/** Halo doré : diamètre final en fractions de bourgeon, couleur. */
 		haloReach: 1.6,
 		haloColor: 0xffd25a,
@@ -851,10 +947,49 @@ export const CHARGE_METER = {
 		color: 0xfff1a8,
 		haloColor: 0xffb347,
 	},
+	/**
+	 * ÉCLOSION VISIBLE (2026-11-27) — quand l'étincelle touche le bourgeon, la
+	 * fleur CLAQUE : elle grossit d'un coup (`peak`, un par charge : chaque
+	 * connexion frappe plus fort que la précédente), rebondit, se balance
+	 * (`swing`, radians) et s'étire (`squash`) ; son halo s'ouvre plus grand
+	 * (`halo`). `ms` : durée du coup. À la 4e, les trois autres fleurs
+	 * rebondissent en vague (`waveDelay` ms de l'une à l'autre, `wavePeak`).
+	 */
+	pop: {
+		peak: [1.4, 1.5, 1.65, 2.1],
+		ms: [700, 700, 760, 1000],
+		swing: 0.22,
+		squash: 0.12,
+		halo: [1, 1.15, 1.35, 2],
+		waveDelay: 110,
+		wavePeak: 1.25,
+	},
+	/**
+	 * LE 4e EST ATTENDU — dès que trois fleurs sont ouvertes, le dernier bouton
+	 * bat comme un cœur (deux coups par `periodMs`, `beat` d'amplitude),
+	 * frissonne (`shiver` radians à `shiverHz`) et luit derrière lui (`glow`).
+	 */
+	awaited: { periodMs: 900, beat: 0.13, shiver: 0.05, shiverHz: 9, glow: 0.55 },
+	/**
+	 * 4e connexion : temps tenu après l'éclosion avant l'annonce du Bonus
+	 * (`playWildMove` attend l'éclosion, puis ce délai) — le carillon de la
+	 * 4e fleur ne doit plus tomber APRÈS le jingle du Bonus.
+	 */
+	fullHoldMs: 650,
+	/**
+	 * EAU (`SapFilter`, 2026-11-27) — remplace l'étincelle et les halos en
+	 * cercles. Filet d'eau dessiné en cartoon du Wild au bouton, qui le fait
+	 * fleurir :
+	 * `width` (en taille de fleur), `length` (part de l'arc visible derrière la
+	 * tête), `drainMs` (le filet s'engouffre dans le bouton après l'arrivée).
+	 * Gerbe de gouttes à l'impact : `burstMs`, `burstSize` (en taille de fleur,
+	 * + 0,18 par charge).
+	 */
+	sap: { width: 0.11, length: 0.6, drainMs: 260, burstMs: 820, burstSize: 0.85 },
 	/** Jauge pleine : les fleurs pulsent jusqu'au déclenchement du Bonus. */
 	fullPulse: { amplitude: 0.05, periodMs: 1100 },
-	/** Retour à zéro (fin de Bonus) : simple fondu, rien à célébrer. */
-	closeDuration: 320,
+	/** Retour à zéro (fin de Bonus) : animation `close` du rig (0,5 s). */
+	closeDuration: 500,
 	/**
 	 * Portrait : la grappe s'arrête à cette distance au-dessus des CASES. Elle
 	 * peut mordre sur la bordure du cadre — une liane qui en chevauche une autre
@@ -868,13 +1003,20 @@ export const CHARGE_METER = {
  */
 /**
  * Logo Bite Bloom — `GameLogo`. En tête de la colonne de gauche, ou en haut à
- * gauche au-dessus du plateau en portrait. Le logo remplit sa toile carrée.
+ * gauche au-dessus du plateau en portrait.
  */
 export const GAME_LOGO = {
-	/** `logo.webp` (800 × 506) : le logo est en LARGEUR, plus en carré. */
+	/** Dessin du logo (800 × 506) : le logo est en LARGEUR, plus en carré. */
 	aspect: 800 / 506,
-	/** Largeur maximale dans la colonne de gauche (desktop, paysage, tablette). */
-	width: 300,
+	/**
+	 * Toile du Spine (960 × 620) / dessin (800 × 506, centré sur l'origine) :
+	 * `SpineProvider` met la TOILE à la largeur demandée.
+	 */
+	canvasRatio: 960 / 800,
+	/** Largeur maximale dans la colonne de gauche (desktop, paysage, tablette). Réduit 300 → 255. */
+	width: 255,
+	/** Portrait : au-dessus du plateau, entre Vorax et la fleur de charge. */
+	stacked: { width: 230, offsetX: -30, top: 62 },
 	/** Centre = bas de la bande du nom du jeu + hauteur × ce rapport. */
 	topRatio: 0.5,
 } as const;
@@ -914,6 +1056,13 @@ export const BUY_BONUS = {
 export const SYMBOL_MOTION = {
 	idlePrefix: 'idle_',
 	idleSpread: 0.14,
+	/**
+	 * Fondu entre deux états (s). `SpineTrack` pose une piste vide non appliquée
+	 * avant chaque animation : Spine la remplace et mélange depuis l'animation
+	 * précédente sur cette durée — sans toucher au SDK. Court, pour ne pas
+	 * émousser l'impact du `land`.
+	 */
+	mixSeconds: 0.08,
 
 	/**
 	 * État du plateau → animation du rig. `null` masque le symbole, une valeur
@@ -926,14 +1075,324 @@ export const SYMBOL_MOTION = {
 	 * `postWinStatic` retombe aussi au repos : la case a été mise en évidence,
 	 * elle attend la cascade, elle n'a rien à rejouer.
 	 */
+	/**
+	 * `land` : chaque symbole qui atterrit (arrêt des rouleaux, cascade) joue son
+	 * GESTE d'atterrissage dessiné (`land_<skin>`, la plante claque des
+	 * mâchoires, la phalène ouvre les ailes…), puis retrouve sa boucle de repos
+	 * calée sur l'horloge commune — `Symbol.svelte`, `landDone`. Le SDK garde
+	 * l'état `land` jusqu'à l'événement suivant : sans ce retour, le dessin
+	 * restait figé sur sa pose neutre. Le contrat `oncomplete` de `land` se
+	 * résout tout de suite, comme avant : le timing des rouleaux ne change pas.
+	 */
 	byState: {
+		appear: 'land',
 		land: 'land',
 		win: 'win',
+		// Gagnant qui attend la cascade : il rejoue son geste en boucle (`winLoop`).
+		postWinStatic: 'win',
 		explosion: 'clear',
 		hidden: null,
 		idleShow: 'hover',
 	},
 } as const;
+
+/**
+ * Éclat de pétales et de feuilles à l'effacement d'un symbole — `ClearBurst`
+ * (planche `petals`, vectorielle). `tint` multiplie la texture, blanc =
+ * couleur d'origine. Purement décoratif : rien n'attend cet éclat.
+ */
+export const CLEAR_BURST = {
+	/** Particules par symbole effacé. */
+	count: 9,
+	/** Durée d'émission (ms) : une seule vague, puis l'émetteur se tait. */
+	emitMs: 90,
+	lifetime: { min: 0.45, max: 0.8 },
+	speed: { min: 120, max: 260 },
+	/** Unités de design / s², vers le bas : la matière retombe. */
+	gravity: 520,
+	materials: {
+		pod: { textures: ['leaf-mint.png', 'leaf-mint.png', 'petal-coral.png'], tint: '#ffffff' },
+		orchid: { textures: ['petal-coral.png', 'petal-pink.png', 'pollen-gold.png'], tint: '#ffffff' },
+		bloom: { textures: ['petal-pink.png', 'petal-pink.png', 'leaf-mint.png'], tint: '#ffffff' },
+		beetle: { textures: ['petal-coral.png', 'leaf-mint.png', 'pollen-gold.png'], tint: '#ffffff' },
+		diamond: { textures: ['petal-coral.png', 'pollen-gold.png'], tint: '#ffd2a8' },
+		club: { textures: ['leaf-mint.png'], tint: '#ffffff' },
+		heart: { textures: ['petal-pink.png', 'petal-pink.png', 'leaf-mint.png'], tint: '#ffffff' },
+		spade: { textures: ['petal-cream.png', 'pollen-pink.png'], tint: '#b98ae6' },
+		wild: { textures: ['petal-coral.png', 'leaf-mint.png', 'pollen-gold.png'], tint: '#ffffff' },
+	} as Record<string, { textures: string[]; tint: string }>,
+};
+
+/**
+ * MONTANT DE CHAQUE CONNEXION — `ConnectionWinText`. Posé sur la case que le
+ * Math désigne (`meta.overlay`), relevé de `lift` case, il apparaît avec un
+ * rebond, reste `holdMs`, puis s'envole de `rise` unités en s'effaçant.
+ *
+ * Couleur et taille selon le gain, en MULTIPLE DE LA MISE, échelle log de
+ * `ramp.min` (blanc) à `ramp.max` (rouge) : blanc → jaune → orange → rouge.
+ * Durées en ms, rythmées par le turbo du SDK.
+ */
+export const CONNECTION_WIN_TEXT = {
+	ramp: { min: 0.2, max: 50 },
+	/** Du blanc à l'or : toujours clair sur les cadres orangés (l'orange et le rouge s'y perdaient). */
+	colors: [0xffffff, 0xfff6c4, 0xffe97a, 0xffd93d],
+	stroke: 0x4a0f33,
+	size: { min: 22, max: 34 },
+	lift: 0.25,
+	delayMs: 220,
+	popMs: 220,
+	holdMs: 900,
+	lifeMs: 1800,
+	rise: 70,
+};
+
+/**
+ * REFLETS — `Shine` + `ShineFilter`. Une bande de lumière balaie le dessin
+ * (découpée à sa silhouette). Aucun élément ajouté : seule la lumière du
+ * dessin change.
+ *
+ * `everyMs`   intervalle tiré au hasard entre deux passages — pour les
+ *             symboles, UN symbole au repos à la fois (`stateShine`) ;
+ * `width`     demi-largeur de la bande, en fraction de l'objet ;
+ * `strength`  intensité de la lumière ajoutée (0..1).
+ */
+export const SHINE = {
+	/**
+	 * Atténué deux fois (0,5 → 0,26 → 0,16) et espacé (3,2–6 s → 7–12 s) : les
+	 * reflets qui passaient partout captaient trop l'œil.
+	 */
+	symbol: {
+		everyMs: [7000, 12000] as const,
+		durationMs: 1400,
+		width: 0.13,
+		strength: 0.16,
+	},
+	/**
+	 * CONTOUR DU WILD à sa connexion : une lumière fait le tour du bord du
+	 * symbole, partie du HAUT AU MILIEU, dans le sens horaire, et revient à son
+	 * point de départ. Appliquée au dessin (filtre), aucun élément ajouté.
+	 * `edge` : où commence le bord, en distance au centre (0 centre, 1 bord).
+	 */
+	orbit: { durationMs: 1300, strength: 2.2, edge: 0.55, tail: 0.14 },
+};
+
+/**
+ * CONNEXION — ce que voit le joueur quand un groupe gagne (`winInfo`). Tout se
+ * joue EN PARALLÈLE de l'animation `win` du rig, lancée case par case par la
+ * vague : la cascade attend au plus la durée de la vague en plus.
+ *
+ *   mise au point  les symboles qui ne gagnent pas s'assombrissent (`dim`) ;
+ *   vague          les symboles gagnants se lèvent l'un après l'autre, de
+ *                  gauche à droite puis de haut en bas (`wave`) : on voit la
+ *                  connexion se propager ;
+ *   sur chaque case, à son tour : flash de brillance, zoom « punch » et
+ *                  reflet qui balaie le dessin.
+ *
+ * Durées en ms, rythmées par le turbo du SDK (`timeScale`).
+ */
+/**
+ * CHUTE ET ATTERRISSAGE — ressort amorti sur la vitesse verticale du symbole,
+ * voir `SymbolWrap`. Étirement en tombant, écrasement puis rebond à l'arrêt.
+ *
+ * `fullSpeed`   vitesse (unités / s) à laquelle l'étirement est maximal ; la
+ *               chute du spin va à ~2 000 unités / s
+ * `stretch`     étirement vertical maximal (fraction de la taille)
+ * `widthShare`  part de l'étirement reprise en largeur, en sens inverse
+ * `stiffness`, `damping`  le ressort : ~0,3 s pour se poser, un rebond visible
+ */
+/**
+ * CASCADE — chute des symboles dans les cases vidées (`TumbleBoard`).
+ *
+ *   gravité   la chute ACCÉLÈRE (`quadIn`) et sa durée suit √distance : un
+ *             symbole qui tombe de quatre cases met deux fois plus de temps
+ *             qu'un symbole qui tombe d'une ;
+ *   vague     les rouleaux partent de gauche à droite, et dans un rouleau la
+ *             case la plus basse part la première : la colonne se déplie ;
+ *   impact    arrivé à pleine vitesse, le symbole s'écrase (ressort de
+ *             `SymbolWrap`, piloté par la vitesse) puis fait deux rebonds
+ *             décroissants avant de se poser.
+ *
+ * Durées rythmées par le turbo du SDK (`timeScale`). Purement visuel : les
+ * symboles et leurs cases viennent du Book.
+ */
+export const CASCADE_DROP = {
+	/** Chute d'une case (ms). Une chute de `n` cases dure `cellMs × √n`. */
+	cellMs: 150,
+	/** Départ décalé d'un rouleau au suivant, de gauche à droite (ms). */
+	reelStaggerMs: 35,
+	/** Départ décalé d'une case à celle du dessus, la plus basse d'abord (ms). */
+	rowStaggerMs: 22,
+	/** Rebonds après l'impact : hauteur (part d'une case), durée aller-retour (ms). */
+	bounces: [
+		{ height: 0.1, ms: 170 },
+		{ height: 0.03, ms: 100 },
+	],
+} as const;
+
+export const SYMBOL_JELLY = {
+	fullSpeed: 1600,
+	stretch: 0.11,
+	widthShare: 0.55,
+	stiffness: 520,
+	damping: 21,
+} as const;
+
+/**
+ * HALO DE GAIN — la silhouette du symbole qui gagne s'illumine (filtre de
+ * halo appliqué au dessin, aucun élément ajouté) et palpite tant qu'il attend
+ * la cascade. Couleur par famille : or pour les hauts, crème pour les bas, vert
+ * tendre pour le Wild, rose pour le Super Wild.
+ */
+export const WIN_GLOW = {
+	distance: 14,
+	quality: 0.25,
+	strength: 2.4,
+	/** Palpitation pendant l'attente : amplitude relative et période. */
+	pulse: 0.35,
+	pulseMs: 900,
+	inMs: 180,
+	outMs: 220,
+	colors: {
+		H1: 0xffd77a, H2: 0xffd77a, H3: 0xffd77a, H4: 0xffc65c,
+		L1: 0xfff3d6, L2: 0xfff3d6, L3: 0xfff3d6, L4: 0xfff3d6,
+		W: 0xc8ff8a, SW: 0xff9fe0,
+	} as Record<string, number>,
+	fallback: 0xfff3d6,
+} as const;
+
+/**
+ * DISPARITION — le symbole effacé gonfle, s'illumine d'un éclat blanc et se
+ * résorbe, pendant que le rig joue son `clear`. Plus court que le `clear` le
+ * plus court (0,34 s) : rien n'attend cet effet.
+ */
+export const CLEAR_FX = {
+	ms: 320,
+	/** Part de la durée où le symbole gonfle avant de se résorber. */
+	swell: 0.3,
+	peakScale: 1.16,
+	endScale: 0.35,
+	burst: 3.2,
+	color: 0xffffff,
+} as const;
+
+/**
+ * PROFONDEUR DES SYMBOLES — voir `SymbolDepth`. Retour de review Stake
+ * (« low quality assets ») : symboles pastel posés à plat sur des dalles
+ * lavande, dans la même lavande que le ciel — rien ne se détachait. Une ombre
+ * douce, décalée vers le bas comme sous une lumière zénithale, décolle chaque
+ * symbole de sa dalle. Couleur prune (celle des ombres peintes du décor), pas
+ * du noir, qui salirait le pastel. Convention Gogold, réglée à l'œil.
+ */
+/**
+ * MARGE DES FILTRES posés sur un symbole (ombre, halo, reflet), en fraction du
+ * pas de la grille. Pixi mesure le symbole à sa taille de repos et coupe ce
+ * qui dépasse : sans marge, un gagnant qui grossit était rogné en carré.
+ */
+export const SYMBOL_FILTER_MARGIN = 0.6;
+
+export const SYMBOL_DEPTH = {
+	offset: { x: 0, y: 5 },
+	blur: 2.5,
+	quality: 3,
+	alpha: 0.42,
+	color: 0x3a1240,
+} as const;
+
+/**
+ * VIGNETAGE D'AMBIANCE — voir `Vignette`, posé sur le décor seul (sous le
+ * personnage et le plateau). Les bords de l'écran s'assombrissent doucement :
+ * le regard revient au plateau, et le décor pastel gagne du relief. Même prune
+ * que l'ombre des symboles. Le vignettage de TRANSE (`TranceVignette`) reste à
+ * part, au-dessus du jeu.
+ */
+export const SCENE_VIGNETTE = {
+	/** Profondeur de l'ombre, en part du plus petit côté de l'écran. */
+	depth: 0.45,
+	/** Opacité au ras du bord. */
+	alpha: 0.35,
+	color: 0x2a0c34,
+} as const;
+
+/**
+ * LUMIÈRE SUR LA GRILLE AU REPOS — voir `BoardLight`. Bande large et douce,
+ * plus lente que le reflet d'un symbole : on la sent passer plus qu'on ne la voit.
+ */
+/** Atténuée (0,22 → 0,14) et espacée (7–11 s → 14–20 s) : trop de reflets au repos. */
+export const BOARD_LIGHT = {
+	width: 0.22,
+	strength: 0.14,
+	durationMs: 2600,
+	firstMs: 2200,
+	everyMs: [14000, 20000] as const,
+} as const;
+
+export const WIN_FX = {
+	/**
+	 * VAGUE — chaque symbole gagnant part à son tour (`stepMs` entre deux), dans
+	 * l'ordre colonne puis ligne. Un grand groupe resserre le pas pour que la
+	 * vague entière tienne dans `maxSpanMs` : le round ne s'allonge jamais de
+	 * plus que cela.
+	 */
+	wave: { stepMs: 55, maxSpanMs: 450 },
+	dim: { tint: 0xb0a8c2, inMs: 240, outMs: 320 },
+	/**
+	 * Pendant les hits, la boucle de repos des autres symboles BAISSE
+	 * (`stateWinFx.calm`) pour laisser le premier plan aux cases mises en avant,
+	 * puis reprend en douceur au retour au repos.
+	 *
+	 * `level` : part du mouvement de repos gardée. Elle valait 0 — tout le
+	 * plateau se figeait du premier gain jusqu'au spin suivant, cascades
+	 * comprises : la source principale du retour Stake « The symbol animations
+	 * feel limited, making the game appear too static ».
+	 */
+	calm: { inMs: 300, outMs: 700, level: 0.55 },
+	/** `peak` : intensité du flash (0..1) — au-delà, le dessin se délave. */
+	flash: { peak: 0.34, inMs: 80, outMs: 280 },
+	sweepMs: 620,
+	/**
+	 * HIT — le symbole qui connecte, quand l'onde l'atteint (`Symbol`,
+	 * `hitPose`) :
+	 *   anticipation  il se ramasse (`crouch`) ;
+	 *   saut          il se lève (`hop.lift`, unités de design) et retombe sur
+	 *                 le second battement (`hop.ms`) ;
+	 *   double zoom   deux coups de cœur, le second plus faible (`beats` :
+	 *                 départ en ms et amplitude), chacun un ressort amorti qui
+	 *                 dépasse puis revient ;
+	 *   squash & stretch  il s'étire en grossissant, s'écrase en revenant,
+	 *                 à volume constant (`squash`) ;
+	 *   frétillement  rotation amortie (`wobble`), sens alterné d'une case à
+	 *                 l'autre ;
+	 *   tenue         tant qu'il attend la cascade, il bat au rythme du halo
+	 *                 (`hold`, en phase avec `WIN_GLOW.pulseMs`).
+	 * Les Wild jouent déjà leur propre séquence : `wildFactor` l'atténue.
+	 */
+	hit: {
+		crouchMs: 80,
+		crouch: 0.1,
+		beats: [
+			{ at: 80, amp: 0.2 },
+			{ at: 400, amp: 0.12 },
+		],
+		periodMs: 380,
+		decayMs: 150,
+		squash: 0.5,
+		wobble: { amp: 0.11, periodMs: 320, decayMs: 300 },
+		hop: { lift: 18, ms: 320 },
+		hold: 0.03,
+		holdFromMs: 900,
+		wildFactor: 0.4,
+		/**
+		 * DANSE DU GAGNANT — tant qu'il attend la cascade, le symbole qui a
+		 * connecté sautille en rythme (`lift`, unités de design), penche d'un
+		 * côté puis de l'autre (`tilt`, radians) et s'écrase à chaque retombée
+		 * (`squash`). Sur vidéo, le geste dessiné (0,6 s, quelques %) ne se lisait
+		 * pas à la taille d'une case : les gagnants semblaient figés 1 à 1,6 s
+		 * (« symbol animations feel limited »). Démarre après le premier coup
+		 * (`fromMs`), montée progressive (`rampMs`).
+		 */
+		dance: { fromMs: 640, rampMs: 240, beatMs: 520, lift: 9, tilt: 0.075, squash: 0.07 },
+	},
+};
 
 /**
  * Vitrine au repos — `IdleShowcase`. Quand le joueur ne joue pas, les symboles
@@ -978,83 +1437,22 @@ export const GAME_HINTS = {
 
 /**
  * Entrée en Super Bonus : la grille double CASE PAR CASE, en vague depuis le
- * centre — voir `MultiplierGrid`. Millisecondes.
+ * centre — voir `MultiplierGrid`. Chaque case joue son doublement
+ * (`MULTIPLIER_CELL.upgradeS`) ; `settleMs` laisse finir la dernière.
  */
 export const MULTIPLIER_SWEEP = {
 	stepMs: 70,
-	flashMs: 650,
-	flashAlpha: 0.75,
-	flashColor: 0xffd25a,
+	settleMs: 650,
 } as const;
 
 /**
- * Barre de jeu — `GameBarWide` (desktop, paysage, tablette) et `GameBarTall`
- * (portrait). Unités de l'espace STANDARD de Stake (1920 de large ou de haut).
- *
- * Le rail est le bandeau CREDIT / BET / WIN du site (`hud-rail.webp`, 1600 ×
- * 510), ENTIER, couronne florale comprise — la rogner laissait une coupe nette
- * en haut. Chaque montant s'écrit dans la moitié basse de son champ, sous le mot
- * peint. `fields` : centre des trois champs en fraction de la largeur ;
- * `fieldsY` : centre vertical des champs, `valueY` : hauteur du montant, en
- * fraction de la hauteur du rail. Les boutons s'alignent sur les champs.
+ * Activation des x32 SPINS (`multiplierGridBoost`) : toutes les cases ouvrent
+ * leur cartouche à ×32 en vague rapide depuis le centre, puis un temps pour
+ * lire la grille. Résolu après `durationMs`.
  */
-export const GAME_BAR = {
-	rail: {
-		aspect: 1600 / 510,
-		fields: { balance: 0.233, bet: 0.5005, win: 0.773 },
-		fieldsY: 0.581,
-		valueY: 0.643,
-		/** Demi-largeur du champ BET : les boutons − / + s'y posent aux bords. */
-		betHalfWidth: 0.12,
-		/**
-		 * Écart des − / + en fraction de cette demi-largeur : posés sur les losanges
-		 * qui séparent les champs, ils laissent tout le champ au montant.
-		 */
-		stepperSpread: 0.94,
-	},
-	wide: { railWidth: 720, bottom: 4, button: 0.7, spin: 0.95, gap: 128, stepper: 0.4 },
-	/**
-	 * Téléphone COUCHÉ — tenu à deux mains, un pouce de chaque côté. Le rail
-	 * reste sous le plateau ; les commandes passent dans les bandes latérales :
-	 * Spin dominant à DROITE (`spinInset` du bord, un peu sous le milieu),
-	 * turbo et auto en arc à sa gauche, Menu en bas à GAUCHE. En espace standard
-	 * (hauteur 1080) : sur un téléphone 19,5:9 la barre « en ligne » n'y faisait
-	 * plus que 40 px de haut.
-	 */
-	phone: {
-		spin: 1.6,
-		button: 0.95,
-		spinInset: 210,
-		spinY: 0.6,
-		sideInset: 430,
-		sideRise: 160,
-		menuInset: 140,
-		menuBottom: 140,
-		menuStep: 190,
-	},
-	/**
-	 * Téléphone debout — pensé pour le POUCE. Spin dominant au centre bas
-	 * (`spin`), turbo et auto juste à côté (`inner`), menu et son, moins
-	 * utilisés, plus petits aux extrémités (`outer`, `side`). Spin levé de
-	 * `rowY` : loin du bord, hors de la barre de geste des téléphones. Tout le
-	 * champ BET ouvre le menu des mises ; − / + posés sur les losanges.
-	 */
-	tall: {
-		railWidth: 960,
-		railBottom: 345,
-		rowY: 200,
-		button: 0.88,
-		side: 0.78,
-		spin: 1.45,
-		inner: 232,
-		outer: 420,
-		/** Turbo / auto un peu plus bas que le Spin : l'arc que décrit le pouce. */
-		innerDrop: 22,
-		stepper: 0.58,
-		stepperSpread: 1.1,
-		/** Réduction maximale de la barre sur les téléphones les plus courts. */
-		minFit: 0.72,
-	},
+export const MULTIPLIER_BOOST = {
+	durationMs: 1100,
+	stepMs: 25,
 } as const;
 
 export const IDLE_MOTION = {
@@ -1073,16 +1471,41 @@ export const IDLE_MOTION = {
 
 export const IDLE_SHOWCASE = {
 	/** Calme après la fin du spin avant la première démonstration. */
-	startDelayMs: 2500,
-	/** Intervalle entre deux démonstrations. */
-	intervalMs: 2800,
+	startDelayMs: 1200,
+	/**
+	 * Intervalle entre deux démonstrations — resserré (2,8 s, un symbole) après
+	 * le retour d'évaluation Stake « symbols are static » : la grille au repos
+	 * doit toujours avoir un symbole en action.
+	 */
+	intervalMs: 1500,
 	/** Symboles qui jouent ensemble à chaque intervalle. */
-	perTick: 1,
+	perTick: 2,
 } as const;
 
+/**
+ * Animations des décors Spine (`worldDay` / `worldNight`), jouées ensemble en
+ * boucle, une piste chacune : `sky` (le nuage, 36 s) et `life` (feuilles,
+ * corbeau, étoiles : 12 s). La livraison les fondait en une boucle de 36 s qui
+ * recopiait trois fois le cycle de 12 s — voir `rig/world.py`. Le ver qui
+ * passait en bas du décor est retiré à la demande (`drop_worm`).
+ */
+export const WORLD_TRACKS = ['sky', 'life'] as const;
+
 export const BACKGROUND_ART = {
+	/**
+	 * Repère du décor : les pixels de la peinture d'origine. Les textures sont
+	 * livrées en ×1,5 (2508 × 1412, agrandies par Real-ESRGAN) mais toujours
+	 * dessinées dans ce repère — tailles imposées, jamais celles de la texture.
+	 */
 	width: 1672,
 	height: 941,
+
+	/**
+	 * Portrait : le « cover » ne garde qu'un quart de la peinture, et son milieu
+	 * n'est que du ciel vide. Décalage du cadre, en part de la marge disponible
+	 * (1 = bord gauche de la peinture) : planète et nuages entrent dans le cadre.
+	 */
+	portraitPan: 0.75,
 
 	/**
 	 * Ligne de sol du décor, en fraction de la hauteur mesurée DEPUIS LE HAUT :
@@ -1135,41 +1558,65 @@ export const BACKGROUND_ART = {
  * Positions en pixels du décor source. Tout est décoratif : rien ne dépend
  * d'un résultat.
  */
-export const BACKGROUND_MOTION = {
-	frontTop: 319,
-	/**
-	 * Position de départ (px du décor, `layers.json`) ; `phase` décale leur
-	 * balancement vertical. Les nuages du HAUT dérivent (`drift`) : en plein
-	 * ciel, ils ont été découpés en entier (`whole` dans le spec). Celui
-	 * d'HORIZON reste à son balancement : il est fondu dans la brume, déplacé il
-	 * traînerait une tache — il oscille de ± `sway` px.
-	 */
-	clouds: [
-		{ key: 'cloud-top-right', x: 1326, y: 112, phase: 1.7, drift: true, sway: 0, swayMs: 1 },
-		{ key: 'cloud-top-center', x: 986, y: 186, phase: 3.1, drift: true, sway: 0, swayMs: 1 },
-		{ key: 'cloud-top-center-small', x: 833, y: 196, phase: 0.4, drift: true, sway: 0, swayMs: 1 },
-		{ key: 'cloud-mid-left', x: 186, y: 391, phase: 4.4, drift: false, sway: 28, swayMs: 73000 },
-	],
-	/**
-	 * DÉRIVE des nuages, de gauche à droite, TOUS à la même vitesse : les écarts
-	 * entre eux ne bougent jamais. Boucle de longueur `largeur du décor + wrap` :
-	 * un nuage ne repart à gauche qu'une fois entièrement sorti à droite, et
-	 * réapparaît entièrement caché à gauche (`wrap` ≥ le plus large, 674 px).
-	 * Un tour complet ≈ (1672 + 720) / 9 ≈ 4 min 25 s.
-	 */
-	cloudDrift: { speed: 9, wrap: 720 },
-	/** Balancement vertical des nuages, en px du décor. */
-	cloudBob: 3,
-	cloudBobPeriodMs: 50000,
-	/** Lueur lente des deux lunes peintes : centre et rayon en px du décor. */
-	moons: [
-		{ x: 213, y: 154, radius: 112, periodMs: 9000 },
-		{ x: 447, y: 201, radius: 33, periodMs: 7000 },
-	],
-	pollen: { count: 40, color: 0xfff6dc, sizeMin: 3, sizeMax: 6.5, speedMin: 6, speedMax: 16 },
-	// Plus claires que les orbes peintes : sur le fond rose du Bonus, des spores
-	// du même rose disparaissaient.
-	spores: { count: 26, colors: [0xffd6e8, 0xffffff, 0xffa3c8], sizeMin: 6, sizeMax: 15, speedMin: 7, speedMax: 18 },
+/**
+ * ATMOSPHÈRE DU DÉCOR — voir `BackgroundAtmosphere`. Px du décor d'origine
+ * (1672 × 941). Additif, dans la palette : crème et pêche le jour (Base), lune froide la nuit (Bonus).
+ *
+ * `halos`    lueurs derrière le premier plan (lunes, brume de l'horizon) qui
+ *            respirent entre `alpha[0]` et `alpha[1]`
+ * `shafts`   rayons de lumière obliques partant au-dessus du cadre
+ *            (`shaftTop`), inclinés de `shaftAngle` rad (négatif : vers la
+ *            droite en descendant), pulsation sur `periodMs`
+ * `dust`     poussière en profondeurs : `size` = diamètre du point flou, `rise`
+ *            montée (px/s), `drift` dérive latérale, `sway` balancement
+ * `dustLightBoost`  surcroît d'éclat d'une poussière DANS un rayon
+ */
+const ATMOSPHERE_WARM = [0xfff4dc, 0xfff4dc, 0xffe2c8];
+export const BACKGROUND_ATMOSPHERE = {
+	base: {
+		halos: [
+			{ x: 213, y: 154, width: 380, height: 380, tint: 0xfff1ff, alpha: [0.1, 0.2], periodMs: 9000 },
+			{ x: 447, y: 201, width: 130, height: 130, tint: 0xfff1ff, alpha: [0.08, 0.18], periodMs: 7000 },
+			{ x: 836, y: 470, width: 1900, height: 300, tint: 0xffe4f2, alpha: [0.08, 0.15], periodMs: 16000 },
+		],
+		shaftTop: -80,
+		shaftAngle: -0.42,
+		shaftTint: 0xfff0d4,
+		shafts: [
+			{ x: 250, width: 190, length: 1200, alpha: 0.17, periodMs: 9000, phase: 0 },
+			{ x: 470, width: 120, length: 1080, alpha: 0.13, periodMs: 12500, phase: 1.7 },
+			{ x: 660, width: 240, length: 1250, alpha: 0.11, periodMs: 15500, phase: 3.1 },
+			{ x: 930, width: 100, length: 980, alpha: 0.1, periodMs: 10500, phase: 4.4 },
+		],
+		dust: [
+			{ count: 46, size: [8, 15], alpha: [0.55, 0.95], rise: [4, 9], drift: 3, sway: 14, tints: ATMOSPHERE_WARM },
+			{ count: 18, size: [16, 28], alpha: [0.38, 0.62], rise: [7, 13], drift: 5, sway: 22, tints: ATMOSPHERE_WARM },
+			{ count: 7, size: [70, 120], alpha: [0.1, 0.18], rise: [2, 5], drift: 6, sway: 40, tints: ATMOSPHERE_WARM },
+		],
+		dustLightBoost: 1.2,
+	},
+	/** NUIT (Bonus) : clair de lune — halos des lunes, rayons froids, poussière argentée. */
+	bonus: {
+		halos: [
+			{ x: 213, y: 154, width: 420, height: 420, tint: 0xd8d0ff, alpha: [0.14, 0.26], periodMs: 9000 },
+			{ x: 447, y: 201, width: 150, height: 150, tint: 0xd8d0ff, alpha: [0.1, 0.22], periodMs: 7000 },
+			{ x: 836, y: 470, width: 1900, height: 300, tint: 0xb9b0ff, alpha: [0.05, 0.1], periodMs: 16000 },
+		],
+		shaftTop: -80,
+		shaftAngle: -0.42,
+		shaftTint: 0xd6d0ff,
+		shafts: [
+			{ x: 250, width: 190, length: 1200, alpha: 0.1, periodMs: 11000, phase: 0.6 },
+			{ x: 480, width: 120, length: 1080, alpha: 0.08, periodMs: 14000, phase: 2.5 },
+			{ x: 680, width: 220, length: 1250, alpha: 0.06, periodMs: 16500, phase: 4.2 },
+		],
+		dust: [
+			{ count: 40, size: [7, 13], alpha: [0.45, 0.85], rise: [3, 7], drift: 2, sway: 14, tints: [0xe8e4ff, 0xffffff] },
+			{ count: 14, size: [15, 26], alpha: [0.3, 0.5], rise: [5, 10], drift: 3, sway: 22, tints: [0xd8d0ff] },
+			{ count: 6, size: [60, 110], alpha: [0.05, 0.1], rise: [2, 5], drift: 4, sway: 40, tints: [0xd0c8ff] },
+		],
+		dustLightBoost: 1.2,
+	},
 } as const;
 
 export const BACKGROUND_FX = {
@@ -1223,23 +1670,42 @@ export const BACKGROUND_FX = {
  */
 export const MAIN_CHARACTER = {
 	/**
-	 * Idle image par image, relevé dans `sprites/vorax/vorax.frames.json`
-	 * (sortie de `pack-frame-animation.py`) : 64 images à 24 i/s, ancrage à la
-	 * base de la plante dans la découpe.
+	 * Le personnage en Spine — voir `VoraxDirector`.
+	 *
+	 * `rootY`  hauteur de l'os `root` (pied de la tige) sous le centre du
+	 *          squelette, en unités du squelette (`root.y` = −229,43)
+	 * `box`    boîte de la plante en pose de repos, unités du squelette (mesurée
+	 *          sur le rendu) : elle donne le rapport largeur / hauteur
+	 * `animations.rest`  boucle de repos : `idle`, l'idle continu corrigé de la
+	 *          livraison v4 (6,04 s, rotations et translations seulement)
+	 * `hit.chance`, `hit.cooldownMs`  le croc ne part pas à chaque gain
 	 */
-	idle: { frames: 64, fps: 24, anchor: { x: 0.51748, y: 0.98748 } },
+	spine: {
+		key: 'vorax',
+		rootY: 229.43,
+		box: { width: 389, height: 440 },
+		mixSeconds: 0.35,
+		// Plus de réaction aux gains (le croc `video_rebuild`, mal animé) : 2026-11-27.
+		animations: { rest: 'idle' },
+	},
 	heightRatio: 0.42,
+	/**
+	 * Portrait : pas de bande latérale, la plante sort de derrière le plateau,
+	 * côté gauche, et se tourne vers la fleur de charge. `height` en part du
+	 * ciel libre au-dessus des cases, `x` en part de la largeur de l'écran,
+	 * `sink` en part de sa hauteur (sa base reste cachée par le plateau).
+	 */
+	portrait: { height: 0.95, x: 0.17, sink: 0.34 },
+	/**
+	 * Téléphone couché : sous cette largeur (px CSS), la barre GoGold se scinde
+	 * de part et d'autre du plateau (`SPLIT.below`, `gogold-ui`) et la mise
+	 * passerait sur la plante.
+	 */
+	minLandscapeWidth: 720,
 	/** Ancrage à la base de la tige : quelques feuilles basses passent sous le sol. */
 	groundSink: 0.02,
 	bandFill: 0.82,
 	minHeightRatio: 0.24,
-	/**
-	 * Boîte de la plante dans les images de l'idle (découpe 429 × 462 px, version
-	 * HD 512) : sert à déduire la largeur depuis la hauteur, et l'échelle commune
-	 * de l'idle. À 1080p la plante s'affiche à ~1:1 — nette.
-	 */
-	width: 429,
-	height: 462,
 };
 
 /**
@@ -1270,20 +1736,81 @@ export const MAIN_CHARACTER = {
  * `shell`, `cocoon`, `bloom`, `firefly`, `combius`. Les brancher demanderait
  * d'étendre les symboles côté Math — jamais côté frontend.
  */
+/**
+ * SYMBOLES PREMIUM — un squelette Spine par symbole (pack « premium »), qui
+ * remplace leur skin du squelette commun `symbols`. Chacun a son `hit` dessiné,
+ * joué au gain ; `idle`, `land` et `clear` sont ajoutés par
+ * `tooling/assets/premium-spine.py` (voir `docs/ASSETS.md`).
+ *
+ * `fit`  rapport de taille : le dessin occupe ~0,86 du canevas des anciens
+ *        symboles (384 px) et 0,89 à 0,92 de celui-ci (1254 px) — mesuré —,
+ *        `fit` ramène chaque premium à la taille des autres symboles.
+ * `hitSpeed`  le `hit` dure 1,8 s et se joue à sa durée d'origine (seul le
+ *        turbo du SDK l'accélère).
+ */
+export const PREMIUM_SPINES: Record<string, { key: string; fit: number }> = {
+	H1: { key: 'premium-orchid', fit: 0.939 },
+	H2: { key: 'premium-bloom', fit: 0.941 },
+	H3: { key: 'premium-beetle', fit: 0.95 },
+	H4: { key: 'premium-pod', fit: 0.968 },
+	// Super Wild : Spine livré seul (`rig/super_wild.py`). `fit` garde la taille du
+	// dessin de l'ancien visuel (il occupe 86 % de sa toile, contre 92-94 %) ; même
+	// rapport que le recadrage du sprite fixe `super-wild` (vol, règles, achat).
+	SW: { key: 'super-wild-spine', fit: 1.08 },
+};
+/**
+ * HIT DU WILD ordinaire — séquence livrée (1,2 s à 60 i/s), rejouée à SA
+ * cadence par `FrameAnimation` (à 30 i/s, une image sur deux, le mouvement
+ * restait saccadé), repackée par `pack-frame-animation.py` : 73 images, cadre
+ * 384 recadré à 315 × 334.
+ * Relevé dans `sprites/wild-hit/wildhit.frames.json`.
+ *
+ * `fit` : le Wild y occupe 81 % du cadre contre 86 % dans le squelette des
+ * symboles — mesuré —, d'où ×1,056 pour garder exactement sa taille.
+ * Les Wild temporaires gardent leur rendu ; le Super Wild a son Spine (`PREMIUM_SPINES.SW`).
+ */
+export const WILD_HIT = {
+	frames: 73,
+	fps: 60,
+	anchor: { x: 0.49841, y: 0.52994 },
+	/** Côté du cadre source (384), avant recadrage. */
+	canvas: 384,
+	fit: 1.056,
+};
+
+/**
+ * GAGNANT EN ATTENTE — entre son gain et son effacement (`postWinStatic`), le
+ * symbole rejoue son geste de gain en boucle, un peu ralenti, au lieu de rester
+ * figé. Décoratif : l'état se résout tout de suite, comme avant.
+ */
+export const WIN_LOOP = { speed: 0.8 } as const;
+
+export const PREMIUM_MOTION = {
+	hitSpeed: 1,
+	/** État du plateau → animation du squelette premium (`null` masque). */
+	// `land` joue le geste puis rend la main à `idle` : voir `SYMBOL_MOTION`.
+	byState: { appear: 'land', land: 'land', win: 'hit', postWinStatic: 'hit', explosion: 'clear', idleShow: 'hit', hidden: null } as Record<string, string | null>,
+	idle: 'idle',
+};
+
 export const SYMBOL_ASSET_MAP = {
-	H1: 'pod',
-	H2: 'orchid',
-	H3: 'moth',
-	H4: 'beetle',
+	// Hiérarchie des gains voulue : Venus Pod > Sap Beetle > Moon Moth > Orchid.
+	// La paytable du Math ne change pas (H4 paie le plus) : seuls les visuels
+	// sont placés sur le bon code.
+	H1: 'orchid',
+	// Phalène endormie dans un bouton : visuel `bloom` du pack (Spine premium).
+	H2: 'bloom',
+	H3: 'beetle',
+	H4: 'pod',
 	L1: 'diamond',
 	L2: 'club',
 	L3: 'heart',
 	L4: 'spade',
 	W: 'wild',
 	/**
-	 * Skin Spine du Super Wild : celle du Wild, qui ne sert plus qu'au TIMING
-	 * de ses états. Son visuel est le sprite `super-wild`, posé par
-	 * `Symbol.svelte` et `WildFlight.svelte` — voir `SUPER_WILD`.
+	 * Le Super Wild a son propre squelette (`PREMIUM_SPINES.SW`) : cette skin
+	 * n'est plus affichée, elle garde seulement `wildAssetFor` défini. En vol,
+	 * `WildFlight.svelte` pose le sprite fixe `super-wild`.
 	 */
 	SW: 'wild',
 } as const;
@@ -1315,22 +1842,22 @@ export const wildAssetFor = (name: string, _charge: number): string =>
  * Les Wild TEMPORAIRES de Wild Split s'appellent `'W'` eux aussi : ils se
  * distinguent par leur drapeau `temporary`, pas par leur nom.
  */
-/** Visuel du Super Wild — voir `Symbol.svelte`. */
-export const SUPER_WILD = {
-	breatheMs: 2600,
-	glowMs: 1400,
-	glowRatio: 1.15,
-	glowColor: 0xffd25a,
-} as const;
-
 /**
  * Mise en avant des symboles gagnants : ils grossissent pendant leur gain et
  * jusqu'à leur effacement — voir `Symbol.svelte`.
  */
 export const WIN_EMPHASIS = {
-	scale: 1.22,
-	riseMs: 220,
-	fallMs: 180,
+	/**
+	 * Zoom des symboles qui connectent, PAR FAMILLE : chacun finit à ~1,1 case,
+	 * dans son cadre de gain (`WIN_FRAME`, 1,14). À 1,5 pour tous, les gagnants
+	 * voisins se recouvraient : le symbole du dessous masquait le bas du WILD,
+	 * et les cadres, à la taille de la case, les faisaient paraître rognés.
+	 * Le Wild remplit déjà sa case (`SYMBOL_TIER_SCALE.wild`) : il ne zoome pas.
+	 */
+	scale: { low: 1.3, high: 1.1, wild: 1 },
+	/** Montée franche (léger rebond) ; descente lente et douce, sans à-coup. */
+	riseMs: 300,
+	fallMs: 450,
 } as const;
 
 /**
@@ -1338,7 +1865,11 @@ export const WIN_EMPHASIS = {
  * un cœur au repos qui s'emballe à peine : présent sans saturer l'écran.
  */
 export const WILD_TENSION = {
-	heartbeat: { intensity: 1, bpm: 76, shake: 0, color: 0xff2f6e },
+	/**
+	 * Bords qui s'ASSOMBRISSENT en battant (prune profond) : un halo rose sur
+	 * tout l'écran délavait l'image au lieu de la tendre.
+	 */
+	heartbeat: { intensity: 0.9, bpm: 76, shake: 0, color: 0x2a0b26 },
 	/** 3e connexion : zoom global borné, tenu `holdMs` avant la cascade suivante. */
 	focus: {
 		/** Agrandissement maximal ; réduit à la place réellement libre. */
@@ -1351,8 +1882,28 @@ export const WILD_TENSION = {
 		holdMs: 850,
 		outMs: 380,
 	},
-	/** Suspense sur la case du Wild : anneau doré qui s'ouvre en boucle, pollen. */
-	suspense: { ringMs: 700, color: 0xffd25a },
+	/** Suspense sur la case du Wild — voir `WildTension`. */
+	suspense: {
+		/** Voile sur les cases ; ouverture claire de `inner` à `outer` cases autour du Wild. */
+		/**
+		 * Voile sur TOUT l'écran ; ouverture claire de `inner` à `outer` cases
+		 * autour du Wild. `margin` en unités de design, `resolution` de la texture.
+		 */
+		veil: { rgba: [30, 8, 36, 0.66] as const, inner: 0.55, outer: 2.1, margin: 60, resolution: 0.35 },
+		/** Pétales et feuilles (vectoriels) qui convergent vers le Wild pendant l'attente. */
+		gather: {
+			textures: ['petal-coral.png', 'petal-pink.png', 'petal-cream.png', 'leaf-mint.png'],
+			/** Rayon de départ, en cases. */
+			from: 1.9,
+			/** Unités / s : accélèrent en approchant. */
+			speed: { from: 120, to: 360 },
+			lifetime: { min: 0.7, max: 0.85 },
+			frequency: 0.016,
+			scale: 0.75,
+			/** Décalage de trajectoire (degrés) qui donne le tourbillon. */
+			swirl: 28,
+		},
+	},
 } as const;
 
 /**
@@ -1372,45 +1923,48 @@ export const WIN_TRANCE = [
 export const WILD_SYMBOL_NAMES: ReadonlySet<string> = new Set(['W', 'SW']);
 
 /**
- * Badge de multiplicateur de case — voir `MultiplierBadge.svelte`.
+ * CASES À MULTIPLICATEUR v8 — `MultiplierCell`, planches `multiplier-cells`
+ * (poses fixes) et `multiplier-anim/<montée>` (animations de l'artiste, à la
+ * demande), générées par `rig/multiplier_cells.py`.
  *
- * Le kit prescrit `multiplier-ring-blank` + un texte vivant pour le
- * multiplicateur de case (« `cell-x` → anneau vierge + texte »). L'anneau est
- * posé dans le COIN de la case, pas au centre : nos symboles remplissent la
- * case, et un anneau centré les masquerait.
- *
- * Tout est en fraction de `CELL_SIZE` : le badge suit la case sur tous les
- * layouts. La valeur est composée en police de victoire, comme tous les
- * chiffres du jeu.
+ * Repère du pack : 512 = la dalle utile entière, donc `CELL_SIZE` ; les
+ * planches sont à `frame` px.
  */
-export const MULTIPLIER_BADGE = {
+/**
+ * Flammes des multiplicateurs (`MultiplierFlameFilter`) : durée du
+ * « remplissage » d'un palier à l'autre, en ms — les flammes partent de leur
+ * état actuel et montent doucement jusqu'au nouveau (`MultiplierGrid`).
+ */
+export const MULTIPLIER_FLAMES = { fillMs: 1100 } as const;
+
+export const MULTIPLIER_CELL = {
+	frame: 256,
+	/** Montée d'un palier (×2048 → ×4096 plus longue), retour à la case classique, s. */
+	upgradeS: 0.5,
+	upgradeMaxS: 0.7,
+	resetS: 0.3,
 	/**
-	 * Diamètre de l'anneau. 0,5 et non plus 0,58 : depuis que le Wild déborde de
-	 * sa case, un anneau plus grand mordait sur son lettrage.
+	 * Montées gardées en mémoire (≈ 10 Mo décodés chacune), les plus anciennes
+	 * libérées : toutes sur ordinateur (≈ 125 Mo), cinq sur écran tactile — une
+	 * montée libérée puis rejouée est redécodée au moment du gain. Et celles
+	 * chargées dès le démarrage, les plus fréquentes.
 	 */
-	sizeRatio: 0.5,
-	/** Centre de l'anneau depuis le centre de la case (coin bas-droit). */
-	offsetRatio: { x: 0.33, y: 0.33 },
-	/** Taille de la valeur ; réduite pour les longues valeurs, voir `fitWidth`. */
-	fontSize: 22,
-	/** Largeur maximale du texte, en fraction du diamètre de l'anneau. */
-	fitWidth: 0.86,
-	/** Apparition à chaque nouvelle valeur — courbe `pop` de `fx-motion.js`. */
-	popDuration: 440,
+	animCache: { desktop: 12, touch: 5 },
+	preload: [2, 4, 8],
+	/** Couleur secondaire de chaque palier ×2 → ×4096 (palette du pack) : bande de la vague. */
+	secondary: [0x4cefff, 0x77dcff, 0x72b2ff, 0xb19aff, 0xdc83ff, 0xee88ff, 0xff89d9, 0xff9bbe, 0xfff18c, 0xffde69, 0xffd24c, 0xffb42b],
+	/** Vague du fond (`blendStone`) : bandes horizontales du dégradé, intensité de la lumière. */
+	wipeStrips: 32,
+	bandAlpha: 0.27,
+	bandAlphaMax: 0.41,
 	/**
-	 * RAMPE DE COULEUR — du vert au rouge flamme, sur l'échelle LOGARITHMIQUE
-	 * des multiplicateurs : ×2, ×4, ×8… progressent d'un cran chacun jusqu'au
-	 * plafond. Une échelle linéaire laisserait tout en vert jusqu'à ×1000.
-	 * L'anneau est une version claire en niveaux de gris de `multiplier-ring-
-	 * blank`, que la teinte colore.
+	 * LUEUR de la case (`mcell-glow`, additive, couleur secondaire du palier) :
+	 * intensité de ×2 (`min`) à ×4096 (`max`), respiration (± fraction, plus
+	 * ample dès ×128) sur `loopS` (boucle du pack, 2,4 s). Éclats le long des
+	 * bords dès `glintsFrom`, un passage toutes les `glintS`. La dalle occupe
+	 * `cell` px des `frame` de la texture.
 	 */
-	colorStops: [0x5fd36a, 0xb8e04a, 0xffd23f, 0xff8a2a, 0xff3216],
-	/**
-	 * Lueur derrière l'anneau, à partir de cette position sur la rampe. Les
-	 * petites valeurs restent nues : 25 cases qui brillent, c'est du bruit.
-	 */
-	glowFrom: 0.5,
-	glowPulseMs: 1600,
+	glow: { cell: 200, min: 0.2, max: 0.65, breath: 0.12, breathHigh: 0.2, loopS: 2.4, glintsFrom: 256, glintS: 3.2 },
 } as const;
 
 /**
@@ -1434,6 +1988,25 @@ export const FREE_SPIN_PANEL = {
 } as const;
 
 /** Durées de transition, en millisecondes. */
+/**
+ * Transition d'entrée en Bonus — `BonusTransition` (Spine `transition-bloom`).
+ * `coveredMs` : instant où le rideau couvre tout l'écran (mesuré à 1,0 s) ;
+ * il le reste jusqu'à 1,8 s, assez pour le fondu du fond (600 ms).
+ * `zIndex` : au-dessus du bandeau des Free Spins (50) — l'annonce est posée
+ * SOUS le rideau pendant qu'il couvre l'écran, et se découvre à sa réouverture.
+ */
+export const BONUS_TRANSITION = {
+	animation: 'bonus_transition',
+	width: 1920,
+	height: 1080,
+	/** Marge de « cover » : aucun bord du cadre ne doit apparaître. */
+	bleed: 1.04,
+	coveredMs: 1000,
+	durationMs: 3050,
+	/** AU-DESSUS du bandeau (50/51) : l'annonce est révélée PAR la réouverture du rideau. */
+	zIndex: 60,
+} as const;
+
 export const TRANSITION_DURATION = {
 	/** Fondu croisé entre le fond Base et le fond Bonus. */
 	background: 600,
@@ -1454,10 +2027,12 @@ export const FREE_SPIN_BANNER = {
 	pressPrompt: 'CLICK TO CONTINUE',
 	/**
 	 * Annonce d'un POUVOIR : plus longue que celle d'un compteur, elle porte deux
-	 * lignes d'explication qu'il faut avoir le temps de lire (5,5 s à la demande :
-	 * les visuels partaient trop vite).
+	 * lignes d'explication. Elle a tenu 5,5 s (« les visuels partaient trop
+	 * vite ») ; ramenée à 2,6 s le 2026-11-26 : sur vidéo, c'était le passage le
+	 * plus statique du Bonus, rejoué à chaque pouvoir (retour Stake « too
+	 * static »). Le personnage est désormais animé (`artLife`) et un clic passe.
 	 */
-	featureHoldDuration: 5500,
+	featureHoldDuration: 2600,
 	/**
 	 * Vie au repos du bandeau : respiration, oscillation, battement du titre,
 	 * flottement des lignes (unités de design, radians, millisecondes) et
@@ -1477,6 +2052,13 @@ export const FREE_SPIN_BANNER = {
 	/** Illustration de pouvoir : taille, et durée de son surgissement. */
 	artSize: 400,
 	artPopMs: 420,
+	/**
+	 * Vie du personnage de l'annonce : il n'est plus une image posée. Il sautille
+	 * en s'exclamant (`hop`, unités de design, toutes les `hopMs`), penche d'un
+	 * côté puis de l'autre à chaque saut (`tilt`, radians), et s'écrase un peu à
+	 * chaque retombée (`squash`). Rotations et sauts : pas de respiration d'échelle.
+	 */
+	artLife: { hop: 26, hopMs: 760, tilt: 0.09, squash: 0.08 },
 	/** Entrée du panneau — `uiMotion.enterMs` du pack, comme `WinPanel`. */
 	enterMs: 460,
 	veilColor: 0x1a0612,
@@ -1492,16 +2074,17 @@ export const FREE_SPIN_BANNER = {
  * la vraie différenciation visuelle relève de la DA, aucun asset dédié n'a été
  * livré.
  */
+/**
+ * Wild temporaire (Wild Split). Il était rendu à 72 % d'opacité et 88 % de la
+ * taille : sur vidéo, on lisait des Wild délavés (« low quality assets »). Il
+ * est désormais plein ; la taille un peu réduite suffit à le distinguer du Wild
+ * d'origine, qui porte aussi sa charge.
+ */
 export const WILD_TEMPORARY = {
-	alpha: 0.72,
-	sizeRatio: 0.88,
+	alpha: 1,
+	sizeRatio: 0.94,
 } as const;
 
-/**
- * Durée d'un PAS du Wild Snake, en millisecondes. Un trajet peut faire 24 cases.
- * Soumise à `SPIN_PACE`.
- */
-export const WILD_SNAKE_STEP_DURATION = 135 * SPIN_PACE;
 
 /**
  * Durée du vol du Wild vers sa destination, en millisecondes.
@@ -1560,8 +2143,8 @@ export const SYMBOL_DISPLAY_SIZE = CELL_SIZE * SYMBOL_DISPLAY_RATIO;
  * Pure présentation : aucune de ces valeurs n'influe sur un résultat.
  */
 export const SYMBOL_TIER_SCALE = {
-	low: 0.84,
-	high: 1.08,
+	low: 0.9,
+	high: 1.13,
 	wild: 1.34,
 } as const;
 
@@ -1661,10 +2244,75 @@ export const CELL_SEPARATOR = {
 export const FEATURE_FX = {
 	rage: {
 		/** Repli avant la frappe : la grille se ramasse et se désature. */
-		windUp: { duration: 220, scale: 0.965, saturation: 0.45 },
+		windUp: { duration: 480, scale: 0.965, saturation: 0.45 },
+		/**
+		 * SAUT DU WILD vers le centre (`WildFlight`, `boardWildMove` lent) :
+		 *   anticipation  il se ramasse (`crouch`) avant de partir ;
+		 *   vol           trajectoire de gravité — lent au sommet, rapide aux
+		 *                 extrémités — en venant vers l'écran (`apex` : taille au
+		 *                 sommet), étiré par la vitesse (`stretch`) ;
+		 *   impact        écrasé net (`land`), image TENUE `hitStopMs` (le
+		 *                 hit-stop des jeux d'action : 50-100 ms), puis rebond
+		 *                 étiré (`rebound`) et retour au repos en `backOut`.
+		 * Le plateau réagit APRÈS le hit-stop : séisme, onde et trampoline.
+		 */
+		leap: {
+			crouchMs: 170,
+			crouch: { x: 1.14, y: 0.84 },
+			flightMs: 760,
+			apex: 1.9,
+			arc: 90,
+			stretch: 0.14,
+			land: { x: 1.34, y: 0.68 },
+			hitStopMs: 90,
+			rebound: { x: 0.9, y: 1.12, ms: 120 },
+			settleMs: 320,
+		},
+		/** Tremblement à l'impact : bref et sec, il ne doit pas masquer le trampoline. */
+		quake: { amplitude: 16, duration: 650, frequency: 14 },
+		/**
+		 * TRAMPOLINE — l'impact fait rebondir l'ancien plateau VERS L'ÉCRAN, en
+		 * vague partant du Wild (`stagger` ms par case de distance) :
+		 *   crouch  la case encaisse le choc (écrasée) ;
+		 *   rise    elle bondit vers le joueur (`peak`), monte (`lift`) et
+		 *           s'incline (`tilt`, sens alterné d'une case à l'autre) ;
+		 *   hang    suspendue un instant : c'est là qu'on la LIT ;
+		 *   fall    elle retombe dans le plateau en rapetissant et s'efface ;
+		 *   arrive  le symbole du Book tombe de l'écran sur la case (`from`),
+		 *           s'écrase au contact puis se pose.
+		 * Lent exprès : l'ancien et le nouveau plateau doivent se lire.
+		 *
+		 * Repris le 2026-11-26 (vidéo) : à ×1,42 les cases se chevauchaient, et
+		 * l'ancien plateau s'effaçait en fondu pendant que le nouveau apparaissait
+		 * en fondu — deux plateaux mi-transparents l'un sur l'autre. Désormais
+		 * l'ancien symbole bondit moins gros mais plus haut, puis se résorbe
+		 * OPAQUE jusqu'au dernier instant (`fallTo`) ; le nouveau TOMBE d'au-dessus
+		 * de sa case (`drop`, unités de design), opaque presque aussitôt, et
+		 * s'écrase au contact (`squash`).
+		 */
+		trampoline: {
+			stagger: 60,
+			crouchMs: 90,
+			riseMs: 300,
+			peak: 1.22,
+			lift: 34,
+			tilt: 0.14,
+			hangMs: 120,
+			fallMs: 220,
+			fallTo: 0.12,
+			arriveMs: 420,
+			drop: 70,
+			squash: 0.2,
+		},
+		/** Temps de lecture du nouveau plateau avant la résolution. */
+		hold: 450,
 		/** Onde de choc partant de la case d'arrivée du Wild. */
 		shockwave: { amplitude: 44, wavelength: 210, speed: 900, duration: 620, brightness: 1.05 },
-		/** Éclat blanc plein cadre, très bref. */
+		/**
+		 * Éclat blanc plein cadre, très bref — gardé pour le doublement du Super
+		 * Bonus. RETIRÉ de l'impact du Rage le 2026-11-26 : sur vidéo, tout le
+		 * plateau blanchissait d'un coup, ce qui faisait bon marché.
+		 */
 		flash: { color: 0xffe6c2, alpha: 0.5, riseDuration: 60, fallDuration: 260 },
 		/**
 		 * Secousse du plateau : amplitude en unités de design.
@@ -1676,18 +2324,38 @@ export const FEATURE_FX = {
 		 * lisible tout en restant sèche.
 		 */
 		shake: { amplitude: 22, duration: 480, frequency: 15 },
-		/**
-		 * Renouvellement des 24 cases en VAGUE RADIALE depuis le centre.
-		 * `stagger` est le retard ajouté par case de distance au centre.
-		 */
-		renew: { stagger: 34, duration: 190, scaleFrom: 0.55 },
 	},
 	snake: {
-		/** Longueur de la traînée, en segments derrière la tête. */
-		trailLength: 6,
-		trailAlpha: 0.55,
-		trailFade: 260,
-		trailSizeRatio: 0.72,
+		/**
+		 * GLISSE DU WILD SURF (`WildFlight`) — refaite le 2026-11-26 après vidéo :
+		 * le Wild avançait case par case en s'arrêtant à chaque pas (0,54 s), sous
+		 * une traînée de ronds pâles, et les cases changeaient sans réagir.
+		 * Désormais :
+		 *   départ    il se ramasse (`crouch`, `crouchMs`) puis s'élance ;
+		 *   glisse    trajet CONTINU, courbe lissée par les centres des cases, à
+		 *             vitesse constante (`cellMs` par case, × `SPIN_PACE`),
+		 *             accélération au départ et freinage à l'arrivée ; il surfe
+		 *             au-dessus du plateau (`ride` : taille), penche dans les
+		 *             virages (`bank`, radians) et ondule de case en case
+		 *             (`bob`, unités de design) ;
+		 *   passage   chaque case traversée bascule sur le symbole du Book et
+		 *             joue son atterrissage (rebond + geste) ;
+		 *   arrivée   écrasé net (`land`), image tenue (`hitStopMs`), retour
+		 *             élastique (`settleMs`) et secousse brève (`shake`).
+		 * Le trajet et les cases viennent du Book : rien n'est calculé ici.
+		 */
+		surf: {
+			crouchMs: 170,
+			crouch: { x: 1.16, y: 0.82 },
+			cellMs: 150,
+			ride: 1.14,
+			bank: 0.26,
+			bob: 7,
+			land: { x: 1.3, y: 0.72 },
+			hitStopMs: 70,
+			settleMs: 320,
+			shake: { amplitude: 9, duration: 340, frequency: 15 },
+		},
 		/** Frappe de la case convertie au passage du Wild. */
 		cellHit: { scaleFrom: 1.6, duration: 230 },
 		glowColor: 0x9dff6a,
@@ -1696,11 +2364,22 @@ export const FEATURE_FX = {
 	},
 	split: {
 		/** Compression du Wild source avant l'éclatement. */
-		windUp: { duration: 170, scale: 0.78 },
-		/** Vol de chaque éclat vers sa case. */
-		flight: { duration: 300, arcHeight: 90, sizeRatio: 0.62 },
-		/** Atterrissage : sursaut puis stabilisation. */
-		land: { scaleFrom: 1.7, duration: 260 },
+		windUp: { duration: 420, scale: 0.78 },
+		/**
+		 * LA DIVISION — chaque copie PART DU WILD d'origine et vole jusqu'à sa
+		 * case, une après l'autre : le joueur voit le Wild se diviser. Avant, les
+		 * copies surgissaient sur leur case sans lien avec lui (vidéo du
+		 * 2026-11-26). `startRatio` : taille au départ (elle sort du Wild),
+		 * `arc` : hauteur de la cloche (unités de design), `apex` : grossissement
+		 * au sommet, `land` : écrasement à l'arrivée, `gap` : pause avant la
+		 * suivante. `pop.duration` sert encore quand le Wild d'origine est absent.
+		 */
+		fly: { flightMs: 460, startRatio: 0.5, arc: 70, apex: 1.4, stretch: 0.12, land: { x: 1.22, y: 0.8 }, settleMs: 240 },
+		pop: { duration: 900, from: 2.8, gap: 170 },
+		/** Anneau d'arrivée du Wild Surf (impact `split`). */
+		land: { scaleFrom: 2.4, duration: 560 },
+		/** Temps de lecture une fois les Wild posés, avant la résolution. */
+		hold: 450,
 		/** Même raison qu'en Rage : 30 Hz était au-delà de ce qu'un écran restitue. */
 		shake: { amplitude: 9, duration: 260, frequency: 17 },
 	},
@@ -1711,13 +2390,13 @@ export const FEATURE_FX = {
  * Partagés par la table de gains et les annonces de pouvoir (Wild Snake).
  */
 export const SYMBOL_NAMES = {
-	H4: 'Sap Beetle',
-	H3: 'Moon Moth',
-	H2: 'Orchid',
-	H1: 'Venus Pod',
+	H4: 'Venus Pod',
+	H3: 'Sap Beetle',
+	H2: 'Moon Moth',
+	H1: 'Orchid',
 	L1: 'Petal Diamond',
 	L2: 'Leaf Club',
 	L3: 'Heart Leaf',
 	L4: 'Spade Leaf',
-	W: 'Combius — Wild',
+	W: 'Combius Wild',
 } as const;

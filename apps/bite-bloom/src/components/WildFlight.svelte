@@ -13,7 +13,14 @@
 				from: Position;
 				to: Position;
 				charge: number;
+				/** Rage : le Wild SAUTE au centre et s'y écrase (`FEATURE_FX.rage.leap`). */
+				slow?: boolean;
 		  }
+		/**
+		 * Wild Split : un Wild jaillit en grand sur sa case, puis rebondit jusqu'à
+		 * la taille d'une case (`FEATURE_FX.split.pop`).
+		 */
+		| { type: 'boardWildPop'; at: Position; from?: Position }
 		/**
 		 * Wild Snake : le Wild rampe de `from` vers `to` en suivant `path`, dans
 		 * l'ordre exact fourni par le Book. Chaque case traversée prend `symbol`.
@@ -31,8 +38,8 @@
 <script lang="ts">
 	import { Tween } from 'svelte/motion';
 	import { stateBetDerived } from 'state-shared';
-	import { cubicInOut, backOut, cubicOut } from 'svelte/easing';
-	import { Circle, SpineProvider, SpineTrack, Sprite } from 'pixi-svelte';
+	import { cubicInOut, backOut, cubicOut, elasticOut, linear, quadIn, quadOut } from 'svelte/easing';
+	import { Container, SpineProvider, SpineTrack, Sprite } from 'pixi-svelte';
 	import SpineSkin from './SpineSkin.svelte';
 
 	import BoardContainer from './BoardContainer.svelte';
@@ -45,11 +52,16 @@
 		wildAssetFor,
 		SYMBOL_MOTION,
 		WILD_MOVE_DURATION,
-		WILD_SNAKE_STEP_DURATION,
+		SPIN_PACE,
 		WILD_CHARGE_POP,
 		FEATURE_FX,
+		WILD_TEMPORARY,
+		WILD_SYMBOL_NAMES,
 		zIndexes,
 	} from '../game/constants';
+	import { powerPace } from '../game/statePower.svelte';
+	import { waitForTimeout } from 'utils-shared/wait';
+	import { shakeBoard } from '../game/stateFx.svelte';
 
 	/**
 	 * Le Wild en vol, dessiné AU-DESSUS du plateau.
@@ -73,6 +85,73 @@
 	/** Opacité du Wild déplacé — il s'efface de sa case puis réapparaît sur la cible. */
 	const alpha = new Tween(1);
 
+	/**
+	 * SAUT DU RAGE — voir `FEATURE_FX.rage.leap`. `leap` avance LINÉAIREMENT
+	 * dans le temps : la hauteur suit une parabole de gravité (lente au sommet,
+	 * rapide au départ et à l'impact), le déplacement latéral un `cubicInOut`.
+	 * `squashX` / `squashY` portent l'anticipation, l'écrasement et le rebond.
+	 */
+	const leap = new Tween(0);
+	let leapPath = $state<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+	const squashX = new Tween(1);
+	const squashY = new Tween(1);
+	/** Cloche du vol en cours : celle du saut du Rage, ou celle de la division. */
+	let leapFx = $state<{ arc: number; apex: number; stretch: number }>(FEATURE_FX.rage.leap);
+	/**
+	 * GLISSE DU WILD SURF — voir `FEATURE_FX.snake.surf`. `surfPoints` : centres
+	 * des cases du trajet (Book), `surfS` : position le long du trajet, en cases
+	 * (0 = départ). Courbe de Catmull-Rom passant par chaque centre.
+	 */
+	let surfPoints = $state<{ x: number; y: number }[] | null>(null);
+	const surfS = new Tween(0);
+	const surfAt = (points: { x: number; y: number }[], s: number) => {
+		const n = points.length - 1;
+		const i = Math.max(0, Math.min(n - 1, Math.floor(s)));
+		const t = Math.max(0, Math.min(1, s - i));
+		const p0 = points[Math.max(0, i - 1)];
+		const p1 = points[i];
+		const p2 = points[i + 1];
+		const p3 = points[Math.min(n, i + 2)];
+		const cr = (a: number, b: number, c: number, d: number) =>
+			0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+		return { x: cr(p0.x, p1.x, p2.x, p3.x), y: cr(p0.y, p1.y, p2.y, p3.y) };
+	};
+	const surfPose = $derived.by(() => {
+		if (!surfPoints) return null;
+		const surf = FEATURE_FX.snake.surf;
+		const n = surfPoints.length - 1;
+		const s = surfS.current;
+		const here = surfAt(surfPoints, s);
+		const ahead = surfAt(surfPoints, Math.min(n, s + 0.04));
+		const behind = surfAt(surfPoints, Math.max(0, s - 0.04));
+		const dx = ahead.x - behind.x;
+		const dy = ahead.y - behind.y;
+		const speed = Math.hypot(dx, dy) || 1;
+		// Il penche dans le sens de sa course et ondule d'une case à l'autre.
+		const bank = (surf.bank * dx) / speed;
+		const moving = Math.min(1, speed / (SYMBOL_SIZE * 0.06));
+		const bob = -surf.bob * Math.abs(Math.sin(Math.PI * s)) * moving;
+		return { x: here.x, y: here.y + bob, rotation: bank * moving };
+	});
+
+	const flight = $derived.by(() => {
+		if (surfPose) return { x: surfPose.x, y: surfPose.y, lift: 1, sx: 1, sy: 1 };
+		if (!leapPath) return { x: x.current, y: y.current, lift: 1, sx: 1, sy: 1 };
+		const fx = leapFx;
+		const t = leap.current;
+		const h = 4 * t * (1 - t);
+		const k = cubicInOut(t);
+		// Étiré par la vitesse verticale : nul au sommet, maximal au départ et à l'impact.
+		const stretch = fx.stretch * Math.abs(1 - 2 * t);
+		return {
+			x: leapPath.x0 + (leapPath.x1 - leapPath.x0) * k,
+			y: leapPath.y0 + (leapPath.y1 - leapPath.y0) * k - fx.arc * h,
+			lift: 1 + (fx.apex - 1) * h,
+			sx: 1 - stretch,
+			sy: 1 + stretch,
+		};
+	});
+
 	let show = $state(false);
 	let charge = $state(0);
 
@@ -88,57 +167,7 @@
 
 	const assetKey = $derived(wildAssetFor(wildName, charge));
 	// Même échelle que le Wild posé : il ne doit ni grossir ni rétrécir en vol.
-	const size = $derived(SYMBOL_DISPLAY_SIZE * SYMBOL_TIER_SCALE.wild * sizeRatio.current);
-
-	/**
-	 * TRAÎNÉE DU SNAKE — pool fixe de segments.
-	 *
-	 * Ce qui manquait au Snake n'était pas de la vitesse mais de la MATIÈRE : un
-	 * sprite qui se téléporte de case en case se lit comme un curseur, pas comme
-	 * quelque chose qui rampe. Un segment déposé sur chaque case quittée, qui
-	 * s'éteint derrière la tête, donne au trajet un corps et une direction.
-	 *
-	 * Le pool est dimensionné une fois pour toutes : un trajet peut compter
-	 * beaucoup de pas, et créer un tween par case en accumulerait autant. Les
-	 * emplacements sont réutilisés en rotation, le plus ancien s'effaçant en
-	 * premier — ce qui est exactement le comportement voulu.
-	 */
-	type TrailSegment = { x: number; y: number; alpha: Tween<number>; scale: Tween<number> };
-
-	const trail: TrailSegment[] = Array.from({ length: FEATURE_FX.snake.trailLength }, () => ({
-		x: 0,
-		y: 0,
-		alpha: new Tween(0),
-		scale: new Tween(1),
-	}));
-
-	let nextTrailSlot = 0;
-	/** Les tweens sont réactifs, `x` et `y` ne le sont pas. */
-	let trailVersion = $state(0);
-
-	/** Dépose un segment sur la case que la tête vient de quitter. */
-	const dropTrail = (position: Position) => {
-		const segment = trail[nextTrailSlot];
-		nextTrailSlot = (nextTrailSlot + 1) % trail.length;
-
-		segment.x = getSymbolX(position.reel);
-		segment.y = rowToY(position.row);
-		trailVersion += 1;
-
-		segment.alpha.set(FEATURE_FX.snake.trailAlpha, { duration: 0 });
-		segment.scale.set(1, { duration: 0 });
-		segment.scale.set(0.45, { duration: FEATURE_FX.snake.trailFade, easing: cubicOut });
-		segment.alpha.set(0, { duration: FEATURE_FX.snake.trailFade, easing: cubicOut });
-	};
-
-	/** Efface la traînée d'un coup — fin de trajet, ou démontage. */
-	const clearTrail = () => {
-		trail.forEach((segment) => {
-			segment.alpha.set(0, { duration: 0 });
-			segment.scale.set(1, { duration: 0 });
-		});
-		trailVersion += 1;
-	};
+	const size = $derived(SYMBOL_DISPLAY_SIZE * SYMBOL_TIER_SCALE.wild * sizeRatio.current * flight.lift);
 
 	/** Le symbole du plateau à une position, ou `undefined` si hors limites. */
 	const symbolAt = (position: Position) =>
@@ -176,6 +205,82 @@
 		});
 	};
 
+	type ReelSymbolRef = NonNullable<ReturnType<typeof symbolAt>>;
+
+	/**
+	 * RAGE — le Wild saute de sa case au centre et s'y ÉCRASE (voir
+	 * `FEATURE_FX.rage.leap`). Rend la main APRÈS le hit-stop : le handler
+	 * lance alors séisme, onde et trampoline pendant que le Wild finit son
+	 * rebond. Le plateau échange les deux cases dès l'impact (comme le
+	 * déplacement ordinaire) ; la case d'arrivée reste masquée tant que le Wild
+	 * en vol finit son rebond. La charge ne change pas : Rage ne connecte pas.
+	 */
+	const leapTo = async (
+		event: Extract<EmitterEventWildFlight, { type: 'boardWildMove' }>,
+		source: ReelSymbolRef,
+		target: ReelSymbolRef,
+	) => {
+		const fx = FEATURE_FX.rage.leap;
+		leapFx = fx;
+		const pace = powerPace();
+		const { from, to } = event;
+
+		charge = event.charge;
+		wildName = source.rawSymbol.name === 'SW' ? 'SW' : 'W';
+		x.set(getSymbolX(from.reel), { duration: 0 });
+		y.set(rowToY(from.row), { duration: 0 });
+		sizeRatio.set(1, { duration: 0 });
+		alpha.set(1, { duration: 0 });
+		show = true;
+		source.symbolState = 'hidden';
+
+		// Anticipation : il se ramasse avant de bondir.
+		await Promise.all([
+			squashX.set(fx.crouch.x, { duration: fx.crouchMs / pace, easing: cubicOut }),
+			squashY.set(fx.crouch.y, { duration: fx.crouchMs / pace, easing: cubicOut }),
+		]);
+
+		// Vol : il se détend en partant, vient vers l'écran, retombe au centre.
+		leap.set(0, { duration: 0 });
+		leapPath = { x0: getSymbolX(from.reel), y0: rowToY(from.row), x1: getSymbolX(to.reel), y1: rowToY(to.row) };
+		squashX.set(1, { duration: 140 / pace, easing: cubicOut });
+		squashY.set(1, { duration: 140 / pace, easing: cubicOut });
+		await leap.set(1, { duration: fx.flightMs / pace });
+		x.set(getSymbolX(to.reel), { duration: 0 });
+		y.set(rowToY(to.row), { duration: 0 });
+		leapPath = null;
+
+		// Impact : écrasé net, image tenue (hit-stop).
+		squashX.set(fx.land.x, { duration: 0 });
+		squashY.set(fx.land.y, { duration: 0 });
+		context.eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_land' });
+
+		// Le plateau échange les deux cases maintenant : le trampoline qui suit
+		// doit faire rebondir le symbole repris sur la case de départ.
+		const vacated = target.rawSymbol;
+		target.rawSymbol = { name: wildName, charge: event.charge };
+		target.symbolState = 'hidden';
+		if (source !== target) {
+			source.rawSymbol = vacated;
+			source.symbolState = 'static';
+		}
+		await waitForTimeout(fx.hitStopMs / pace);
+
+		// Rebond (étiré), puis retour au repos — non attendu : le plateau réagit déjà.
+		void (async () => {
+			await Promise.all([
+				squashX.set(fx.rebound.x, { duration: fx.rebound.ms / pace, easing: cubicOut }),
+				squashY.set(fx.rebound.y, { duration: fx.rebound.ms / pace, easing: cubicOut }),
+			]);
+			await Promise.all([
+				squashX.set(1, { duration: fx.settleMs / pace, easing: backOut }),
+				squashY.set(1, { duration: fx.settleMs / pace, easing: backOut }),
+			]);
+			target.symbolState = 'static';
+			show = false;
+		})();
+	};
+
 	context.eventEmitter.subscribeOnMount({
 		boardWildSnake: async (event) => {
 			const { from, path, to, symbol } = event;
@@ -193,53 +298,117 @@
 			show = true;
 			source.symbolState = 'hidden';
 
-			/** Déplace la tête d'une case. Utilisé pour le trajet ET pour l'arrivée. */
-			const stepTo = (target: Position) =>
-				Promise.all([
-					x.set(getSymbolX(target.reel), {
-						duration: WILD_SNAKE_STEP_DURATION / stateBetDerived.timeScale(),
-						easing: cubicInOut,
-					}),
-					y.set(rowToY(target.row), { duration: WILD_SNAKE_STEP_DURATION / stateBetDerived.timeScale(), easing: cubicInOut }),
-				]);
+			const surf = FEATURE_FX.snake.surf;
+			const pace = powerPace();
+			const points = [from, ...path, to].map((p) => ({ x: getSymbolX(p.reel), y: rowToY(p.row) }));
+			surfS.set(0, { duration: 0 });
+			squashX.set(1, { duration: 0 });
+			squashY.set(1, { duration: 0 });
+			surfPoints = points;
 
-			// Un pas à la fois, dans l'ordre du Book. Chaque case traversée est
-			// convertie au symbole fourni dès que le Wild y arrive.
-			let previous = from;
-			for (const step of path) {
-				// Le segment est déposé sur la case QUITTÉE, pas sur la case visée :
-				// la traînée doit rester derrière la tête, jamais devant elle.
-				dropTrail(previous);
-				await stepTo(step);
+			// Départ : il se ramasse, puis s'élance en grandissant (il surfe au-dessus du plateau).
+			await Promise.all([
+				squashX.set(surf.crouch.x, { duration: surf.crouchMs / pace, easing: cubicOut }),
+				squashY.set(surf.crouch.y, { duration: surf.crouchMs / pace, easing: cubicOut }),
+			]);
+			squashX.set(1, { duration: 160 / pace, easing: cubicOut });
+			squashY.set(1, { duration: 160 / pace, easing: cubicOut });
+			sizeRatio.set(surf.ride, { duration: 220 / pace, easing: cubicOut });
+			context.eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_hop' });
 
+			/*
+			 * Glisse : une case à la fois dans l'ordre du Book, SANS arrêt. Vitesse
+			 * constante au milieu ; le premier pas accélère et le dernier freine,
+			 * sur une durée double pour raccorder les vitesses (quadIn / quadOut).
+			 */
+			const cell = (surf.cellMs * SPIN_PACE) / pace;
+			const segments = points.length - 1;
+			for (let index = 0; index < segments; index++) {
+				const first = index === 0;
+				const last = index === segments - 1;
+				const duration = first && last ? cell * 2 : first || last ? cell * 2 : cell;
+				const easing = first && last ? cubicInOut : first ? quadIn : last ? quadOut : linear;
+				await surfS.set(index + 1, { duration, easing });
+				if (last) break;
+				// Case traversée : elle bascule sur le symbole du Book et atterrit.
+				const step = path[index];
 				const crossed = symbolAt(step);
 				if (crossed) {
 					crossed.rawSymbol = { name: symbol };
-					crossed.symbolState = 'static';
+					crossed.symbolState = 'land';
 				}
-
-				// Frappe de conversion, NON attendue : la tête doit continuer à
-				// avancer pendant que l'anneau s'ouvre. L'attendre ajouterait 210 ms
-				// par case et transformerait le Snake en diaporama.
 				context.eventEmitter.broadcast({ type: 'featureImpact', kind: 'snake', at: step });
-				previous = step;
 			}
 
-			dropTrail(previous);
-			await stepTo(to);
-
-			// L'arrivée, elle, est attendue : c'est la ponctuation du trajet, et
-			// rien ne doit démarrer avant qu'elle soit lisible.
-			await context.eventEmitter.broadcastAsync({
-				type: 'featureImpact',
-				kind: 'split',
-				at: to,
-			});
-
-			clearTrail();
+			// Arrivée : écrasé net, image tenue, retour élastique, secousse brève.
+			x.set(getSymbolX(to.reel), { duration: 0 });
+			y.set(rowToY(to.row), { duration: 0 });
+			surfPoints = null;
+			sizeRatio.set(1, { duration: 0 });
+			squashX.set(surf.land.x, { duration: 0 });
+			squashY.set(surf.land.y, { duration: 0 });
+			context.eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_land' });
+			await waitForTimeout(surf.hitStopMs / pace);
+			await Promise.all([
+				squashX.set(1, { duration: surf.settleMs / pace, easing: elasticOut }),
+				squashY.set(1, { duration: surf.settleMs / pace, easing: elasticOut }),
+				shakeBoard({ ...surf.shake, duration: surf.shake.duration / pace }),
+				context.eventEmitter.broadcastAsync({ type: 'featureImpact', kind: 'split', at: to }),
+			]);
 
 			// Le plateau final vient du Book : le handler applique `boardSettle`
 			// juste après. Rien n'est déduit ici de la case d'arrivée.
+			show = false;
+		},
+		boardWildPop: async ({ at, from }) => {
+			if (from) {
+				// LA DIVISION : la copie sort du Wild d'origine, vole en cloche et
+				// s'écrase sur sa case — voir `FEATURE_FX.split.fly`.
+				const fly = FEATURE_FX.split.fly;
+				const pace = powerPace();
+				leapFx = fly;
+				wildName = 'W';
+				charge = 0;
+				squashX.set(1, { duration: 0 });
+				squashY.set(1, { duration: 0 });
+				sizeRatio.set(fly.startRatio, { duration: 0 });
+				alpha.set(1, { duration: 0 });
+				leap.set(0, { duration: 0 });
+				leapPath = { x0: getSymbolX(from.reel), y0: rowToY(from.row), x1: getSymbolX(at.reel), y1: rowToY(at.row) };
+				show = true;
+				context.eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_hop' });
+				await Promise.all([
+					leap.set(1, { duration: fly.flightMs / pace }),
+					sizeRatio.set(WILD_TEMPORARY.sizeRatio, { duration: fly.flightMs / pace, easing: cubicOut }),
+				]);
+				x.set(getSymbolX(at.reel), { duration: 0 });
+				y.set(rowToY(at.row), { duration: 0 });
+				leapPath = null;
+				squashX.set(fly.land.x, { duration: 0 });
+				squashY.set(fly.land.y, { duration: 0 });
+				context.eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_land' });
+				await Promise.all([
+					squashX.set(1, { duration: fly.settleMs / pace, easing: elasticOut }),
+					squashY.set(1, { duration: fly.settleMs / pace, easing: elasticOut }),
+				]);
+				show = false;
+				return;
+			}
+			const pop = FEATURE_FX.split.pop;
+			const duration = pop.duration / powerPace();
+			wildName = 'W';
+			charge = 0;
+			x.set(getSymbolX(at.reel), { duration: 0 });
+			y.set(rowToY(at.row), { duration: 0 });
+			// Il finit EXACTEMENT comme le Wild temporaire posé : même taille, même opacité.
+			sizeRatio.set(pop.from, { duration: 0 });
+			alpha.set(0, { duration: 0 });
+			show = true;
+			context.eventEmitter.broadcast({ type: 'soundVariant', family: 'wild_land' });
+			await Promise.all([
+				sizeRatio.set(WILD_TEMPORARY.sizeRatio, { duration, easing: elasticOut }),
+				alpha.set(WILD_TEMPORARY.alpha, { duration: duration * 0.2, easing: cubicOut }),
+			]);
 			show = false;
 		},
 		boardWildMove: async (event) => {
@@ -249,6 +418,17 @@
 
 			if (!source || !target) {
 				console.error('boardWildMove : position hors plateau', { from, to });
+				return;
+			}
+			// La case de départ porte TOUJOURS le Wild : sinon l'affichage a divergé
+			// du Book (Book produit par un Math sans Wild collant, par exemple) et un
+			// symbole ordinaire s'envolerait en Wild — un `W` à côté du `SW`.
+			if (!WILD_SYMBOL_NAMES.has(source.rawSymbol.name)) {
+				console.error('boardWildMove : aucun Wild sur la case de départ', { from, found: source.rawSymbol.name });
+			}
+
+			if (event.slow) {
+				await leapTo(event, source, target);
 				return;
 			}
 
@@ -275,16 +455,18 @@
 			 */
 			if (from.reel !== to.reel || from.row !== to.row) {
 				const half = WILD_MOVE_DURATION / 2 / stateBetDerived.timeScale();
+				const out = half;
+				const back = half;
 				await Promise.all([
-					sizeRatio.set(0.25, { duration: half, easing: cubicInOut }),
-					alpha.set(0, { duration: half, easing: cubicInOut }),
+					sizeRatio.set(0.25, { duration: out, easing: cubicInOut }),
+					alpha.set(0, { duration: out, easing: cubicInOut }),
 				]);
 				x.set(getSymbolX(to.reel), { duration: 0 });
 				y.set(rowToY(to.row), { duration: 0 });
 				context.eventEmitter.broadcast({ type: 'featureImpact', kind: 'snake', at: to });
 				await Promise.all([
-					sizeRatio.set(WILD_CHARGE_POP.flightScale, { duration: half, easing: backOut }),
-					alpha.set(1, { duration: half * 0.6, easing: cubicOut }),
+					sizeRatio.set(WILD_CHARGE_POP.flightScale, { duration: back, easing: backOut }),
+					alpha.set(1, { duration: back * 0.6, easing: cubicOut }),
 				]);
 			}
 
@@ -329,31 +511,14 @@
 	});
 </script>
 
-<!--
-	La traînée est un calque À PART, sous le Wild : elle survit à `show = false`
-	le temps de s'éteindre, et elle ne doit jamais passer devant la tête.
--->
-<BoardContainer zIndex={zIndexes.featureTrail}>
-	{#key trailVersion}
-		{#each trail as segment, index (index)}
-			{#if segment.alpha.current > 0.01}
-				<Circle
-					x={segment.x}
-					y={segment.y}
-					anchor={{ x: 0.5, y: 0.5 }}
-					diameter={SYMBOL_SIZE * FEATURE_FX.snake.trailSizeRatio}
-					scale={segment.scale.current}
-					alpha={segment.alpha.current}
-					backgroundColor={FEATURE_FX.snake.glowColor}
-					backgroundAlpha={0.85}
-				/>
-			{/if}
-		{/each}
-	{/key}
-</BoardContainer>
-
 {#if show}
 	<BoardContainer zIndex={zIndexes.wildFlight}>
+		<Container
+			x={flight.x}
+			y={flight.y}
+			rotation={surfPose?.rotation ?? 0}
+			scale={{ x: squashX.current * flight.sx, y: squashY.current * flight.sy }}
+		>
 		<!--
 			Le Wild en vol utilise LE MÊME rig que les symboles du plateau, avec le
 			skin `wild` : depuis le pack d'animations, les symboles ne sont plus des
@@ -361,13 +526,14 @@
 			à afficher. Il respire donc comme sur le plateau, pendant son vol.
 		-->
 		{#if wildName === 'SW'}
-			<!-- Le Super Wild a son propre visuel — voir `SUPER_WILD`. -->
-			<Sprite key="super-wild" anchor={0.5} x={x.current} y={y.current} width={size} height={size} alpha={alpha.current} />
+			<!-- Le Super Wild en vol : sprite fixe (sur la grille, Spine `PREMIUM_SPINES.SW`). -->
+			<Sprite key="super-wild" anchor={0.5} width={size} height={size} alpha={alpha.current} />
 		{:else}
-			<SpineProvider key="symbols" x={x.current} y={y.current} width={size} height={size} alpha={alpha.current}>
+			<SpineProvider key="symbols" width={size} height={size} alpha={alpha.current}>
 				<SpineSkin skinName={assetKey} />
 				<SpineTrack trackIndex={0} animationName={`${SYMBOL_MOTION.idlePrefix}${assetKey}`} loop />
 			</SpineProvider>
 		{/if}
+		</Container>
 	</BoardContainer>
 {/if}

@@ -1,0 +1,14 @@
+transition-bloom.webp
+size: 1318, 1270
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+foliage
+  bounds: 8, 8, 1254, 1254
+  rotate: false
+  index: -1
+veil
+  bounds: 1278, 8, 32, 32
+  rotate: false
+  index: -1

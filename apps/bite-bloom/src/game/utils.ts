@@ -42,7 +42,16 @@ const BOOK_EVENT_TYPES_TO_RESERVE_FOR_SNAPSHOT = [
 ];
 
 export const convertToResumableBet = (betToResume: RgsBet) => {
-	const resumingIndex = Number(betToResume.event);
+	/*
+	 * Index de reprise : l'événement enregistré par le RGS (`event`). Le jeu
+	 * n'enregistre jamais d'événement (`requestEndEvent` n'est pas appelé), et le
+	 * RGS peut renvoyer `event` absent : `Number(undefined)` vaut NaN, et AUCUN
+	 * événement ne passait le filtre — le round repris ne jouait rien (retour du
+	 * 2026-11-28 : « je clique sur reprendre, ça ne reprend pas »). Un index
+	 * absent ou invalide reprend le round depuis le début.
+	 */
+	const saved = Number(betToResume.event);
+	const resumingIndex = Number.isInteger(saved) && saved >= 0 && saved < betToResume.state.length ? saved : 0;
 	const bookEventsBeforeResume = betToResume.state.filter(
 		(_, eventIndex) => eventIndex < resumingIndex,
 	);

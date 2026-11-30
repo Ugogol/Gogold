@@ -5,17 +5,17 @@
 	import { MainContainer } from 'components-layout';
 	import { UI } from 'components-ui-pixi';
 	import { GameVersion, Modals } from 'components-ui-html';
+	import { GoGoldBuyBonusMenu, GoGoldUiSkin } from 'gogold-ui';
 
 	import { stateBet, stateMeta, stateModal } from 'state-shared';
 
 	import { getContext } from '../game/context';
-	import { createBetModeMeta } from '../game/betModes';
+	import { createBetModeMeta, BUY_OFFERS } from '../game/betModes';
+	import { GAME_VERSION } from '../game/config';
 	import { isLocalBookMode } from '../game/devBookMode';
 	import EnableGameActor from './EnableGameActor.svelte';
 	import ResumeBet from './ResumeBet.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
-	import GameUiSkin from './GameUiSkin.svelte';
-	import GameName from './GameName.svelte';
 	import ReplayPanel from './ReplayPanel.svelte';
 	import KeepTexturesResident from './KeepTexturesResident.svelte';
 	import GameHotkeys from './GameHotkeys.svelte';
@@ -31,11 +31,10 @@
 	import BoardFrame from './BoardFrame.svelte';
 	import WinFrames from './WinFrames.svelte';
 	import ChargeMeter from './ChargeMeter.svelte';
-	import BuyBonusButton from './BuyBonusButton.svelte';
 	import PinnedWild from './PinnedWild.svelte';
 	import GameLogo from './GameLogo.svelte';
-	import BuyBonusMenu from './BuyBonusMenu.svelte';
 	import MultiplierGrid from './MultiplierGrid.svelte';
+	import SpinModeGrid from './SpinModeGrid.svelte';
 	import Board from './Board.svelte';
 	import TumbleBoard from './TumbleBoard.svelte';
 	import WildFlight from './WildFlight.svelte';
@@ -43,10 +42,14 @@
 	import FreeSpinCounter from './FreeSpinCounter.svelte';
 	import WinPanel from './WinPanel.svelte';
 	import WildTension from './WildTension.svelte';
+	import ClearBurst from './ClearBurst.svelte';
+	import ConnectionWinText from './ConnectionWinText.svelte';
+	import BonusTransition from './BonusTransition.svelte';
 	import IdleShowcase from './IdleShowcase.svelte';
 	import GameHints from './GameHints.svelte';
 	import TranceVignette from './TranceVignette.svelte';
 	import FreeSpinBanner from './FreeSpinBanner.svelte';
+	import PowerSkip from './PowerSkip.svelte';
 	import { isLocalVisualMode } from '../game/devVisualMode';
 	import { localFxPreset } from '../game/devFxMode';
 
@@ -67,7 +70,8 @@
 	 * Même ordre que `apps/lines` : la machine de pari démarre avec l'app, l'écran
 	 * de chargement occupe la scène jusqu'à l'appui du joueur, puis viennent la
 	 * reprise de pari, le son — après l'appui, seul moment où le navigateur
-	 * autorise l'audio —, le jeu et l'UI Stake, habillée par `GameUiSkin`.
+	 * autorise l'audio —, le jeu et l'UI Stake, habillée par la barre GoGold
+	 * (`gogold-ui`), commune à toutes les machines.
 	 *
 	 * IS_DEV est une constante de module : Vite la replie à `false` en production,
 	 * la branche devient inatteignable et Rollup élimine l'overlay de revue.
@@ -177,6 +181,7 @@
 			<TumbleBoard />
 			<PinnedWild />
 			<MultiplierGrid />
+			<SpinModeGrid />
 			<WinFrames />
 			<WildFlight />
 			<!--
@@ -185,28 +190,30 @@
 				partager l'espace de design de la grille, pas celui de l'écran.
 			-->
 			<FeatureFx />
+			<ClearBurst />
+			<ConnectionWinText />
 			<WildTension />
 			<IdleShowcase />
 			<GameHints />
 			<ChargeMeter />
 			<GameLogo />
-			<BuyBonusButton />
 		</MainContainer>
 
 		<FreeSpinCounter />
 
-		<GameUiSkin>
+		<GoGoldUiSkin>
 			<UI>
-				{#snippet gameName()}
-					<GameName />
-				{/snippet}
+				<!-- Plus d'horloge en haut à gauche (2026-11-28) : elle passait sur le logo en popout S. -->
+				{#snippet gameName()}{/snippet}
 				{#snippet logo()}{/snippet}
 			</UI>
-		</GameUiSkin>
+		</GoGoldUiSkin>
 
 		<TranceVignette />
 		<WinPanel />
+		<BonusTransition />
 		<FreeSpinBanner />
+		<PowerSkip />
 	{/if}
 
 	{#if VisualOverlay}
@@ -219,7 +226,7 @@
 
 <Modals>
 	{#snippet version()}
-		<GameVersion version="0.0.0" />
+		<GameVersion version={GAME_VERSION} />
 	{/snippet}
 	{#snippet gameRules()}
 		<GameRules />
@@ -228,6 +235,6 @@
 		<PayTable />
 	{/snippet}
 	{#snippet buyBonus(content)}
-		<BuyBonusMenu {...content} />
+		<GoGoldBuyBonusMenu {...content} offers={BUY_OFFERS} />
 	{/snippet}
 </Modals>

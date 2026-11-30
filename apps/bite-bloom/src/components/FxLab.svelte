@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import * as PIXI from 'pixi.js';
-	import { Container, Rectangle, Sprite, Text } from 'pixi-svelte';
+	import { Container, Rectangle, SpineProvider, SpineTrack, Text } from 'pixi-svelte';
 	import { FadeContainer } from 'components-pixi';
 
 	import { getContext } from '../game/context';
-	import { zIndexes, TRANSITION_DURATION } from '../game/constants';
+	import { zIndexes, TRANSITION_DURATION, WORLD_TRACKS } from '../game/constants';
 	import { findFxPreset } from '../game/fxPresets';
 	import { localFxPreset } from '../game/devFxMode';
 
@@ -45,8 +45,8 @@
 			: context.stateLayoutDerived.normalBackgroundLayout({ scale: 1 }),
 	);
 
-	const baseKey = 'worldSky';
-	const bonusKey = 'backgroundBonus';
+	const baseKey = 'worldDay';
+	const bonusKey = 'worldNight';
 
 	/**
 	 * Le preset est lu UNE fois, au montage.
@@ -113,11 +113,11 @@
 
 <Container filters={layer.filters} zIndex={zIndexes.background.normal}>
 	<FadeContainer show={!isBonus} duration={TRANSITION_DURATION.background}>
-		<Sprite key={baseKey} anchor={{ x: 0.5, y: 0.5 }} {...backgroundProps} />
+		<SpineProvider key={baseKey} {...backgroundProps}>{#each WORLD_TRACKS as animationName, trackIndex (animationName)}<SpineTrack {trackIndex} {animationName} loop />{/each}</SpineProvider>
 	</FadeContainer>
 
 	<FadeContainer show={isBonus} duration={TRANSITION_DURATION.background}>
-		<Sprite key={bonusKey} anchor={{ x: 0.5, y: 0.5 }} {...backgroundProps} />
+		<SpineProvider key={bonusKey} {...backgroundProps}>{#each WORLD_TRACKS as animationName, trackIndex (animationName)}<SpineTrack {trackIndex} {animationName} loop />{/each}</SpineProvider>
 	</FadeContainer>
 </Container>
 

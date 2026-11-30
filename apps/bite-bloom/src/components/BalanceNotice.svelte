@@ -18,7 +18,10 @@
 	const show = $derived(
 		stateUi.config.mode !== 'replay' &&
 			!context.stateLayout.showLoadingScreen &&
-			stateModal.modal?.name !== 'error' &&
+			// Jamais par-dessus une fenêtre ouverte (menu des mises, réglages…) : il
+			// cachait son titre en petite fenêtre.
+			stateModal.modal === null &&
+			!stateUi.menuOpen &&
 			stateConfig.betAmountOptions.length > 0 &&
 			context.stateXstateDerived.isIdle() &&
 			!stateBetDerived.isBetCostAvailable(),

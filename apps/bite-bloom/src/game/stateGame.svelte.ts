@@ -2,7 +2,8 @@ import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
 import { createEnhanceBoard, createReelForCascading } from 'utils-slots';
-import { stateBet } from 'state-shared';
+import { stateBet, stateUi } from 'state-shared';
+import { gogoldBarBand } from 'gogold-ui';
 
 import { eventEmitter } from './eventEmitter';
 
@@ -12,8 +13,6 @@ import {
 	SYMBOL_SIZE,
 	BOARD_SIZES,
 	BOARD_DROP,
-	GAME_BAR,
-	GAME_BAR_STANDARD,
 	LAYOUT_BANDS,
 	INITIAL_BOARD,
 	BOARD_DIMENSIONS,
@@ -106,6 +105,11 @@ export const stateGame = $state({
 	/** Symboles déjà en place au moment où la cascade commence. */
 	tumbleBoardBase: [] as TumbleSymbol[][],
 	/**
+	 * Wild principal FIXE pendant la cascade : le symbole et sa ligne (index de
+	 * plateau, padding compris). Voir `tumbleBoardFinal`.
+	 */
+	tumbleBoardPinned: null as { reel: number; row: number; tumbleSymbol: TumbleSymbol } | null,
+	/**
 	 * WILD ÉPINGLÉ — entre deux Free Spins, le Wild garde sa case (le Math le
 	 * repose au même endroit, `place_carried_wild`). Pendant la chute des
 	 * rouleaux, le Wild du plateau est masqué et un Wild FIXE est dessiné sur sa
@@ -145,7 +149,7 @@ const boardYRange = (layoutType: keyof typeof BOARD_FRAME, top: number, bottom: 
 	const frameHalf = (BOARD_SIZES.height * BOARD_FRAME[layoutType].overflow * BOARD_FRAME_VISIBLE) / 2;
 	return {
 		// Le texte d'explication défile au-dessus du cadre : sa bande est réservée.
-		min: top + LAYOUT_BANDS[layoutType].top + LAYOUT_BANDS[layoutType].hints + frameHalf + BOARD_EDGE_MARGIN,
+		min: top + LAYOUT_BANDS[layoutType].top + replayTop() + LAYOUT_BANDS[layoutType].hints + frameHalf + BOARD_EDGE_MARGIN,
 		// Le bas du cadre reste au-dessus de la barre de l'UI Stake.
 		max: bottom - gameBarBand() - frameHalf - BOARD_EDGE_MARGIN,
 	};
@@ -158,35 +162,36 @@ const boardYRange = (layoutType: keyof typeof BOARD_FRAME, top: number, bottom: 
  * la barre. On centre donc dans ce qui est réellement visible.
  */
 /**
- * Hauteur de la barre de jeu, convertie dans l'espace de design DU JEU.
+ * Hauteur de la barre GoGold (`gogold-ui`), convertie dans l'espace de design
+ * DU JEU.
  *
  * La barre vit dans l'espace STANDARD de Stake (1080 × 1920 en portrait…),
  * mis à l'échelle de son côté. Ses unités ne valent donc des unités du jeu que
  * dans le rapport des deux échelles — qui change avec le format d'écran dès
- * que les deux espaces n'ont pas exactement les mêmes proportions. Calculé ici
- * plutôt que figé : sur un téléphone court, la barre pèse plus lourd.
+ * que les deux espaces n'ont pas exactement les mêmes proportions. Sa hauteur
+ * suit le kit : elle dépend de la largeur de l'écran (profil tactile, barre
+ * pleine largeur debout), d'où un calcul à chaque layout.
  */
-const gameBarUnit = () =>
-	(GAME_BAR_STANDARD[stateLayoutDerived.layoutType()] * stateLayoutDerived.mainLayoutStandard().scale) /
+const gameBarBand = () =>
+	((isReplay() ? REPLAY_UI_STANDARD : gogoldBarBand(stateLayoutDerived)) *
+		stateLayoutDerived.mainLayoutStandard().scale) /
 	stateLayoutDerived.mainLayout().scale;
 
 /**
- * Réduction de la barre portrait sur un téléphone COURT (iPhone SE, Safari
- * barres affichées) : ce qui reste de hauteur une fois la bande haute, le
- * texte et le cadre logés. On préfère une barre un peu plus petite à un
- * plateau rétréci — le plateau est ce qu'on regarde. 1 ailleurs.
+ * REPLAY — la barre GoGold n'est pas montée : c'est l'UI de replay de Stake
+ * (`UIReplay`), dont les montants s'arrêtent à ~270 unités standard du bas. En
+ * haut, le bandeau DOM du replay (`ReplayPanel`) est réservé : sans cela, en
+ * popout 400 × 225, il couvrait le haut du plateau.
  */
-const gameBarFit = () => {
-	const layoutType = stateLayoutDerived.layoutType();
-	if (layoutType !== 'portrait') return 1;
-	const visible = visibleBounds();
-	const bands = LAYOUT_BANDS[layoutType];
-	const frame = BOARD_SIZES.height * BOARD_FRAME[layoutType].overflow * BOARD_FRAME_VISIBLE;
-	const room = visible.bottom - visible.top - bands.top - bands.hints - frame - 2 * BOARD_EDGE_MARGIN;
-	return _.clamp(room / gameBarUnit(), GAME_BAR.tall.minFit, 1);
+const isReplay = () => stateUi.config.mode === 'replay';
+const REPLAY_UI_STANDARD = 300;
+/** Bas du bandeau `ReplayPanel` en px CSS : même unité `--u` que son CSS (~4 u). */
+const replayTop = () => {
+	if (!isReplay()) return 0;
+	const canvas = stateLayoutDerived.canvasSizes();
+	const u = _.clamp(Math.min(canvas.width * 0.026, canvas.height * 0.036), 8, 15);
+	return (4.2 * u + 4) / stateLayoutDerived.mainLayout().scale;
 };
-
-const gameBarBand = () => gameBarUnit() * gameBarFit();
 
 const visibleBounds = () => {
 	const main = stateLayoutDerived.mainLayout();
@@ -202,7 +207,7 @@ const boardLayout = () => {
 	const visible = visibleBounds();
 
 	const centered =
-		(visible.top + visible.bottom + bands.top + bands.hints - gameBarBand()) * 0.5 + BOARD_DROP[layoutType];
+		(visible.top + visible.bottom + bands.top + replayTop() + bands.hints - gameBarBand()) * 0.5 + BOARD_DROP[layoutType];
 	// Bord haut RÉEL de l'écran : la bande haute (portrait) y est accrochée, et
 	// sur un téléphone haut il dépasse l'espace de design — borner à 0 laissait
 	// un trou au-dessus du plateau.
@@ -236,6 +241,25 @@ const tumbleBoardCombined = () =>
 		...tumbleReelAdding,
 		...(stateGame.tumbleBoardBase[reelIndex] ?? []),
 	]);
+
+/**
+ * Plateau de tumble TEL QUE LE MATH LE RECOMPOSE : comme `tumbleBoardCombined`,
+ * mais le Wild principal GARDE SA LIGNE — les autres symboles de sa colonne le
+ * traversent en gardant leur ordre. Même règle que `keep_wild_in_place` côté
+ * Math (`math/games/0_0_bite_bloom`) : le plateau fixé au `boardSettle` est
+ * exactement celui du Book. L'ordre de DESSIN, lui, reste `tumbleBoardCombined`
+ * (le réordonner ferait passer un symbole d'un composant à l'autre).
+ */
+const tumbleBoardFinal = () => {
+	const pinned = stateGame.tumbleBoardPinned;
+	return tumbleBoardCombined().map((column, reelIndex) => {
+		if (!pinned || pinned.reel !== reelIndex) return column;
+		const index = column.indexOf(pinned.tumbleSymbol);
+		if (index < 0 || index === pinned.row) return column;
+		const rest = column.filter((_, i) => i !== index);
+		return [...rest.slice(0, pinned.row), pinned.tumbleSymbol, ...rest.slice(pinned.row)];
+	});
+};
 
 const { enhanceBoard } = createEnhanceBoard();
 const enhancedBoard = enhanceBoard({ board: stateGame.board });
@@ -271,11 +295,11 @@ const wildCharge = (): number | null => wildCell()?.charge ?? null;
 export const stateGameDerived = {
 	boardLayout,
 	gameBarBand,
-	gameBarFit,
 	wildCharge,
 	/** Case du Wild permanent (ligne PADDÉE), pour l'affichage seulement. */
 	wildCell,
 	boardRaw,
 	tumbleBoardCombined,
+	tumbleBoardFinal,
 	enhancedBoard,
 };

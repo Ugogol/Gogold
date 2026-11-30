@@ -13,8 +13,25 @@
 	 * débordaient de leur zone intérieure selon la longueur du texte.
 	 */
 	type Line = { text: string; size: number };
-	type Props = { x: number; y: number; maxWidth: number; maxHeight: number; lines: Line[]; gap?: number };
+	type Props = {
+		x: number;
+		y: number;
+		maxWidth: number;
+		maxHeight: number;
+		lines: Line[];
+		gap?: number;
+		/** Largeur RÉELLE du bloc à l'écran, après réduction (pour centrer un groupe autour). */
+		onfit?: (width: number) => void;
+	};
 	const props: Props = $props();
+
+	/**
+	 * Dans la police peinte, les capitales sont dessinées 9,8 % de la taille plus
+	 * BAS que le centre de leur ligne (encre 43 → 139 pour une ligne de 160,
+	 * taille 112, relevé dans `BiteBloomVictory.fnt`). Sans correction, tout bloc
+	 * centré sur sa boîte paraît trop bas.
+	 */
+	const INK_OFFSET = 0.098;
 
 	let sizes = $state<{ width: number; height: number }[]>([]);
 	const measured = $derived(props.lines.every((_, i) => (sizes[i]?.height ?? 0) > 0));
@@ -27,6 +44,10 @@
 	const scale = $derived(
 		measured ? Math.min(1, props.maxWidth / Math.max(1, blockWidth), props.maxHeight / Math.max(1, blockHeight)) : 1,
 	);
+	$effect(() => {
+		if (measured) props.onfit?.(blockWidth * scale);
+	});
+
 	/** Centre vertical de chaque ligne dans le bloc (bloc centré sur 0). */
 	const centers = $derived.by(() => {
 		let top = -blockHeight / 2;
@@ -44,7 +65,7 @@
 		<!-- `fill` blanc obligatoire : la couleur est peinte dans la police. -->
 		<BitmapText
 			anchor={0.5}
-			y={centers[i] ?? 0}
+			y={(centers[i] ?? 0) - line.size * INK_OFFSET}
 			text={line.text}
 			style={{ fontFamily: VICTORY_FONT.family, fontSize: line.size, fill: VICTORY_FONT.fill, align: 'center' }}
 			onresize={(size) => {

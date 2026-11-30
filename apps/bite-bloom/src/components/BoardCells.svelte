@@ -1,9 +1,9 @@
 <script lang="ts">
 	import _ from 'lodash';
-	import { Sprite } from 'pixi-svelte';
+	import { Rectangle, Sprite } from 'pixi-svelte';
 
 	import BoardContainer from './BoardContainer.svelte';
-	import { BOARD_DIMENSIONS, CELL_SIZE, zIndexes } from '../game/constants';
+	import { BOARD_DIMENSIONS, BOARD_GROUT, CELL_SIZE, SYMBOL_SIZE, zIndexes } from '../game/constants';
 	import { getSymbolX, getSymbolY } from '../game/utils';
 
 	/**
@@ -25,6 +25,11 @@
 	 * Les dalles sont posées sur les MÊMES centres que les symboles, via
 	 * `getSymbolX` / `getSymbolY`. Aucune coordonnée n'est recopiée : si
 	 * `SYMBOL_SIZE` change, les dalles suivent les symboles sans retouche.
+	 *
+	 * Dalle v8 (`mcell-back-1`, pack des multiplicateurs) : la case classique,
+	 * pierre pleine sans creux ni chiffre. Une case qui gagne un multi reçoit
+	 * par-dessus sa pierre colorée (`MultiplierGrid`). La pose du pack est la
+	 * dalle entière, sans marge : elle fait `CELL_SIZE`.
 	 */
 	const cells = _.flatMap(_.range(BOARD_DIMENSIONS.x), (reel) =>
 		_.range(BOARD_DIMENSIONS.y).map((row) => ({ reel, row })),
@@ -32,9 +37,17 @@
 </script>
 
 <BoardContainer zIndex={zIndexes.boardPlate}>
+	<!-- Joints : sans ce fond, le décor (et ce qui passe derrière le plateau) se voit entre les dalles. -->
+	<Rectangle
+		x={getSymbolX(0) - CELL_SIZE / 2 + BOARD_GROUT.inset}
+		y={getSymbolY(0) - CELL_SIZE / 2 + BOARD_GROUT.inset}
+		width={SYMBOL_SIZE * BOARD_DIMENSIONS.x - BOARD_GROUT.inset * 2}
+		height={SYMBOL_SIZE * BOARD_DIMENSIONS.y - BOARD_GROUT.inset * 2}
+		backgroundColor={BOARD_GROUT.color}
+	/>
 	{#each cells as cell (`${cell.reel}-${cell.row}`)}
 		<Sprite
-			key="cell"
+			key="mcell-back-1"
 			anchor={{ x: 0.5, y: 0.5 }}
 			x={getSymbolX(cell.reel)}
 			y={getSymbolY(cell.row)}

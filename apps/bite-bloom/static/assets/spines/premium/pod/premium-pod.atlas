@@ -1,0 +1,86 @@
+premium-pod.webp
+size: 1024, 1024
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+frame
+  bounds: 5, 5, 256, 256
+  rotate: false
+  index: -1
+upper_jaw_4
+  bounds: 271, 5, 188, 107
+  rotate: false
+  index: -1
+upper_jaw_3
+  bounds: 469, 5, 186, 106
+  rotate: false
+  index: -1
+upper_jaw_0
+  bounds: 666, 5, 184, 100
+  rotate: false
+  index: -1
+upper_jaw_5
+  bounds: 666, 114, 184, 100
+  rotate: false
+  index: -1
+upper_jaw_1
+  bounds: 469, 122, 180, 98
+  rotate: false
+  index: -1
+upper_jaw_2
+  bounds: 271, 122, 186, 90
+  rotate: false
+  index: -1
+leaf_base_1
+  bounds: 659, 224, 197, 66
+  rotate: false
+  index: -1
+leaf_base_0
+  bounds: 271, 230, 198, 64
+  rotate: false
+  index: -1
+leaf_base_5
+  bounds: 5, 271, 198, 64
+  rotate: false
+  index: -1
+leaf_base_2
+  bounds: 478, 300, 199, 62
+  rotate: false
+  index: -1
+mouth_and_lower_jaw_1
+  bounds: 212, 303, 208, 60
+  rotate: false
+  index: -1
+mouth_and_lower_jaw_0
+  bounds: 688, 300, 208, 60
+  rotate: false
+  index: -1
+mouth_and_lower_jaw_3
+  bounds: 688, 370, 208, 60
+  rotate: false
+  index: -1
+mouth_and_lower_jaw_5
+  bounds: 5, 372, 208, 60
+  rotate: false
+  index: -1
+mouth_and_lower_jaw_4
+  bounds: 222, 372, 206, 60
+  rotate: false
+  index: -1
+leaf_base_4
+  bounds: 438, 372, 203, 56
+  rotate: false
+  index: -1
+mouth_and_lower_jaw_2
+  bounds: 438, 438, 190, 60
+  rotate: false
+  index: -1
+leaf_base_3
+  bounds: 638, 439, 186, 60
+  rotate: false
+  index: -1
+sap
+  bounds: 905, 5, 101, 78
+  rotate: false
+  index: -1

@@ -1,0 +1,146 @@
+world-day.webp
+size: 3667, 1423
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+peristaltic_body
+  bounds: 2516, 889, 675, 198
+  rotate: false
+  index: -1
+left_horizontal_teal
+  bounds: 3086, 1359, 110, 60
+  rotate: false
+  index: -1
+watch_head_front
+  bounds: 3216, 596, 177, 292
+  rotate: false
+  index: -1
+watch_head_front_blink
+  bounds: 3397, 596, 177, 292
+  rotate: false
+  index: -1
+lower_left_pink
+  bounds: 3502, 1078, 106, 126
+  rotate: false
+  index: -1
+watch_head_left
+  bounds: 2914, 353, 298, 292
+  rotate: false
+  index: -1
+right_upright_teal_fixed_root
+  bounds: 3612, 654, 39, 69
+  rotate: false
+  index: -1
+watch_crow_body
+  bounds: 2516, 4, 394, 585
+  rotate: false
+  index: -1
+left_hero_pink
+  bounds: 3321, 892, 120, 182
+  rotate: false
+  index: -1
+left_vertical_pink
+  bounds: 3582, 4, 44, 138
+  rotate: false
+  index: -1
+pink_corkscrew_fixed_root
+  bounds: 3612, 288, 51, 100
+  rotate: false
+  index: -1
+crawl_face
+  bounds: 2914, 4, 339, 345
+  rotate: false
+  index: -1
+crawl_eye1
+  bounds: 3195, 892, 122, 192
+  rotate: false
+  index: -1
+landscape
+  bounds: 4, 4, 2508, 1412
+  rotate: false
+  index: -1
+lower_right_pink
+  bounds: 3432, 1338, 69, 64
+  rotate: false
+  index: -1
+left_hero_pink_fixed_root
+  bounds: 3445, 892, 120, 182
+  rotate: false
+  index: -1
+crawl_eye0
+  bounds: 2818, 649, 250, 232
+  rotate: false
+  index: -1
+lower_right_pink_fixed_root
+  bounds: 3505, 1338, 69, 64
+  rotate: false
+  index: -1
+watch_head_right
+  bounds: 3257, 4, 321, 292
+  rotate: false
+  index: -1
+right_upright_teal
+  bounds: 3612, 727, 39, 69
+  rotate: false
+  index: -1
+left_orange_blade
+  bounds: 3228, 1267, 98, 88
+  rotate: false
+  index: -1
+left_horizontal_teal_fixed_root
+  bounds: 3200, 1359, 110, 60
+  rotate: false
+  index: -1
+right_teal_blade_fixed_root
+  bounds: 2940, 1267, 69, 90
+  rotate: false
+  index: -1
+right_orange_blade
+  bounds: 3612, 496, 42, 75
+  rotate: false
+  index: -1
+crawl_exit_leaf
+  bounds: 3086, 1267, 138, 88
+  rotate: false
+  index: -1
+right_teal_blade
+  bounds: 3013, 1267, 69, 90
+  rotate: false
+  index: -1
+cloud_high
+  bounds: 2516, 1091, 982, 172
+  rotate: false
+  index: -1
+pink_corkscrew
+  bounds: 3612, 392, 51, 100
+  rotate: false
+  index: -1
+watch_head_right_blink
+  bounds: 3257, 300, 321, 292
+  rotate: false
+  index: -1
+watch_head_left_blink
+  bounds: 2516, 593, 298, 292
+  rotate: false
+  index: -1
+right_orange_blade_fixed_root
+  bounds: 3612, 575, 42, 75
+  rotate: false
+  index: -1
+lower_left_pink_fixed_root
+  bounds: 3502, 1208, 106, 126
+  rotate: false
+  index: -1
+left_orange_blade_fixed_root
+  bounds: 3330, 1267, 98, 88
+  rotate: false
+  index: -1
+crawl_near_slab
+  bounds: 2516, 1267, 420, 152
+  rotate: false
+  index: -1
+left_vertical_pink_fixed_root
+  bounds: 3582, 146, 44, 138
+  rotate: false
+  index: -1

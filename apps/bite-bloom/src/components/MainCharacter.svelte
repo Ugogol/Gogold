@@ -7,15 +7,18 @@
 		MAIN_CHARACTER,
 		zIndexes,
 	} from '../game/constants';
+	import { Container, Rectangle, SpineProvider } from 'pixi-svelte';
+
 	import { getBackgroundFrame } from '../game/utils';
-	import FrameAnimation from './FrameAnimation.svelte';
+	import VoraxDirector from './VoraxDirector.svelte';
 
 	/**
 	 * Personnage principal, posé dans le décor à droite de la grille.
 	 *
-	 * C'est du décor : il ne lit aucun état de jeu et joue son idle en boucle,
-	 * image par image (`FrameAnimation`, fondu entre images voisines). Les
-	 * réactions du pack (gains, déception) ont été retirées.
+	 * C'est du décor, en Spine (`spines/vorax`) : une respiration permanente, une
+	 * animation de curiosité de temps en temps, et le croc sur certains gains —
+	 * voir `VoraxDirector`. Il ne lit aucun état de jeu ; il réagit seulement à
+	 * l'emitterEvent de connexion, comme n'importe quel élément décoratif.
 	 *
 	 * ── IL VIT DANS L'ESPACE ÉCRAN, PAS DANS `MainContainer` ────────────────────
 	 * Un élément de décor appartient au décor. Monté dans `MainContainer`, il
@@ -29,14 +32,19 @@
 	const context = getContext();
 
 	/**
-	 * Uniquement les layouts couchés. `isStacked()` ne conviendrait pas : il teste
-	 * `almostSquare`, que `layoutType()` a déjà rabattu sur `tablet`, et laisserait
-	 * donc passer la tablette, qui n'a pas de bande utilisable.
+	 * Layouts couchés, à droite de la grille : `isStacked()` ne conviendrait pas,
+	 * il teste `almostSquare`, que `layoutType()` a déjà rabattu sur `tablet`, et
+	 * laisserait donc passer la tablette, qui n'a pas de bande utilisable. Pas
+	 * non plus sur un petit téléphone couché : voir `minLandscapeWidth`.
+	 * Portrait : derrière le plateau, voir `MAIN_CHARACTER.portrait`.
 	 */
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
-	// Desktop seulement : en `landscape` (téléphone couché), l'UI Stake pose sa
-	// colonne de boutons dans cette même bande, en plein sur le personnage.
-	const isLandscapeLayout = $derived(layoutType === 'desktop');
+	const isLandscapeLayout = $derived(
+		layoutType === 'desktop' ||
+			(layoutType === 'landscape' &&
+				context.stateLayoutDerived.canvasSizes().width >= MAIN_CHARACTER.minLandscapeWidth),
+	);
+	const isPortrait = $derived(layoutType === 'portrait');
 
 	const canvasSizes = $derived(context.stateLayoutDerived.canvasSizes());
 	const frame = $derived(
@@ -62,39 +70,55 @@
 
 	/**
 	 * L'échelle du décor, plafonnée par la place réelle — voir `MAIN_CHARACTER`.
-	 * La largeur se déduit du ratio de la plante dans ses images.
+	 * La largeur se déduit du ratio de la plante dans son squelette.
 	 */
+	const box = MAIN_CHARACTER.spine.box;
+
+	/** Haut des cases en pixels d'écran : le ciel libre, en portrait. */
+	const skyHeight = $derived.by(() => {
+		const main = context.stateLayoutDerived.mainLayout();
+		const boardTop = context.stateGameDerived.boardLayout().y - BOARD_SIZES.height * 0.5;
+		return canvasSizes.height * 0.5 + (boardTop - main.height * 0.5) * main.scale;
+	});
+
 	const height = $derived(
-		Math.min(
-			frame.height * MAIN_CHARACTER.heightRatio,
-			(bandWidth * MAIN_CHARACTER.bandFill * MAIN_CHARACTER.height) / MAIN_CHARACTER.width,
-		),
+		isPortrait
+			? skyHeight * MAIN_CHARACTER.portrait.height
+			: Math.min(
+					frame.height * MAIN_CHARACTER.heightRatio,
+					(bandWidth * MAIN_CHARACTER.bandFill * box.height) / box.width,
+				),
 	);
-	const scale = $derived(height / MAIN_CHARACTER.height);
+	const scale = $derived(height / box.height);
 
 	const groundY = $derived(frame.top + frame.height * BACKGROUND_ART.groundRatio);
-	const y = $derived(groundY + height * MAIN_CHARACTER.groundSink);
-	const x = $derived(boardRightOnScreen + bandWidth * 0.5);
+	const y = $derived(
+		isPortrait ? skyHeight + height * MAIN_CHARACTER.portrait.sink : groundY + height * MAIN_CHARACTER.groundSink,
+	);
+	const x = $derived(
+		isPortrait ? canvasSizes.width * MAIN_CHARACTER.portrait.x : boardRightOnScreen + bandWidth * 0.5,
+	);
 
-	/** Clés des images de l'idle, telles que le type d'asset Stake `sprites` les expose. */
-	const frames = Array.from({ length: MAIN_CHARACTER.idle.frames }, (_, i) => `vorax-idle-${String(i).padStart(3, '0')}`);
-	/** Images présentes : appareil sur lequel elles sont chargées (`stateApp.ts`). */
-	const loaded = $derived(Boolean(context.stateApp.loadedAssets?.['vorax-idle-000']));
+	/** Squelette présent : appareil sur lequel il est chargé (`stateApp.ts`). */
+	const loaded = $derived(Boolean(context.stateApp.loadedAssets?.[MAIN_CHARACTER.spine.key]));
 
 	/** Sous le plancher de lisibilité, le décor seul vaut mieux qu'une vignette. */
 	const readable = $derived(height > frame.height * MAIN_CHARACTER.minHeightRatio);
-	const visible = $derived(isLandscapeLayout && readable && loaded);
+	const visible = $derived((isPortrait || (isLandscapeLayout && readable)) && loaded);
 </script>
 
 {#if visible}
-	<FrameAnimation
-		{frames}
-		fps={MAIN_CHARACTER.idle.fps}
-		loop
-		anchor={MAIN_CHARACTER.idle.anchor}
-		{x}
-		{y}
-		{scale}
-		zIndex={zIndexes.mainCharacter}
-	/>
+	<!-- Le pied de la tige (os `root`) est posé sur (x, y) : le squelette est
+	     remonté de `rootY`, en unités du squelette, avant la mise à l'échelle. -->
+	<Container zIndex={zIndexes.mainCharacter}>
+		<!-- Portrait : coupée au ras des cases, la tige se verrait entre elles. -->
+		{#if isPortrait}
+			<Rectangle isMask width={canvasSizes.width} height={skyHeight} />
+		{/if}
+		<Container {x} {y} scale={{ x: isPortrait ? -scale : scale, y: scale }}>
+			<SpineProvider key={MAIN_CHARACTER.spine.key} y={-MAIN_CHARACTER.spine.rootY}>
+				<VoraxDirector />
+			</SpineProvider>
+		</Container>
+	</Container>
 {/if}

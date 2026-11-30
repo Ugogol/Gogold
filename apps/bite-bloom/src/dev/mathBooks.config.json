@@ -6,7 +6,7 @@
 		"Voir apps/bite-bloom/src/game/typesBookEvent.ts.",
 		"math/.../freeze_balancing.py. Ils ne sont ni",
 		"rejoues ni retouches.",
-		"Les books prefixes v5- et buy- proviennent d'un balancing anterieur au Super Wild. Ils restent valides vis-a-vis du contrat et servent les stories ; le prochain gel les remplacera."
+		"Les books prefixes v14-, buy- et math- sont regeneres a chaque gel (freeze_balancing.py) ou par make_books.py."
 	],
 	"board": {
 		"reels": 5,
@@ -82,35 +82,35 @@
 			"label": "Wild Split"
 		},
 		{
-			"name": "v5-zero",
+			"name": "v14-zero",
 			"label": "V5 — Zéro"
 		},
 		{
-			"name": "v5-basegame",
+			"name": "v14-basegame",
 			"label": "V5 — Base Game"
 		},
 		{
-			"name": "v5-freegame-low",
+			"name": "v14-freegame-low",
 			"label": "V5 — Bonus Low"
 		},
 		{
-			"name": "v5-freegame-medium",
+			"name": "v14-freegame-medium",
 			"label": "V5 — Bonus Medium"
 		},
 		{
-			"name": "v5-freegame-medium-long",
+			"name": "v14-freegame-medium-long",
 			"label": "V5 — Bonus Medium Long"
 		},
 		{
-			"name": "v5-freegame-high",
+			"name": "v14-freegame-high",
 			"label": "V5 — Bonus High"
 		},
 		{
-			"name": "v5-freegame-mega",
+			"name": "v14-freegame-mega",
 			"label": "V5 — Bonus Mega"
 		},
 		{
-			"name": "v5-wincap",
+			"name": "v14-wincap",
 			"label": "V5 — Max Win"
 		},
 		{

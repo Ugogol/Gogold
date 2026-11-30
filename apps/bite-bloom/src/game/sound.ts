@@ -30,9 +30,7 @@ export type MusicName =
 	| 'music_bonus'
 	| 'music_bonus_intense';
 
-export type LoopName =
-	| 'reel_loop'
-	| 'win_rollup';
+export type LoopName = 'win_rollup';
 
 export type SoundEffectName =
 	| 'sting_welcome'
@@ -51,7 +49,8 @@ export type SoundEffectName =
 	| 'ui_click_02'
 	| 'ui_click_03'
 	| 'ui_click_04'
-	| 'spin_start'
+	/** Départ des rouleaux : `sfx_btn_spin` du sample Stake `apps/lines`, joué une fois. */
+	| 'reel_spin'
 	| 'reel_stop_1'
 	| 'reel_stop_2'
 	| 'reel_stop_3'
@@ -125,6 +124,25 @@ export const AMBIENCE_NAMES = [] as const;
 export type AmbienceName = (typeof AMBIENCE_NAMES)[number];
 
 export const MUSIC_NAMES = ['music_base', 'music_bonus', 'music_bonus_intense'] as const;
+
+/**
+ * LES PHRASES — stings musicaux joués une fois (1,4 à 7,8 s). Chacun accompagne
+ * UNE étape et passe devant le fond ; aucun ne doit déborder sur la suivante.
+ * En turbo, ou quand le joueur clique pour passer, `sting_bonus_end` (7,8 s)
+ * jouait encore sous `music_base` et `sting_return_base`, et
+ * `sting_bonus_transition` sous les premiers Free Spins : deux musiques à la
+ * fois. Les handlers les coupent à chaque changement d'étape (`soundCutPhrases`).
+ */
+export const PHRASE_NAMES = [
+	'sting_welcome',
+	'sting_anticipation',
+	'sting_bonus_trigger',
+	'sting_bonus_transition',
+	'sting_extra_spins',
+	'sting_super_wild',
+	'sting_bonus_end',
+	'sting_return_base',
+] as const satisfies readonly SoundEffectName[];
 
 const sound = createSound<SoundName>();
 

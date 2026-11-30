@@ -124,16 +124,10 @@
 			"volume": 0.45
 		},
 		{
-			"name": "spin_start",
-			"file": "bite-bloom-site/sfx/spin-start.wav",
+			"name": "reel_spin",
+			"file": "stake-sample/sfx_btn_spin.wav",
 			"loop": false,
-			"volume": 0.55
-		},
-		{
-			"name": "reel_loop",
-			"file": "bite-bloom-site/sfx/reel-loop.wav",
-			"loop": true,
-			"volume": 0.14
+			"volume": 1
 		},
 		{
 			"name": "reel_stop_1",

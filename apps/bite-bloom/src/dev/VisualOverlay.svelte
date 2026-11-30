@@ -55,6 +55,8 @@
 	const layoutType = $derived(context.stateLayoutDerived.layoutType() as LayoutType);
 	const mainLayout = $derived(context.stateLayoutDerived.mainLayout());
 	const bands = $derived(LAYOUT_BANDS[layoutType]);
+	/** Hauteur réelle de la barre GoGold, en unités de design du jeu. */
+	const gameBar = $derived(context.stateGameDerived.gameBarBand());
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 	const mobile = $derived(isMobileLayout(layoutType));
 
@@ -103,7 +105,7 @@
 		visualMetrics.symbolSize = SYMBOL_DISPLAY_SIZE * mainLayout.scale;
 		visualMetrics.gap = CELL_GAP * mainLayout.scale;
 		visualMetrics.logoBand = bands.top * mainLayout.scale;
-		visualMetrics.gameBarBand = bands.gameBar * mainLayout.scale;
+		visualMetrics.gameBarBand = gameBar * mainLayout.scale;
 		visualMetrics.spinSize = (mobileBar?.spin ?? 0) * mainLayout.scale;
 	});
 
@@ -151,9 +153,9 @@
 
 	<Rectangle
 		x={viewport.left}
-		y={viewport.bottom - bands.gameBar}
+		y={viewport.bottom - gameBar}
 		width={viewport.width}
-		height={bands.gameBar}
+		height={gameBar}
 		backgroundColor={GUIDE.band}
 		backgroundAlpha={0.08}
 		borderColor={GUIDE.band}
@@ -207,9 +209,9 @@
 	{:else}
 		<Text
 			x={viewport.left + viewport.width * 0.5}
-			y={viewport.bottom - bands.gameBar + 16}
+			y={viewport.bottom - gameBar + 16}
 			anchor={{ x: 0.5, y: 0 }}
-			text={`ZONE GAME BAR réservée — ${Math.round(bands.gameBar)} u`}
+			text={`ZONE GAME BAR réservée — ${Math.round(gameBar)} u`}
 			style={{ fontFamily: 'monospace', fontSize: 18, fill: GUIDE.band }}
 		/>
 	{/if}

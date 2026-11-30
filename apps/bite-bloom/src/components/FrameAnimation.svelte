@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Sprite } from 'pixi-svelte';
+	import type * as PIXI from 'pixi.js';
+	import { BaseSprite, Container, Sprite } from 'pixi-svelte';
 
 	/**
 	 * Lecture d'une animation IMAGE PAR IMAGE, FLUIDE quel que soit l'écran.
@@ -21,8 +22,8 @@
 	 * navigateur suspend quand l'onglet est caché.
 	 */
 	type Props = {
-		/** Clés d'assets des images, dans l'ordre. */
-		frames: readonly string[];
+		/** Images dans l'ordre : clés d'assets, ou textures chargées à la demande. */
+		frames: readonly (string | PIXI.Texture)[];
 		fps: number;
 		loop: boolean;
 		anchor: { x: number; y: number };
@@ -72,9 +73,17 @@
 	const nextIndex = $derived(props.loop ? (index + 1) % props.frames.length : Math.min(index + 1, props.frames.length - 1));
 </script>
 
+{#snippet image(frame: string | PIXI.Texture, alpha: number)}
+	{#if typeof frame === 'string'}
+		<Sprite key={frame} anchor={props.anchor} {alpha} />
+	{:else}
+		<BaseSprite texture={frame} anchor={props.anchor} {alpha} />
+	{/if}
+{/snippet}
+
 <Container x={props.x} y={props.y} scale={props.scale} zIndex={props.zIndex}>
-	<Sprite key={props.frames[index]} anchor={props.anchor} />
+	{@render image(props.frames[index], 1)}
 	{#if blend > 0.01 && nextIndex !== index}
-		<Sprite key={props.frames[nextIndex]} anchor={props.anchor} alpha={blend} />
+		{@render image(props.frames[nextIndex], blend)}
 	{/if}
 </Container>

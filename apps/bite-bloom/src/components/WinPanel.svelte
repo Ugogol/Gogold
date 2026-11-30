@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { WinLevelAlias } from '../game/winLevelMap';
+	import type { WinLevelAlias, WinLevelKey } from '../game/winLevelMap';
 
 	export type EmitterEventWinPanel = {
 		type: 'winPanelShow';
@@ -7,73 +7,146 @@
 		presentDuration: number;
 		amount: number;
 		alias: WinLevelAlias;
-	};
+		/**
+		 * Fin de Bonus : une fois le montant final atteint, « CLICK TO CONTINUE »
+		 * et attente du joueur ; le panneau reste OUVERT — le rideau le recouvre
+		 * puis il est retiré (`winPanelHide`).
+		 */
+		waitForPress?: boolean;
+		/** Table de seuils du Math pour le rythme du décompte (`WIN_TIER_ENTRY`). */
+		levelKey?: WinLevelKey;
+	}
+	| { type: 'winPanelHide' };
 </script>
 
 <script lang="ts">
 	import { Tween } from 'svelte/motion';
-	import { backOut, quadOut } from 'svelte/easing';
 	import { onDestroy } from 'svelte';
 	import { BitmapText, Container, ParticleEmitter, Sprite } from 'pixi-svelte';
 	import { CanvasSizeRectangle, MainContainer } from 'components-layout';
+	import { OnHotkey } from 'components-shared';
 	import { stateBetDerived } from 'state-shared';
 	import { waitForTimeout } from 'utils-shared/wait';
 	import { fountain } from 'constants-shared/particleConfig';
 	import { LEVEL_PARTICLE_COIN_MAP } from 'constants-shared/particleCoin';
+	import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 
 	import { getContext } from '../game/context';
 	import { formatWinAmount } from '../game/currency';
-	import { VICTORY_FONT, WIN_PANEL, WIN_TRANCE } from '../game/constants';
+	import { FREE_SPIN_BANNER, VICTORY_FONT, WIN_PANEL, WIN_TIER_AUDIO, WIN_TRANCE } from '../game/constants';
 	import { startTrance, stopTrance } from '../game/stateFx.svelte';
+	import { MAX_WIN_MULTIPLIER } from '../game/config';
+	import { evaluateWin, tierPath, WIN_ASPECT, type WinStage, type WinTier } from '../game/winCelebration';
+	import { WIN_TIER_ENTRY } from '../game/winLevelMap';
 
 	/**
-	 * Panneau de GROS GAIN — « BIG WIN », « EPIC WIN », « MAX WIN »…
-	 *
-	 * Le pack livre un panneau VIERGE : le titre et le montant sont du texte
-	 * vivant, composé avec la police peinte. Il n'existe pas d'image « BIG WIN »
-	 * toute faite, et il ne faut donc pas en chercher une.
+	 * Célébration des GROS GAINS — « BIG WIN » jusqu'à « MAX WIN ».
 	 *
 	 * ── TOUT VIENT DU BOOK ──────────────────────────────────────────────────
-	 * Le montant ET le niveau sont des données du Book. `setWin` porte un champ
-	 * `winLevel` que `winLevelMap` traduit en texte et en durée. Le frontend ne
-	 * compare aucun montant à aucun seuil : décider ici qu'un gain est « gros »
-	 * reviendrait à réinventer une règle que le Math possède déjà.
+	 * Le montant ET le palier final sont des données du Book : `setWin` porte un
+	 * `winLevel` que `winLevelMap` traduit en palier et en durée. Rien ici ne
+	 * décide qu'un gain est « gros ».
+	 *
+	 * ── LA MONTÉE ───────────────────────────────────────────────────────────
+	 * La célébration PASSE PAR CHAQUE PALIER jusqu'à celui du Book : un Max Win
+	 * s'ouvre en Big Win, puis devient Super, Mega, Epic et Max. Le décompte est
+	 * découpé aux SEUILS d'entrée des paliers (`WIN_TIER_ENTRY`, recopiés du
+	 * Math — ils ne servent qu'au rythme) : le montant file, FREINE à
+	 * l'approche du seuil, s'y arrête un instant — on croit que c'est fini —,
+	 * puis la couronne rebondit au palier suivant (`winCelebration.ts`) et le
+	 * montant repart. À chaque palier : pose du pack, titre qui s'échange,
+	 * pétales en plus, transe plus forte, bruit d'argent qui s'emballe et
+	 * carillon (`WIN_TIER_AUDIO`) — la musique de la machine est coupée.
+	 *
+	 * Un appui fait passer au palier SUIVANT (montant posé sur son seuil), jamais
+	 * directement au dernier.
 	 *
 	 * ── POURQUOI IL GÈRE SON PROPRE CYCLE ───────────────────────────────────
-	 * Le handler l'ATTEND. Si ce composant résolvait immédiatement, le panneau
-	 * s'afficherait et la suite du book se jouerait derrière lui. Il tient donc
-	 * l'écran pendant `presentDuration` avant de rendre la main, décompte
-	 * compris.
+	 * Le handler l'ATTEND. Il tient l'écran pendant `presentDuration`, décompte
+	 * compris, puis joue sa sortie avant de rendre la main.
 	 */
 	const context = getContext();
 
-	let title = $state<string | null>(null);
-	let amount = $state(0);
-	let alias = $state<WinLevelAlias>('big');
+	let open = $state(false);
+	/** Paliers déjà atteints dans cette célébration (un émetteur de pétales chacun). */
+	let reached = $state<WinTier[]>([]);
+
+	/** Étape en cours de la mise en scène : entrée, montée ou sortie. */
+	let stage = $state<Omit<WinStage, 'p'> & { start: number; duration: number }>({
+		kind: 'enter',
+		from: 'big',
+		to: 'big',
+		start: 0,
+		duration: 1,
+	});
+	const setStage = (kind: WinStage['kind'], from: WinTier, to: WinTier, duration: number) => {
+		stage = { kind, from, to, start: performance.now(), duration };
+	};
+
+	/** Transe dorée (`WIN_TRANCE`) : 0 big, 1 super et mega, 2 epic, 3 max. */
+	const TRANCE: Record<WinTier, number> = { big: 0, super: 1, mega: 1, epic: 2, max: 3 };
 
 	/**
-	 * Palier de mise en scène : 0 big, 1 super et mega, 2 epic, 3 max. Il règle
-	 * la transe (`WIN_TRANCE`) et les particules.
+	 * Un palier est atteint : son carillon, sa transe, ses pétales. Les sons
+	 * partent d'ici parce que c'est ce composant qui tient le temps de la
+	 * montée, comme `ChargeMeter` pour ses éclosions. La musique de la machine,
+	 * elle, reste coupée pendant tout le panneau (`AUDIO_MIX.levels.win`).
 	 */
-	const TIER: Partial<Record<WinLevelAlias, number>> = { big: 0, super: 1, mega: 1, epic: 2, max: 3 };
-	const tier = $derived(TIER[alias] ?? 0);
+	const reachTier = (tier: WinTier, chime: boolean) => {
+		const audio = WIN_TIER_AUDIO[tier];
+		if (chime && audio.chime) context.eventEmitter.broadcast({ type: 'soundOnce', name: audio.chime });
+		startTrance({ kind: 'win', ...WIN_TRANCE[TRANCE[tier]] });
+		if (!reached.includes(tier)) reached = [...reached, tier];
+	};
+	/** Roulement du décompte (`win_rollup`) à la vitesse du palier : il s'emballe. */
+	const startRollup = (tier: WinTier) => {
+		context.eventEmitter.broadcast({ type: 'soundLoop', name: 'win_rollup' });
+		context.eventEmitter.broadcast({ type: 'soundRate', name: 'win_rollup', rate: WIN_TIER_AUDIO[tier].rollupRate });
+	};
+	const stopRollup = () => context.eventEmitter.broadcast({ type: 'soundStop', name: 'win_rollup' });
 
+	/** Montant affiché, en unités de Book. */
+	const shown = new Tween(0);
 	/**
-	 * LE MONTANT MONTE — lentement. Le décompte occupe les trois quarts de la
-	 * présentation, elle-même calée sur la phrase musicale du palier : un Mega
-	 * Win monte pendant six secondes, un Max Win pendant plus de huit. Une
-	 * montée en une seconde affichait le montant final avant que le joueur ait
-	 * pu le voir grandir.
-	 *
-	 * La courbe ralentit sur la fin (`quadOut`) : les derniers chiffres défilent
-	 * assez lentement pour être lus.
+	 * Élan, vitesse constante, puis freinage à l'approche du seuil
+	 * (`WIN_PANEL.climb.count`). La vitesse est continue d'une phase à l'autre :
+	 * aucun à-coup dans le défilement.
 	 */
-	const shown = new Tween(0, { easing: quadOut });
+	const approach = (t: number) => {
+		const { launch: a, brake: b, brakePower: p } = WIN_PANEL.climb.count;
+		const speed = 1 / (a / 2 + (b - a) + (1 - b) / p);
+		if (t < a) return (speed * t * t) / (2 * a);
+		if (t < b) return speed * (a / 2 + t - a);
+		const u = (t - b) / (1 - b);
+		return Math.min(1, speed * (a / 2 + b - a + ((1 - b) / p) * (1 - (1 - u) ** p)));
+	};
 	let counting = $state(false);
-	/** Rebond du montant quand il atteint sa valeur finale. */
 
-	/** Interrompre le décompte : un appui sur l'écran, comme dans tout jeu Stake. */
-	let skip: (() => void) | null = null;
+	/** Appui : passe au palier suivant pendant le décompte. */
+	let onPress: (() => void) | null = null;
+	const nextPress = () => new Promise<'press'>((resolve) => (onPress = () => resolve('press')));
+	/** Fin de Bonus : attente du joueur une fois le montant final affiché. */
+	let waiting = $state(false);
+	let resolvePress = () => {};
+	const press = () => {
+		if (onPress) {
+			const resolve = onPress;
+			onPress = null;
+			resolve();
+		} else if (waiting) resolvePress();
+	};
+
+	const close = () => {
+		stopRollup();
+		stopTrance('win');
+		onPress = null;
+		open = false;
+		reached = [];
+	};
+
+	/** Seuil d'entrée d'un palier, en unités de Book (`WIN_TIER_ENTRY`, plafond pour le Max). */
+	const entryOf = (tier: WinTier, key: WinLevelKey) =>
+		(tier === 'max' ? MAX_WIN_MULTIPLIER : tier === 'big' ? 0 : WIN_TIER_ENTRY[key][tier]) * BOOK_AMOUNT_MULTIPLIER;
 
 	context.eventEmitter.subscribeOnMount({
 		winPanelShow: async (event: {
@@ -81,149 +154,105 @@
 			presentDuration: number;
 			amount: number;
 			alias: WinLevelAlias;
+			waitForPress?: boolean;
+			levelKey?: WinLevelKey;
 		}) => {
-			title = event.text;
-			amount = event.amount;
-			alias = event.alias;
+			const path = tierPath(event.alias);
+			const final = path[path.length - 1];
+			// Fin de chaque tranche du décompte : seuil du palier suivant, puis le gain.
+			const ends = path.map((_, i) =>
+				i === path.length - 1
+					? event.amount
+					: Math.min(event.amount, entryOf(path[i + 1], event.levelKey ?? 'standard')),
+			);
+			reached = [];
+			open = true;
 			counting = true;
-
-			/*
-			 * LA TRANSE — un vignettage doré qui bat en rythme, plus intense à chaque
-			 * palier. AUCUN tremblement, ni du plateau ni du panneau (retirés à la
-			 * demande).
-			 */
-			const eventTier = TIER[event.alias] ?? 0;
-			startTrance({ kind: 'win', ...WIN_TRANCE[eventTier] });
 			shown.set(0, { duration: 0 });
 
 			// Le Max Win garde sa pleine durée même en turbo : il est rare, il
 			// conclut le pari, et c'est LE moment que le joueur doit savourer.
 			const pace = event.alias === 'max' ? 1 : stateBetDerived.timeScale();
+			const { enterMs, upgradeMs, maxUpgradeMs, exitMs } = WIN_PANEL.motion;
+			const pauseMs = WIN_PANEL.climb.pauseMs / pace;
+			const resumeMs = WIN_PANEL.climb.resumeMs / pace;
 			const countDuration = (event.presentDuration * WIN_PANEL.countUpShare) / pace;
+			// Une tranche VIDE (Max Win : le seuil du Max est le plafond, donc le
+			// gain lui-même) ne prend pas de temps ; les autres se partagent le décompte.
+			const counted = ends.filter((end, i) => end > (i === 0 ? 0 : ends[i - 1])).length;
+			const sliceMs = Math.max(
+				WIN_PANEL.climb.minSliceMs / pace,
+				(countDuration - (path.length - 1) * (pauseMs + resumeMs)) / Math.max(1, counted),
+			);
 
-			/*
-			 * Roulement du décompte — la boucle composée `win_rollup` (carillon en
-			 * notes rapides) tourne tant que le montant défile, puis s'arrête net ;
-			 * le `win_end` final est joué par le handler. Purement décoratif.
-			 */
-			context.eventEmitter.broadcast({ type: 'soundLoop', name: 'win_rollup' });
+			setStage('enter', 'big', 'big', enterMs / pace);
+			reachTier('big', false);
 
-			const skipped = new Promise<'skip'>((resolve) => (skip = () => resolve('skip')));
-			const outcome = await Promise.race([
-				shown.set(amount, { duration: countDuration }).then(() => 'done' as const),
-				skipped,
-			]);
-			context.eventEmitter.broadcast({ type: 'soundStop', name: 'win_rollup' });
-			if (outcome === 'skip') shown.set(amount, { duration: 0 });
+			let pressedLast = false;
+			for (let i = 0; i < path.length; i++) {
+				const empty = ends[i] <= (i === 0 ? 0 : ends[i - 1]);
+				if (!empty) startRollup(path[i]);
+				const outcome = empty
+					? ('done' as const)
+					: await Promise.race([
+							shown.set(ends[i], { duration: sliceMs, easing: approach }).then(() => 'done' as const),
+							nextPress(),
+						]);
+				onPress = null;
+				if (!open) return;
+				if (outcome === 'press') shown.set(ends[i], { duration: 0 });
+				stopRollup();
+				if (i === path.length - 1) {
+					pressedLast = outcome === 'press';
+					break;
+				}
+				// Arrêt sur le seuil : on croit que c'est fini… sauf appui.
+				if (outcome !== 'press') await Promise.race([waitForTimeout(pauseMs), nextPress()]);
+				onPress = null;
+				if (!open) return;
+				setStage('upgrade', path[i], path[i + 1], (path[i + 1] === 'max' ? maxUpgradeMs : upgradeMs) / pace);
+				reachTier(path[i + 1], true);
+				// Le montant repart pendant que la couronne retombe de son rebond.
+				await Promise.race([waitForTimeout(resumeMs), nextPress()]);
+				onPress = null;
+				if (!open) return;
+			}
 			counting = false;
-			skip = null;
+			// Total atteint : le bruit d'argent CONTINUE, à la vitesse du palier
+			// final, jusqu'à la fermeture du panneau (`close`) — une musique qui
+			// s'arrête net sur le montant final sonnait faux.
+			startRollup(final);
 
-			// Après un saut, le montant reste lisible un court instant ; sinon le
-			// panneau tient jusqu'au bout de sa phrase musicale.
-			const hold =
-				outcome === 'skip'
-					? WIN_PANEL.holdAfterSkipMs
-					: (event.presentDuration - event.presentDuration * WIN_PANEL.countUpShare) / pace;
+			if (event.waitForPress) {
+				// Fin de Bonus : le joueur valide son gain ; le rideau viendra dessus.
+				waiting = true;
+				await new Promise<void>((resolve) => (resolvePress = resolve));
+				waiting = false;
+				return;
+			}
+			const hold = pressedLast
+				? WIN_PANEL.holdAfterSkipMs
+				: (event.presentDuration - event.presentDuration * WIN_PANEL.countUpShare) / pace;
 			await waitForTimeout(hold);
-			stopTrance('win');
-			title = null;
+			if (!open) return;
+			setStage('exit', final, final, exitMs / pace);
+			await waitForTimeout(exitMs / pace);
+			close();
 		},
-		/** Un nouveau tour efface un panneau qui traînerait. */
+		winPanelHide: close,
+		/** Un nouveau tour efface une célébration qui traînerait. */
 		boardHide: () => {
-			context.eventEmitter.broadcast({ type: 'soundStop', name: 'win_rollup' });
-			if (title) stopTrance('win');
-			title = null;
+			if (open) close();
 		},
 	});
 
-	/**
-	 * Montant dans la MONNAIE du joueur — formatage du SDK, voir `currency.ts`.
-	 * Il rétrécit pour tenir dans le panneau : un Max Win à sept chiffres
-	 * déborderait à la taille nominale.
-	 */
-	const formatted = $derived(formatWinAmount(Math.round(shown.current)));
-	const amountSize = $derived(
-		Math.min(WIN_PANEL.amountSize, (WIN_PANEL.width * WIN_PANEL.amountFit) / (formatted.length * 0.58)),
-	);
-
-	/**
-	 * PÉTALES — l'émetteur de particules du SDK (`ParticleEmitter`), avec la
-	 * fontaine de `constants-shared` et sa puissance par palier
-	 * (`LEVEL_PARTICLE_COIN_MAP`), comme les pièces d'`apps/lines`. Seule la
-	 * texture change : nos pétales et pollen, à leur échelle.
-	 */
-	const SDK_ALIAS: Partial<Record<WinLevelAlias, keyof typeof LEVEL_PARTICLE_COIN_MAP>> = {
-		big: 'big',
-		super: 'superwin',
-		mega: 'mega',
-		epic: 'epic',
-		max: 'max',
-	};
-	const fountainConfig = $derived({
-		...fountain,
-		...(LEVEL_PARTICLE_COIN_MAP[SDK_ALIAS[alias] ?? 'big'] ?? {}),
-		scale: { start: 0.55, end: 0.75, minimumScaleMultiplier: 0.6 },
-		maxParticles: 160 + 60 * tier,
-	});
-
-	/** Couronne de pétales autour du panneau, à partir de l'Epic. */
-	const ringConfig = $derived({
-		alpha: { start: 1, end: 0 },
-		scale: { start: 0.45, end: 0.85, minimumScaleMultiplier: 0.5 },
-		color: { start: '#ffffff', end: '#ffe6b0' },
-		speed: { start: 70, end: 20, minimumSpeedMultiplier: 0.5 },
-		acceleration: { x: 0, y: 0 },
-		maxSpeed: 0,
-		startRotation: { min: 0, max: 360 },
-		noRotation: false,
-		rotationSpeed: { min: -120, max: 120 },
-		lifetime: { min: 1.6, max: 2.8 },
-		blendMode: 'normal',
-		frequency: tier >= 3 ? 0.012 : 0.022,
-		emitterLifetime: -1,
-		maxParticles: 220,
-		pos: { x: 0, y: 0 },
-		addAtBack: false,
-		spawnType: 'ring',
-		spawnCircle: { x: 0, y: 0, r: WIN_PANEL.width * 0.62, minR: WIN_PANEL.width * 0.5 },
-	});
-
-	/**
-	 * AU CENTRE DE L'ÉCRAN — de la zone de jeu plus exactement, au-dessus de la
-	 * barre de l'UI Stake, pour que le panneau ne passe jamais sous les boutons.
-	 */
-	const main = $derived(context.stateLayoutDerived.mainLayout());
-	const center = $derived({
-		x: main.width * 0.5,
-		y: (main.height - context.stateGameDerived.gameBarBand()) * 0.5,
-	});
-
-	/**
-	 * ENTRÉE, MAINTIEN, SORTIE — courbe reprise de `uiMotion` du pack.
-	 *
-	 * Le panneau monte en place sur `enterMs` avec un amorti cubique, puis
-	 * respire indéfiniment sur `loopMs` : une oscillation lente en hauteur et une
-	 * rotation de quelques millièmes de radian. L'amplitude est minuscule et
-	 * c'est voulu — ce qui doit attirer l'œil, c'est le montant qui défile, pas
-	 * le panneau qui s'agite.
-	 *
-	 * Le temps est compté par un `requestAnimationFrame` local plutôt que par le
-	 * ticker Pixi : ce composant n'a pas accès à l'application, et le `Ticker`
-	 * partagé appartient au SDK.
-	 */
-	let elapsed = $state(0);
+	/** Horloge des poses, seulement pendant la célébration. */
+	let now = $state(performance.now());
 	let frame: number | undefined;
-
 	$effect(() => {
-		if (!title) {
-			if (frame) cancelAnimationFrame(frame);
-			frame = undefined;
-			elapsed = 0;
-			return;
-		}
-		const start = performance.now();
-		const step = (now: number) => {
-			elapsed = now - start;
+		if (!open) return;
+		const step = (time: number) => {
+			now = time;
 			frame = requestAnimationFrame(step);
 		};
 		frame = requestAnimationFrame(step);
@@ -232,88 +261,160 @@
 			frame = undefined;
 		};
 	});
-
 	onDestroy(() => {
 		if (frame) cancelAnimationFrame(frame);
 	});
 
-	const motion = $derived.by(() => {
-		const { enterMs, loopMs } = WIN_PANEL.motion;
-		const u = Math.max(0, Math.min(1, elapsed / enterMs));
-		const ease = 1 - Math.pow(1 - u, 3);
-		const t = (Math.max(0, elapsed - enterMs) / loopMs) * 2 * Math.PI;
-		return {
-			alpha: Math.min(1, u * 2),
-			scale: 0.88 + 0.12 * ease + 0.02 * Math.sin(Math.PI * u) ** 2,
-			y: 18 * (1 - ease) + 2 * (1 - Math.cos(t)),
-			rotation: 0.003 * Math.sin(t),
-		};
+	const pose = $derived(
+		evaluateWin(
+			{ ...stage, p: stage.duration > 0 ? Math.max(0, Math.min(1, (now - stage.start) / stage.duration)) : 1 },
+			now / 1000,
+		),
+	);
+
+	/**
+	 * Montant dans la MONNAIE du joueur — formatage du SDK, voir `currency.ts`.
+	 * Il rétrécit pour tenir dans la largeur prévue par le pack.
+	 */
+	const formatted = $derived(formatWinAmount(Math.round(shown.current)));
+	const amountSize = $derived(Math.min(pose.amountSize, pose.amountMaxWidth / (formatted.length * 0.58)));
+
+	/**
+	 * Le plan logique du pack (1920 × 1080) tient dans la zone de jeu, au-dessus
+	 * de la barre de l'UI ; la composition est centrée à 54 % de sa hauteur,
+	 * comme dans le pack.
+	 */
+	const main = $derived(context.stateLayoutDerived.mainLayout());
+	const playHeight = $derived(main.height - context.stateGameDerived.gameBarBand());
+	const logicalWidth = $derived(
+		context.stateLayoutDerived.layoutType() === 'portrait' ? WIN_PANEL.portraitWidth : WIN_PANEL.logical.width,
+	);
+	const scale = $derived(
+		Math.min(main.width / logicalWidth, playHeight / WIN_PANEL.logical.height) * WIN_PANEL.fit,
+	);
+	const center = $derived({
+		x: main.width * 0.5,
+		y: playHeight * 0.5 + WIN_PANEL.logical.height * 0.04 * scale,
+	});
+
+	/**
+	 * PÉTALES — l'émetteur du SDK avec la fontaine de `constants-shared` et sa
+	 * puissance par palier (`LEVEL_PARTICLE_COIN_MAP`), comme les pièces
+	 * d'`apps/lines`. UN émetteur de plus à chaque palier atteint : la pluie
+	 * s'épaissit pendant la montée, sans couper les pétales déjà en vol.
+	 */
+	const SDK_ALIAS: Record<WinTier, keyof typeof LEVEL_PARTICLE_COIN_MAP> = {
+		big: 'big',
+		super: 'superwin',
+		mega: 'mega',
+		epic: 'epic',
+		max: 'max',
+	};
+	const PETALS: Record<WinTier, number> = { big: 90, super: 100, mega: 120, epic: 140, max: 180 };
+	const fountainFor = (tier: WinTier) => ({
+		...fountain,
+		...(LEVEL_PARTICLE_COIN_MAP[SDK_ALIAS[tier]] ?? {}),
+		scale: { start: 0.55, end: 0.75, minimumScaleMultiplier: 0.6 },
+		maxParticles: PETALS[tier],
 	});
 </script>
 
-{#if title}
+{#if open}
 	<!--
-		UN SEUL calque racine, au zIndex du panneau : voile et panneau y sont
-		frères, voile DESSOUS. Posés séparément à la racine, le voile (zIndex 29)
-		passait devant le `MainContainer` du panneau (zIndex 0) et l'assombrissait.
+		UN SEUL calque racine, au zIndex du panneau : voile et célébration y sont
+		frères, voile DESSOUS.
 	-->
 	<Container zIndex={WIN_PANEL.zIndex}>
 		<!-- Voile : le gain est seul à l'écran. Un appui interrompt le décompte. -->
 		<CanvasSizeRectangle
 			backgroundColor={WIN_PANEL.veilColor}
-			backgroundAlpha={WIN_PANEL.veilAlpha * motion.alpha}
+			backgroundAlpha={pose.veil * pose.overlayAlpha}
 			eventMode="static"
-			cursor={counting ? 'pointer' : 'default'}
-			onpointerup={() => skip?.()}
+			cursor={counting || waiting ? 'pointer' : 'default'}
+			onpointerup={press}
 		/>
 		<MainContainer>
-			<Container x={center.x} y={center.y + WIN_PANEL.width * 0.12}>
-				<ParticleEmitter key="petals" config={fountainConfig} emit={true} />
+			<Container x={center.x} y={center.y + 100 * scale}>
+				{#each reached as tier (tier)}
+					<ParticleEmitter key="petals" config={fountainFor(tier)} emit={true} />
+				{/each}
 			</Container>
-			{#if tier >= 2}
-				<Container x={center.x} y={center.y}>
-					<ParticleEmitter key="petals" config={ringConfig} emit={true} />
+			<Container x={center.x} y={center.y} scale={scale} alpha={pose.overlayAlpha}>
+				<!-- Couronne, ailes, floraison et titres : ils rebondissent ensemble à chaque montée. -->
+				<Container x={pose.shake} scale={pose.scale}>
+					{#if pose.bloomAlpha > 0.01}
+						<Sprite
+							key="win-bloom"
+							anchor={{ x: 0.5, y: 0.84 }}
+							y={pose.bloomY}
+							width={pose.bloomWidth}
+							height={pose.bloomWidth * WIN_ASPECT.bloom}
+							alpha={pose.bloomAlpha}
+						/>
+					{/if}
+					{#if pose.wingAlpha > 0.01}
+						<Sprite
+							key="win-wing-left"
+							anchor={{ x: 0.88, y: 0.82 }}
+							x={-pose.wingX}
+							y={pose.wingY}
+							width={pose.wingSize}
+							height={pose.wingSize * WIN_ASPECT.wing}
+							rotation={-pose.wingAngle - pose.sway}
+							alpha={pose.wingAlpha}
+						/>
+						<Sprite
+							key="win-wing-right"
+							anchor={{ x: 0.12, y: 0.82 }}
+							x={pose.wingX}
+							y={pose.wingY}
+							width={pose.wingSize}
+							height={pose.wingSize * WIN_ASPECT.wing}
+							rotation={pose.wingAngle + pose.sway}
+							alpha={pose.wingAlpha}
+						/>
+					{/if}
+					<Sprite key="win-core" anchor={0.5} width={pose.coreWidth} height={pose.coreHeight} />
+					{#each [pose.titleOld, pose.titleNew] as title, i (i)}
+						{#if title.alpha > 0.01}
+							<Sprite
+								key={`win-title-${title.tier}`}
+								anchor={0.5}
+								y={title.y}
+								width={title.width}
+								height={title.width * WIN_ASPECT.title[title.tier]}
+								alpha={title.alpha}
+							/>
+						{/if}
+					{/each}
 				</Container>
-			{/if}
-			<Container
-				x={center.x}
-				y={center.y + motion.y}
-				alpha={motion.alpha}
-				scale={{ x: motion.scale, y: motion.scale }}
-				rotation={motion.rotation}
-			>
-			<Sprite
-				key="win-panel-blank"
-				anchor={{ x: 0.5, y: 0.5 }}
-				width={WIN_PANEL.width}
-				height={(WIN_PANEL.width * WIN_PANEL.artHeight) / WIN_PANEL.artWidth}
-			/>
-
-			<!--
-				`fill` BLANC obligatoire : les couleurs et l'ombre sont peintes dans la
-				texture de la police, et Pixi teinte le glyphe par cette valeur.
-			-->
-			<BitmapText
-				anchor={{ x: 0.5, y: 0.5 }}
-				y={WIN_PANEL.titleOffsetY}
-				text={title}
-				style={{
-					fontFamily: VICTORY_FONT.family,
-					fontSize: WIN_PANEL.titleSize,
-					fill: VICTORY_FONT.fill,
-				}}
-			/>
-			<BitmapText
-				anchor={{ x: 0.5, y: 0.5 }}
-				y={WIN_PANEL.amountOffsetY}
-				text={formatted}
-				style={{
-					fontFamily: VICTORY_FONT.family,
-					fontSize: amountSize,
-					fill: VICTORY_FONT.fill,
-				}}
-			/>
+				<!--
+					Montant hors de la couronne : il reste centré pendant le rebond.
+					`fill` BLANC obligatoire : les couleurs et l'ombre sont peintes dans
+					la texture de la police, et Pixi teinte le glyphe par cette valeur.
+				-->
+				<BitmapText
+					anchor={{ x: 0.5, y: 0.5 }}
+					y={pose.amountY}
+					scale={pose.amountScale}
+					text={formatted}
+					style={{ fontFamily: VICTORY_FONT.family, fontSize: amountSize, fill: VICTORY_FONT.fill }}
+				/>
+				{#if waiting}
+					<!-- Invite du bandeau, sous la couronne ; elle bat doucement. -->
+					<BitmapText
+						anchor={{ x: 0.5, y: 0.5 }}
+						y={pose.coreHeight / 2 + WIN_PANEL.promptGap}
+						text={FREE_SPIN_BANNER.pressPrompt}
+						alpha={0.7 + 0.3 * Math.sin(now / 260)}
+						style={{ fontFamily: VICTORY_FONT.family, fontSize: WIN_PANEL.promptSize, fill: VICTORY_FONT.fill }}
+					/>
+				{/if}
 			</Container>
 		</MainContainer>
 	</Container>
+{/if}
+
+{#if waiting}
+	<OnHotkey hotkey="Space" onpress={press} />
 {/if}

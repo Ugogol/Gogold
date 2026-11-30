@@ -62,7 +62,7 @@ export type DebugScenario = {
 	id: string;
 	label: string;
 	/** Mode de mise du book : `base` (spin payé) ou `bonus` (Bonus Buy). */
-	mode: 'base' | 'bonus' | 'super_bonus';
+	mode: 'base' | 'bonus' | 'super_bonus' | 'wild_spins' | 'spin_x32';
 	load: () => Promise<{ events: BookEvent[]; payoutMultiplier: number }>;
 };
 
@@ -78,4 +78,6 @@ export type RealBook = { id: number; events: BookEvent[]; payoutMultiplier: numb
 
 export const loadBasePool = realPools.base as () => Promise<RealBook[]>;
 export const loadBuyPool = realPools.buy as () => Promise<RealBook[]>;
+export const loadX32Pool = realPools.x32 as () => Promise<RealBook[]>;
+export const loadWildSpinsPool = realPools['wild-spins'] as () => Promise<RealBook[]>;
 export const loadSuperBuyPool = realPools.superbuy as () => Promise<RealBook[]>;

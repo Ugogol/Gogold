@@ -2,6 +2,7 @@
 	import { type Snippet, type Component } from 'svelte';
 	import { GlobalStyle } from 'components-ui-html';
 	import { Authenticate, LoadI18n } from 'components-shared';
+	import { GoGoldIntro } from 'gogold-ui';
 
 	import Game from '../components/Game.svelte';
 	import { setContext } from '../game/context';
@@ -25,6 +26,9 @@
 	 * propre écran de chargement (`LoadingScreen`) le remplace.
 	 *
 	 * Le second loader du sample, `<LoaderExample>`, n'est pas repris non plus.
+	 *
+	 * <GoGoldIntro> (vidéo du studio) passe AVANT, par-dessus : monté hors
+	 * d'`Authenticate`, il joue pendant l'authentification et le chargement.
 	 */
 	type Props = { children: Snippet };
 
@@ -75,6 +79,8 @@
 		</Authenticate>
 	{/if}
 </GlobalStyle>
+
+<GoGoldIntro />
 
 {@render props.children()}
 

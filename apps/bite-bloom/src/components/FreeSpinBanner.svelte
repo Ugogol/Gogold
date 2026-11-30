@@ -46,6 +46,7 @@
 	import { getContext } from '../game/context';
 	import { formatWinAmount } from '../game/currency';
 	import { FREE_SPIN_BANNER, TRANSITION_DURATION, VICTORY_FONT } from '../game/constants';
+	import { powerPace, waitPowerSkip } from '../game/statePower.svelte';
 
 	/**
 	 * Bandeau d'annonce — entrée en Bonus, tours supplémentaires, total, pouvoirs.
@@ -136,7 +137,7 @@
 				// multiplicateurs est CONSERVÉE d'un tour à l'autre. Super Bonus : elle
 				// est en plus DOUBLÉE à l'entrée (un x16 devient x32, une case vide x2).
 				emitterEvent.superBonus
-					? 'SUPER BONUS: ALL MULTIPLIERS DOUBLED\nAND KEPT FOR THE WHOLE BONUS'
+					? 'THE SUPER BONUS DOUBLES ALL MULTIPLIERS\nAND KEEPS THEM FOR THE WHOLE BONUS'
 					: 'CELL MULTIPLIERS STAY\nFOR THE WHOLE BONUS',
 				null,
 				emitterEvent.waitForPress,
@@ -149,13 +150,16 @@
 		freeSpinOutroCountUp: async (emitterEvent) =>
 			await announce('BONUS COMPLETE', `TOTAL ${formatWinAmount(emitterEvent.amount)}`, null, true),
 		featureAnnounce: async (emitterEvent) => {
-			await announce(
-				emitterEvent.title,
-				emitterEvent.subtitle,
-				emitterEvent.art ?? null,
-				false,
-				FREE_SPIN_BANNER.featureHoldDuration,
-			);
+			// Un clic (`PowerSkip`) ferme l'annonce sans attendre la fin du maintien.
+			const shown = announce(emitterEvent.title, emitterEvent.subtitle, emitterEvent.art ?? null, true);
+			prompt = '';
+			await Promise.race([
+				shown,
+				hold.set(1, { duration: FREE_SPIN_BANNER.featureHoldDuration / powerPace() }),
+				waitPowerSkip(),
+			]);
+			resolvePress();
+			waiting = false;
 			show = false;
 		},
 	});
@@ -219,6 +223,28 @@
 	 * surgissement de l'illustration : elle part petite et penchée, dépasse sa
 	 * taille, puis se balance doucement tant que le bandeau est là.
 	 */
+	/**
+	 * VIE DU PERSONNAGE — voir `FREE_SPIN_BANNER.artLife`. Une fois sorti, il
+	 * sautille en cloche, penche d'un côté puis de l'autre à chaque saut et
+	 * s'écrase à la retombée. `a` : avancement du surgissement (0..1).
+	 */
+	const artLife = (elapsed: number, a: number) => {
+		const life = FREE_SPIN_BANNER.artLife;
+		const live = Math.max(0, elapsed - 120 - FREE_SPIN_BANNER.artPopMs);
+		const ramp = Math.min(1, live / 240);
+		const n = Math.floor(live / life.hopMs);
+		const u = (live % life.hopMs) / life.hopMs;
+		const side = n % 2 ? 1 : -1;
+		const bell = Math.sin(Math.PI * u);
+		const impact = Math.exp(-u * 9);
+		return {
+			artRotation: -0.35 * (1 - a) + ramp * side * life.tilt * bell,
+			artY: -ramp * life.hop * k * bell,
+			artSx: 1 + ramp * life.squash * (impact - 0.5 * bell),
+			artSy: 1 - ramp * life.squash * (impact - 0.5 * bell),
+		};
+	};
+
 	const motion = $derived.by(() => {
 		const elapsed = Math.max(0, now - shownAt);
 		const u = Math.min(1, elapsed / FREE_SPIN_BANNER.enterMs);
@@ -237,7 +263,7 @@
 			panelY: 18 * (1 - ease) + idle.float * wave(idle.floatMs, 1.3),
 			panelRotation: idle.sway * wave(idle.swayMs, 0.6),
 			artScale: a === 0 ? 0 : 0.4 + 0.6 * back,
-			artRotation: -0.35 * (1 - a) + 0.05 * Math.sin((elapsed / 900) * Math.PI),
+			...artLife(elapsed, a),
 		};
 	});
 
@@ -325,13 +351,14 @@
 				/>
 			{/if}
 			{#if art}
+				<!-- Illustration fixe du pouvoir, à côté de son texte. -->
 				<Sprite
 					key={art}
 					anchor={{ x: 0.5, y: 0.75 }}
 					x={artX}
-					y={panelHeight * 0.32}
-					width={artSize * motion.artScale}
-					height={artSize * motion.artScale}
+					y={panelHeight * 0.32 + motion.artY}
+					width={artSize * motion.artScale * motion.artSx}
+					height={artSize * motion.artScale * motion.artSy}
 					rotation={motion.artRotation}
 				/>
 			{/if}

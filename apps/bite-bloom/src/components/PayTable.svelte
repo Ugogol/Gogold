@@ -3,7 +3,7 @@
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import { word } from '../game/wording';
 
-	import GameInfoCard from './GameInfoCard.svelte';
+	import { GoGoldInfoCard } from 'gogold-ui';
 	import config, { GAME_RULES } from '../game/config';
 	import { SYMBOL_NAMES } from '../game/constants';
 
@@ -48,14 +48,14 @@
 			? `${tier.from}`
 			: tier.to === sizes[sizes.length - 1]
 				? `${tier.from}+`
-				: `${tier.from}–${tier.to}`;
+				: `${tier.from} to ${tier.to}`;
 
 	const imageFor = (symbol: string) => `./assets/sprites/paytable/${symbol}.webp`;
 	const times = (value: number) => `${value.toFixed(2)}×`;
 	const money = (value: number) => numberToCurrencyString(value * stateBet.betAmount);
 </script>
 
-<GameInfoCard header="paytable-header" title={word('PAY TABLE', 'WIN TABLE')}>
+<GoGoldInfoCard title={word('Paytable', 'Win table')}>
 	<p class="lead">
 		Clusters of <strong>{GAME_RULES.minClusterSize} or more</strong> identical symbols touching
 		horizontally or vertically {word('pay', 'win')}. Amounts shown for your current {word('bet', 'play amount')} of
@@ -94,14 +94,15 @@
 	<article class="wild">
 		<img src={imageFor('W')} alt={NAMES.W} />
 		<p>
-			<strong>{NAMES.W}</strong> substitutes for every paying symbol and takes part in every cluster
-			it touches. It has no {word('pay', 'win')} of its own — see the game rules for how it charges the Bonus.
+			<strong>{NAMES.W}</strong> substitutes for every {word('paying', 'regular')} symbol and takes part in every cluster
+			it touches. It has no {word('pay', 'win')} of its own. The game rules explain how it charges the Bonus.
 		</p>
 	</article>
-</GameInfoCard>
+</GoGoldInfoCard>
 
 <style>
 	.lead {
+		color: var(--gg-muted);
 		font-size: calc(1.05 * var(--u));
 		text-align: center;
 		margin: 0 auto calc(0.5 * var(--u));
@@ -109,11 +110,8 @@
 	}
 	h2 {
 		margin: calc(1.4 * var(--u)) 0 calc(0.7 * var(--u));
-		font-size: calc(1.35 * var(--u));
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: #8a1c4f;
-		border-bottom: calc(0.15 * var(--u)) dashed #f0a07f;
+		font-size: calc(1.5 * var(--u));
+		border-bottom: 1px solid var(--gg-line);
 		padding-bottom: calc(0.3 * var(--u));
 	}
 	.grid {
@@ -122,9 +120,9 @@
 		gap: calc(1 * var(--u));
 	}
 	article {
-		background: #fff8ee;
-		border: calc(0.15 * var(--u)) solid #f3c3a3;
-		border-radius: calc(1.2 * var(--u));
+		background: var(--gg-panel);
+		border: 1px solid var(--gg-line);
+		border-radius: 10px;
 		padding: calc(0.8 * var(--u));
 	}
 	article header {
@@ -137,12 +135,11 @@
 		width: calc(5.5 * var(--u));
 		height: calc(5.5 * var(--u));
 		flex: none;
-		filter: drop-shadow(0 calc(0.2 * var(--u)) calc(0.2 * var(--u)) rgba(83, 25, 54, 0.25));
+		filter: drop-shadow(0 calc(0.2 * var(--u)) calc(0.2 * var(--u)) rgba(0, 0, 0, 0.45));
 	}
 	article header span {
-		font-size: calc(1.15 * var(--u));
-		font-weight: 900;
-		line-height: 1.15;
+		font: 600 calc(1.25 * var(--u)) / 1.1 var(--gg-name);
+		text-transform: uppercase;
 	}
 	table {
 		width: 100%;
@@ -154,26 +151,26 @@
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		text-align: left;
-		opacity: 0.7;
+		color: var(--gg-muted);
 		padding: 0 calc(0.3 * var(--u)) calc(0.2 * var(--u));
 	}
 	td {
 		padding: calc(0.22 * var(--u)) calc(0.3 * var(--u));
 	}
 	tbody tr:nth-child(odd) {
-		background: #fbe8d6;
+		background: rgba(255, 255, 255, 0.04);
 	}
 	.size {
 		font-weight: 700;
 	}
 	.times {
-		font-weight: 900;
+		font-weight: 700;
 		text-align: right;
-		color: #8a1c4f;
+		color: var(--gg-accent);
 	}
 	.money {
 		text-align: right;
-		opacity: 0.8;
+		color: var(--gg-muted);
 		font-size: calc(0.9 * var(--u));
 	}
 	.wild {

@@ -1,6 +1,6 @@
 {
 	"name": "bite-bloom",
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"private": true,
 	"license": "MIT",
 	"scripts": {
@@ -47,6 +47,7 @@
 		"components-pixi": "workspace:*",
 		"components-ui-html": "workspace:*",
 		"components-ui-pixi": "workspace:*",
+		"gogold-ui": "workspace:*",
 		"utils-event-emitter": "workspace:*",
 		"utils-shared": "workspace:*",
 		"utils-sound": "workspace:*",

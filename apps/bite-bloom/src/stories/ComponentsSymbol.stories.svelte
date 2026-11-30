@@ -48,6 +48,13 @@
 	const CONTRAST_BACKGROUNDS = [0xffffff, 0x000000, 0xff00ff, 0x00ff88];
 
 	const SIZES = [48, 96, 144, 192];
+
+	/** Gain du Super Wild rejoué en boucle (il ne se joue qu'une fois par gain). */
+	let superHitRun = $state(0);
+	$effect(() => {
+		const timer = setInterval(() => superHitRun++, 2600);
+		return () => clearInterval(timer);
+	});
 </script>
 
 <!-- Un symbole isolé, réglable via les args Storybook. -->
@@ -140,6 +147,23 @@
 					style={{ fontFamily: 'system-ui, sans-serif', fontSize: 16, fill: 0x6b6b6b }}
 				/>
 			{/each}
+		</StoryPixiApp>
+	{/snippet}
+</Story>
+
+<!--
+	Super Wild (Spine `super-wild-spine`) : repos (gauche) et gain (droite, rejoué
+	toutes les 2,6 s). Le gain part de la pose de repos et y revient : aucun saut.
+-->
+<Story name="super wild hit">
+	{#snippet template()}
+		<StoryPixiApp {assets}>
+			<Container scale={2}>
+				<Symbol x={90} y={110} rawSymbol={{ name: 'SW' }} state="static" />
+				{#key superHitRun}
+					<Symbol x={250} y={110} rawSymbol={{ name: 'SW' }} state="win" />
+				{/key}
+			</Container>
 		</StoryPixiApp>
 	{/snippet}
 </Story>

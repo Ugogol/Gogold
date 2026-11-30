@@ -15,10 +15,12 @@
 <SymbolWrap
 	x={getSymbolX(props.reelIndex)}
 	y={props.tumbleSymbol.symbolY.current}
+	owner={props.tumbleSymbol}
 	animating={props.tumbleSymbol.symbolState === 'land' ||
 		props.tumbleSymbol.symbolState === 'explosion'}
 >
 	<Symbol
+		reel={props.reelIndex}
 		state={props.tumbleSymbol.symbolState}
 		rawSymbol={props.tumbleSymbol.rawSymbol}
 		oncomplete={props.tumbleSymbol.oncomplete}

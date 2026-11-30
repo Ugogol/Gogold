@@ -22,14 +22,14 @@ import mathRetrigger from './math-retrigger.json';
 import mathRage from './math-rage.json';
 import mathSnake from './math-snake.json';
 import mathSplit from './math-split.json';
-import v5Zero from './v5-zero.json';
-import v5Basegame from './v5-basegame.json';
-import v5FreegameLow from './v5-freegame-low.json';
-import v5FreegameMedium from './v5-freegame-medium.json';
-import v5FreegameMediumLong from './v5-freegame-medium-long.json';
-import v5FreegameHigh from './v5-freegame-high.json';
-import v5FreegameMega from './v5-freegame-mega.json';
-import v5Wincap from './v5-wincap.json';
+import v14Zero from './v14-zero.json';
+import v14Basegame from './v14-basegame.json';
+import v14FreegameLow from './v14-freegame-low.json';
+import v14FreegameMedium from './v14-freegame-medium.json';
+import v14FreegameMediumLong from './v14-freegame-medium-long.json';
+import v14FreegameHigh from './v14-freegame-high.json';
+import v14FreegameMega from './v14-freegame-mega.json';
+import v14Wincap from './v14-wincap.json';
 import buyLow from './buy-low.json';
 import buyMedium from './buy-medium.json';
 import buyHigh from './buy-high.json';
@@ -68,7 +68,7 @@ export const mathBooks: MathBook[] = [
 	{
 		id: 'math-multi-cascade',
 		label: "Multi Cascade",
-		payoutMultiplier: 470,
+		payoutMultiplier: 180,
 		events: eventsOf(mathMultiCascade),
 	},
 	{
@@ -86,115 +86,115 @@ export const mathBooks: MathBook[] = [
 	{
 		id: 'math-bonus-trigger',
 		label: "Bonus Trigger",
-		payoutMultiplier: 12840,
+		payoutMultiplier: 580,
 		events: eventsOf(mathBonusTrigger),
 	},
 	{
 		id: 'math-super-bonus',
 		label: "Super Bonus",
-		payoutMultiplier: 860,
+		payoutMultiplier: 2450,
 		events: eventsOf(mathSuperBonus),
 	},
 	{
 		id: 'math-free-spins',
 		label: "Free Spins",
-		payoutMultiplier: 1220,
+		payoutMultiplier: 1400,
 		events: eventsOf(mathFreeSpins),
 	},
 	{
 		id: 'math-retrigger',
 		label: "Retrigger",
-		payoutMultiplier: 67520,
+		payoutMultiplier: 46450,
 		events: eventsOf(mathRetrigger),
 	},
 	{
 		id: 'math-rage',
 		label: "Rage",
-		payoutMultiplier: 1220,
+		payoutMultiplier: 1480,
 		events: eventsOf(mathRage),
 	},
 	{
 		id: 'math-snake',
 		label: "Wild Snake",
-		payoutMultiplier: 1360,
+		payoutMultiplier: 5200,
 		events: eventsOf(mathSnake),
 	},
 	{
 		id: 'math-split',
 		label: "Wild Split",
-		payoutMultiplier: 1850,
+		payoutMultiplier: 2240,
 		events: eventsOf(mathSplit),
 	},
 	{
-		id: 'v5-zero',
+		id: 'v14-zero',
 		label: "V5 — Zéro",
 		payoutMultiplier: 0,
-		events: eventsOf(v5Zero),
+		events: eventsOf(v14Zero),
 	},
 	{
-		id: 'v5-basegame',
+		id: 'v14-basegame',
 		label: "V5 — Base Game",
-		payoutMultiplier: 80,
-		events: eventsOf(v5Basegame),
+		payoutMultiplier: 40,
+		events: eventsOf(v14Basegame),
 	},
 	{
-		id: 'v5-freegame-low',
+		id: 'v14-freegame-low',
 		label: "V5 — Bonus Low",
-		payoutMultiplier: 80,
-		events: eventsOf(v5FreegameLow),
+		payoutMultiplier: 1320,
+		events: eventsOf(v14FreegameLow),
 	},
 	{
-		id: 'v5-freegame-medium',
+		id: 'v14-freegame-medium',
 		label: "V5 — Bonus Medium",
-		payoutMultiplier: 2040,
-		events: eventsOf(v5FreegameMedium),
+		payoutMultiplier: 2090,
+		events: eventsOf(v14FreegameMedium),
 	},
 	{
-		id: 'v5-freegame-medium-long',
+		id: 'v14-freegame-medium-long',
 		label: "V5 — Bonus Medium Long",
-		payoutMultiplier: 2060,
-		events: eventsOf(v5FreegameMediumLong),
+		payoutMultiplier: 7460,
+		events: eventsOf(v14FreegameMediumLong),
 	},
 	{
-		id: 'v5-freegame-high',
+		id: 'v14-freegame-high',
 		label: "V5 — Bonus High",
-		payoutMultiplier: 16170,
-		events: eventsOf(v5FreegameHigh),
+		payoutMultiplier: 10330,
+		events: eventsOf(v14FreegameHigh),
 	},
 	{
-		id: 'v5-freegame-mega',
+		id: 'v14-freegame-mega',
 		label: "V5 — Bonus Mega",
-		payoutMultiplier: 56250,
-		events: eventsOf(v5FreegameMega),
+		payoutMultiplier: 54760,
+		events: eventsOf(v14FreegameMega),
 	},
 	{
-		id: 'v5-wincap',
+		id: 'v14-wincap',
 		label: "V5 — Max Win",
 		payoutMultiplier: 1000000,
-		events: eventsOf(v5Wincap),
+		events: eventsOf(v14Wincap),
 	},
 	{
 		id: 'buy-low',
 		label: "Buy — Low",
-		payoutMultiplier: 540,
+		payoutMultiplier: 780,
 		events: eventsOf(buyLow),
 	},
 	{
 		id: 'buy-medium',
 		label: "Buy — Medium",
-		payoutMultiplier: 2090,
+		payoutMultiplier: 2370,
 		events: eventsOf(buyMedium),
 	},
 	{
 		id: 'buy-high',
 		label: "Buy — High",
-		payoutMultiplier: 14910,
+		payoutMultiplier: 11610,
 		events: eventsOf(buyHigh),
 	},
 	{
 		id: 'buy-mega',
 		label: "Buy — Mega",
-		payoutMultiplier: 89370,
+		payoutMultiplier: 65010,
 		events: eventsOf(buyMega),
 	},
 	{

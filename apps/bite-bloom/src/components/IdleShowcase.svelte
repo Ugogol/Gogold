@@ -5,6 +5,7 @@
 	import { BOARD_DIMENSIONS, IDLE_SHOWCASE } from '../game/constants';
 	import type { ReelSymbol } from '../game/stateGame.svelte';
 	import { stateIdle } from '../game/stateIdle.svelte';
+	import { stateWinFx } from '../game/stateWinFx.svelte';
 
 	/**
 	 * VITRINE AU REPOS — quand le joueur ne joue pas, le plateau vit.
@@ -24,6 +25,12 @@
 
 	const visibleSymbols = (): ReelSymbol[] =>
 		context.stateGame.board.flatMap((reel) => reel.reelState.symbols.slice(1, BOARD_DIMENSIONS.y + 1));
+
+	// Le tour est fini : les hits aussi, le plateau se remet à vivre. Effet à
+	// part : il ne doit dépendre que du retour au repos.
+	$effect(() => {
+		if (idle) stateWinFx.calm = false;
+	});
 
 	$effect(() => {
 		stateIdle.active = idle;

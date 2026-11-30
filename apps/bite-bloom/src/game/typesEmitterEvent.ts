@@ -9,6 +9,9 @@ import type { EmitterEventWinFrames } from '../components/WinFrames.svelte';
 import type { EmitterEventWinPanel } from '../components/WinPanel.svelte';
 import type { EmitterEventSound } from '../components/Sound.svelte';
 import type { EmitterEventWildTension } from '../components/WildTension.svelte';
+import type { EmitterEventBonusTransition } from '../components/BonusTransition.svelte';
+import type { EmitterEventConnectionWinText } from '../components/ConnectionWinText.svelte';
+import type { EmitterEventChargeMeter } from '../components/ChargeMeter.svelte';
 
 export type EmitterEventGame =
 	| EmitterEventBoard
@@ -22,4 +25,7 @@ export type EmitterEventGame =
 	| EmitterEventWinPanel
 	| EmitterEventSound
 	| EmitterEventWildTension
+	| EmitterEventBonusTransition
+	| EmitterEventConnectionWinText
+	| EmitterEventChargeMeter
 ;

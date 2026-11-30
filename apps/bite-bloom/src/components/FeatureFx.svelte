@@ -16,16 +16,8 @@
 		/** La frappe elle-même, centrée sur une case du plateau. */
 		| { type: 'featureImpact'; kind: 'rage' | 'snake' | 'split'; at: Position }
 		/** Super Bonus : la grille double à l'entrée — onde dorée et éclat, sans secousse. */
-		| { type: 'superBonusDouble' }
-		/**
-		 * Wild Split : le Wild permanent projette un éclat vers chaque case.
-		 *
-		 * `from` est la case du Wild source. Elle n'est PAS une donnée du Book —
-		 * le Math ne transmet que les destinations — mais l'origine d'un vol
-		 * purement décoratif n'est pas une décision de jeu : c'est de l'affichage,
-		 * au même titre que la charge relue dans `Rage`.
-		 */
-		| { type: 'featureSplitBurst'; from: Position; to: Position[] };
+		| { type: 'superBonusDouble' };
+
 </script>
 
 <script lang="ts">
@@ -36,6 +28,7 @@
 	import BoardContainer from './BoardContainer.svelte';
 	import { getContext } from '../game/context';
 	import { getSymbolX, getSymbolY } from '../game/utils';
+	import { powerPace } from '../game/statePower.svelte';
 	import {
 		SYMBOL_SIZE,
 		BOARD_SIZES,
@@ -83,7 +76,9 @@
 			diameter: SYMBOL_SIZE,
 			toScale: 2.1,
 			color: FEATURE_FX.snake.glowColor,
-			borderWidth: 4,
+			// Pas d'anneau : un trait de cercle sur chaque case traversée faisait
+			// effet générique à côté du dessin. La frappe garde sa durée.
+			borderWidth: 0,
 		},
 		split: { diameter: SYMBOL_SIZE * 1.15, toScale: 2.8, color: 0xffd67a, borderWidth: 5 },
 		double: { diameter: SYMBOL_SIZE * 1.4, toScale: 5.5, color: 0xffd25a, borderWidth: 10 },
@@ -128,44 +123,6 @@
 
 	const flashAlpha = new Tween(0);
 
-	/**
-	 * ÉCLATS DU WILD SPLIT.
-	 *
-	 * Trois Wild temporaires qui apparaissent d'un coup se lisent comme un bug
-	 * d'affichage : rien ne relie les cases entre elles ni au Wild qui les a
-	 * produites. Un projectile qui part du Wild et retombe sur chaque case
-	 * raconte la causalité, et c'est tout ce qui manquait.
-	 *
-	 * La trajectoire est une parabole : `progress` avance linéairement, et la
-	 * hauteur est un sinus retranché à l'interpolation droite. Une ligne droite
-	 * donnerait un déplacement de curseur, pas un jet.
-	 */
-	const SPLIT_SHARDS = 4;
-
-	type Shard = { fromX: number; fromY: number; toX: number; toY: number; progress: Tween<number> };
-
-	const shards: Shard[] = Array.from({ length: SPLIT_SHARDS }, () => ({
-		fromX: 0,
-		fromY: 0,
-		toX: 0,
-		toY: 0,
-		progress: new Tween(1),
-	}));
-
-	let shardVersion = $state(0);
-
-	/** Position d'un éclat à l'instant `t`, sur sa parabole. */
-	const shardPoint = (shard: Shard) => {
-		const t = shard.progress.current;
-		return {
-			x: shard.fromX + (shard.toX - shard.fromX) * t,
-			y:
-				shard.fromY +
-				(shard.toY - shard.fromY) * t -
-				Math.sin(Math.PI * t) * FEATURE_FX.split.flight.arcHeight,
-		};
-	};
-
 	/** `Position.row` est un index de reel paddé : la ligne 0 est hors champ. */
 	const rowToY = (row: number) => getSymbolY(row - 1);
 
@@ -204,42 +161,7 @@
 			// Le temps retenu avant l'impact reste ; le plateau, lui, ne se
 			// contracte plus — aucun mouvement de plateau hors des gros gains.
 			const windUp = kind === 'rage' ? FEATURE_FX.rage.windUp : FEATURE_FX.split.windUp;
-			await new Promise((resolve) => setTimeout(resolve, windUp.duration));
-		},
-
-		featureSplitBurst: async ({ from, to }) => {
-			const origin = { x: getSymbolX(from.reel), y: rowToY(from.row) };
-
-			// Un éclat par destination, dans la limite du pool. Le Math en fournit
-			// trois aujourd'hui ; le pool en accepte quatre pour ne pas casser si
-			// cette règle change.
-			const flights = to.slice(0, SPLIT_SHARDS).map((target, index) => {
-				const shard = shards[index];
-				shard.fromX = origin.x;
-				shard.fromY = origin.y;
-				shard.toX = getSymbolX(target.reel);
-				shard.toY = rowToY(target.row);
-				shard.progress.set(0, { duration: 0 });
-				return { shard, target };
-			});
-			shardVersion += 1;
-
-			await Promise.all(
-				flights.map(async ({ shard, target }, index) => {
-					// Léger décalage au départ : trois jets simultanés se lisent comme
-					// un seul objet qui se dédouble.
-					await new Promise((resolve) => setTimeout(resolve, index * 55));
-					await shard.progress.set(1, {
-						duration: FEATURE_FX.split.flight.duration,
-						easing: cubicOut,
-					});
-					await context.eventEmitter.broadcastAsync({
-						type: 'featureImpact',
-						kind: 'split',
-						at: target,
-					});
-				}),
-			);
+			await new Promise((resolve) => setTimeout(resolve, windUp.duration / powerPace()));
 		},
 
 		featureImpact: async ({ kind, at }) => {
@@ -256,12 +178,9 @@
 				? FEATURE_FX.rage.shockwave.duration
 				: FEATURE_FX.split.land.duration;
 
-			await Promise.all([
-				emitRing(kind, at, ringDuration),
-				// Ni secousse ni détente sur les pouvoirs : le tremblement est
-				// réservé aux gros gains.
-				isRage ? playFlash() : Promise.resolve(),
-			]);
+			// Plus d'éclat blanc plein cadre à l'impact du Rage (voir
+			// `FEATURE_FX.rage.flash`) : le séisme et le trampoline portent le choc.
+			await emitRing(kind, at, ringDuration);
 		},
 	});
 
@@ -272,7 +191,7 @@
 <BoardContainer zIndex={zIndexes.featureFx}>
 	{#key ringVersion}
 		{#each rings as ring, index (index)}
-			{#if ring.alpha.current > 0.01}
+			{#if ring.alpha.current > 0.01 && ring.borderWidth > 0}
 				<Circle
 					x={ring.x}
 					y={ring.y}
@@ -284,25 +203,6 @@
 					borderColor={ring.color}
 					borderWidth={ring.borderWidth}
 					borderAlpha={1}
-				/>
-			{/if}
-		{/each}
-	{/key}
-
-	{#key shardVersion}
-		{#each shards as shard, index (index)}
-			{#if shard.progress.current > 0 && shard.progress.current < 1}
-				<Circle
-					x={shardPoint(shard).x}
-					y={shardPoint(shard).y}
-					anchor={{ x: 0.5, y: 0.5 }}
-					diameter={SYMBOL_SIZE * FEATURE_FX.split.flight.sizeRatio}
-					alpha={0.9}
-					backgroundColor={IMPACT_STYLE.split.color}
-					backgroundAlpha={0.95}
-					borderColor={0xfff3d0}
-					borderWidth={2}
-					borderAlpha={0.9}
 				/>
 			{/if}
 		{/each}

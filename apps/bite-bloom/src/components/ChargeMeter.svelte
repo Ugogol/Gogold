@@ -1,8 +1,26 @@
+<script lang="ts" module>
+	/** Charge du Book transmise dès la connexion — voir `chargeAfterConnection`. */
+	export type EmitterEventChargeMeter =
+		| { type: 'chargeMeterAnnounce'; charge: number }
+		/**
+		 * Attend que la fleur de la charge `charge` se soit ouverte (impact de
+		 * l'étincelle). Résolu tout de suite si c'est déjà fait ou si la jauge
+		 * n'est pas affichée. Sert à la 4e connexion : le Bonus n'est annoncé
+		 * qu'après l'éclosion.
+		 */
+		| { type: 'chargeMeterWait'; charge: number };
+</script>
+
 <script lang="ts">
 	import _ from 'lodash';
 	import { Tween } from 'svelte/motion';
-	import { Circle, Container, Sprite } from 'pixi-svelte';
+	import { sineInOut } from 'svelte/easing';
+	import * as PIXI from 'pixi.js';
+	import { onDestroy } from 'svelte';
+	import { BaseSprite, Container, SpineProvider, SpineTrack, Sprite } from 'pixi-svelte';
+	import { SAP_POINTS, SapFilter } from '../game/filters/sapFilter';
 	import { stateBetDerived } from 'state-shared';
+	import { waitForTimeout } from 'utils-shared/wait';
 
 	import { getContext } from '../game/context';
 	import {
@@ -50,8 +68,43 @@
 	/** Un carillon par bourgeon, du plus grave au plus aigu. */
 	const BUD_BLOOM_SOUNDS = ['bud_bloom_1', 'bud_bloom_2', 'bud_bloom_3', 'bud_bloom_4'] as const;
 
-	const charge = $derived(context.stateGameDerived.wildCharge() ?? 0);
+	/**
+	 * CHARGE ANNONCÉE — à la connexion, `winInfo` transmet la charge que le Book
+	 * donne au `wildMove` de la cascade (`chargeMeterAnnounce`) : la fleur
+	 * s'ouvre tout de suite, au lieu d'attendre que le Wild ait fini de se
+	 * déplacer. Ce n'est pas un second compteur : c'est la même valeur du Book,
+	 * reçue plus tôt. Elle s'efface dès que le Wild du plateau la porte, et au
+	 * retour au repos quoi qu'il arrive.
+	 */
+	let announced = $state(0);
+	const boardCharge = $derived(context.stateGameDerived.wildCharge() ?? 0);
+	const charge = $derived(Math.max(boardCharge, announced));
 	const buds = _.range(WILD_MAX_CHARGE);
+
+	/** Fleurs dont l'étincelle est arrivée, et attentes en cours (`chargeMeterWait`). */
+	const impacted = new Set<number>();
+	const waiters = new Map<number, (() => void)[]>();
+	const markImpact = (bud: number) => {
+		impacted.add(bud);
+		waiters.get(bud)?.forEach((resolve) => resolve());
+		waiters.delete(bud);
+	};
+
+	context.eventEmitter.subscribeOnMount({
+		chargeMeterAnnounce: (event) => (announced = event.charge),
+		chargeMeterWait: async ({ charge: target }) => {
+			const bud = target - 1;
+			if (vineWidth <= 0 || impacted.has(bud) || bud < 0) return;
+			await Promise.race([
+				new Promise<void>((resolve) => waiters.set(bud, [...(waiters.get(bud) ?? []), resolve])),
+				// Filet de sécurité : la séquence du Book ne reste jamais bloquée.
+				waitForTimeout(3000),
+			]);
+		},
+	});
+	$effect(() => {
+		if (announced && (boardCharge >= announced || context.stateXstateDerived.isIdle())) announced = 0;
+	});
 
 	const main = $derived(context.stateLayoutDerived.mainLayout());
 	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
@@ -71,7 +124,7 @@
 	 */
 	const clusterHeightPerWidth =
 		CHARGE_METER.vineAspect +
-		CHARGE_METER.budSize * (CHARGE_METER.budBottom - CHARGE_METER.hangAnchor.closed);
+		CHARGE_METER.budSize * (CHARGE_METER.budBottom - CHARGE_METER.hang);
 
 	const nominalWidth = BOARD_SIZES.width * CHARGE_METER.boardRatio;
 	const fitsBeside = $derived(bandWidth * CHARGE_METER.bandFill >= nominalWidth * 0.6);
@@ -116,27 +169,24 @@
 	);
 
 	/**
-	 * ÉCLOSION. Chaque bourgeon a sa propre progression, `0` fermé, `1` ouvert.
-	 * Une charge qui passe de 2 à 3 doit se VOIR : c'est le seul retour visuel
-	 * que le joueur a sur sa progression vers le Bonus.
+	 * ÉCLOSION — chaque fleur est le rig `chargeFlower` (Spine, toujours la même
+	 * fleur : aucun échange d'images, aucun fondu). Une charge qui passe de 2 à
+	 * 3 doit se VOIR : c'est le seul retour visuel que le joueur a sur sa
+	 * progression vers le Bonus.
 	 *
-	 * Le fondu enchaîné d'origine se lisait comme un échange d'images. L'éclosion
-	 * se joue désormais en trois temps, sur la même progression :
+	 *   closed      bouton fermé
+	 *   open        anticipation, puis les pétales se déplient (2,4 s) ; à sa
+	 *               fin (événement `complete` de Spine) →
+	 *   open_idle   fleur ouverte, pétales qui se balancent
+	 *   close       retour à zéro (fin de Bonus), 0,5 s
 	 *
-	 *   anticipation   le bouton gonfle en hauteur, se pince et oscille sur sa
-	 *                  tige — il « pousse »
-	 *   ouverture      il s'efface en grossissant pendant que la fleur se déplie,
-	 *                  d'abord étroite, puis trop large, puis à sa taille
-	 *   pollen         une gerbe de grains part du cœur et s'éteint
-	 *
-	 * Toutes les transformations partent du point d'accroche : la fleur se
-	 * balance et s'épanouit VERS LE BAS, sans jamais quitter sa tige.
-	 *
-	 * Le retour à zéro, lui, n'est qu'un fondu : `opening` dit dans quel sens
-	 * va la progression, et donc quelle courbe lire.
+	 * L'impact (la sève qui touche le bouton) fait claquer la fleur et jaillir
+	 * une gerbe de gouttes — voir `impact` et `SapFilter`.
 	 */
+	type FlowerAnimation = 'closed' | 'open' | 'open_idle' | 'close';
 	const progress = buds.map(() => new Tween(0));
 	const opening = $state(buds.map(() => false));
+	const animation = $state<FlowerAnimation[]>(buds.map(() => 'closed'));
 
 	$effect(() => {
 		const value = charge ?? 0;
@@ -145,11 +195,24 @@
 			const tween = progress[index];
 			if (tween.target === target) return;
 			opening[index] = target === 1;
+			animation[index] = target === 1 ? 'open' : 'close';
+			if (target === 0) {
+				impacted.delete(index);
+				popStart[index] = -1;
+				burstStart[index] = -1;
+			}
 			const duration = target === 1 ? CHARGE_METER.bloom.duration : CHARGE_METER.closeDuration;
 			tween.set(target, { duration: duration / stateBetDerived.timeScale() });
 			if (target === 1) launchSpark(index);
 		});
 	});
+
+	/** Fin de `open` : la fleur ouverte prend sa boucle de repos. */
+	const listeners = buds.map((index) => ({
+		complete: () => {
+			if (animation[index] === 'open') animation[index] = 'open_idle';
+		},
+	}));
 
 	/**
 	 * ── L'ÉTINCELLE ─────────────────────────────────────────────────────────
@@ -162,7 +225,7 @@
 	 * La case est relue sur le plateau, comme la charge elle-même : affichage
 	 * pur. Sans Wild trouvable (reprise de partie…), le bourgeon s'ouvre seul.
 	 */
-	type Spark = { id: number; bud: number; from: { x: number; y: number }; t: Tween<number> };
+	type Spark = { id: number; bud: number; from: { x: number; y: number }; t: Tween<number>; tail: Tween<number> };
 	let sparks = $state<Spark[]>([]);
 	let sparkId = 0;
 
@@ -181,20 +244,83 @@
 		const cell = context.stateGameDerived.wildCell();
 		if (!cell) {
 			context.eventEmitter.broadcast({ type: 'soundVariant', family: 'bud_open' });
+			impact(bud);
 			return;
 		}
 		context.eventEmitter.broadcast({ type: 'soundVariant', family: 'bud_charge' });
-		const spark: Spark = { id: sparkId++, bud, from: boardToMain(cell.reel, cell.row), t: new Tween(0) };
+		const spark: Spark = { id: sparkId++, bud, from: boardToMain(cell.reel, cell.row), t: new Tween(0), tail: new Tween(0) };
 		sparks = [...sparks, spark];
 		spark.t
-			.set(1, { duration: CHARGE_METER.spark.travel / stateBetDerived.timeScale() })
+			// Accélère puis freine : même durée, donc même rendez-vous avec l'éclosion.
+			.set(1, { duration: CHARGE_METER.spark.travel / stateBetDerived.timeScale(), easing: sineInOut })
+			.then(() => {
+				context.eventEmitter.broadcast({ type: 'soundVariant', family: 'bud_open' });
+				impact(bud);
+				// Le filet s'engouffre dans le bouton : la queue rejoint la tête.
+				return spark.tail.set(1, { duration: CHARGE_METER.sap.drainMs / stateBetDerived.timeScale(), easing: sineInOut });
+			})
 			.then(() => {
 				sparks = sparks.filter((other) => other.id !== spark.id);
-				context.eventEmitter.broadcast({ type: 'soundVariant', family: 'bud_open' });
-				// Carillon d'éclosion, plus aigu à chaque charge : la montée vers le
-				// Bonus s'entend.
-				context.eventEmitter.broadcast({ type: 'soundOnce', name: BUD_BLOOM_SOUNDS[bud] ?? 'bud_bloom_4' });
 			});
+	};
+
+	/**
+	 * IMPACT — l'étincelle touche le bourgeon : la fleur claque (`pop`), son
+	 * carillon sonne, plus aigu à chaque charge. À la 4e, la phrase
+	 * d'anticipation (lancée à la 3e) est coupée net — elle continuait après la
+	 * connexion et finissait après le jingle du Bonus — et les trois autres
+	 * fleurs rebondissent en vague.
+	 */
+	const impact = (bud: number) => {
+		const time = performance.now();
+		popStart[bud] = time;
+		burstStart[bud] = time;
+		popPeak[bud] = CHARGE_METER.pop.peak[bud] ?? CHARGE_METER.pop.peak[3];
+		if (bud === WILD_MAX_CHARGE - 1) {
+			context.eventEmitter.broadcast({ type: 'soundCutPhrases' });
+			for (let other = 0; other < bud; other++) {
+				popStart[other] = time + CHARGE_METER.pop.waveDelay * (bud - other);
+				popPeak[other] = CHARGE_METER.pop.wavePeak;
+			}
+		}
+		context.eventEmitter.broadcast({ type: 'soundOnce', name: BUD_BLOOM_SOUNDS[bud] ?? 'bud_bloom_4' });
+		markImpact(bud);
+	};
+
+	/** Gerbe de gouttes de chaque fleur : départ (ms, -1 : aucune). */
+	const burstStart = $state(buds.map(() => -1));
+
+	/** Coup en cours de chaque fleur : départ (ms, -1 : aucun) et grossissement maximal. */
+	const popStart = $state(buds.map(() => -1));
+	const popPeak = $state(buds.map(() => 1));
+
+	/** Pose d'une fleur : coup d'éclosion, ou attente du 4e bouton. */
+	const flowerPose = (index: number) => {
+		const P = CHARGE_METER.pop;
+		const start = popStart[index];
+		if (start >= 0 && now >= start) {
+			const ms = (P.ms[index] ?? P.ms[3]) / stateBetDerived.timeScale();
+			const t = (now - start) / ms;
+			if (t < 1) {
+				// Montée en ~0,15 du coup jusqu'au maximum, puis rebond amorti.
+				const norm = Math.exp(-5 * 0.156);
+				const k = (Math.exp(-5 * t) * Math.sin(3.2 * Math.PI * t)) / norm;
+				const scale = 1 + (popPeak[index] - 1) * k;
+				const q = P.squash * Math.exp(-6 * t) * Math.sin(2 * Math.PI * 2.5 * t);
+				const rotation = (index % 2 ? 1 : -1) * P.swing * Math.exp(-4 * t) * Math.sin(2 * Math.PI * 2.2 * t);
+				return { sx: scale * (1 + q), sy: scale * (1 - q), rotation };
+			}
+		}
+		if (index === WILD_MAX_CHARGE - 1 && charge === WILD_MAX_CHARGE - 1) {
+			const A = CHARGE_METER.awaited;
+			const u = (now % A.periodMs) / A.periodMs;
+			const beat = Math.exp(-((u / 0.05) ** 2)) + 0.7 * Math.exp(-(((u - 0.18) / 0.05) ** 2));
+			const s = 1 + A.beat * beat;
+			const rotation = A.shiver * Math.sin((now / 1000) * Math.PI * 2 * A.shiverHz) * (0.4 + 0.6 * beat);
+			return { sx: s, sy: s, rotation };
+		}
+		const pulse = fullPulse(index);
+		return { sx: pulse, sy: pulse, rotation: 0 };
 	};
 
 	/** Point de l'arc à l'instant `t` — courbe de Bézier quadratique. */
@@ -215,57 +341,15 @@
 	/** Accélère à la fin : la sève « est aspirée » par le bourgeon. */
 	const sparkEase = (t: number) => t * t * (3 - 2 * t) * 0.6 + t * t * 0.4;
 
-	const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-	const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-	/** Dépassement amorti : monte au-delà de 1, revient, se pose. */
-	const easeOutBack = (t: number) => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2);
-
-	const bloomPose = (index: number) => {
-		const p = progress[index].current;
-
-		if (!opening[index]) {
-			return {
-				closed: { alpha: 1 - p, scaleX: 1, scaleY: 1, rotation: 0 },
-				open: { alpha: p, scaleX: 1, scaleY: 1, rotation: 0 },
-				pollen: 0,
-			};
-		}
-
-		const { swellEnd, swapEnd } = CHARGE_METER.bloom;
-		const swell = clamp01(p / swellEnd);
-		const swap = clamp01((p - swellEnd) / (swapEnd - swellEnd));
-		const unfold = clamp01((p - swellEnd) / (1 - swellEnd));
-
-		// Anticipation : gonfle en hauteur, se pince en largeur, oscille deux fois.
-		const bulge = Math.sin(Math.PI * swell);
-		const wobble = 0.14 * Math.sin(swell * Math.PI * 4) * (1 - swell * 0.5);
-
-		return {
-			closed: {
-				alpha: 1 - swap,
-				scaleX: (1 - 0.08 * bulge) * (1 + 0.2 * swap),
-				scaleY: (1 + 0.16 * bulge) * (1 + 0.2 * swap),
-				rotation: p < swellEnd ? wobble : 0,
-			},
-			open: {
-				alpha: easeOutCubic(swap),
-				// Éclosion MARQUÉE : la fleur dépasse franchement sa taille avant de se poser.
-				scaleX: (0.35 + 0.65 * easeOutBack(unfold)) * (1 + CHARGE_METER.bloom.pop * Math.sin(Math.PI * unfold)),
-				scaleY: (0.6 + 0.4 * easeOutBack(unfold)) * (1 + CHARGE_METER.bloom.pop * Math.sin(Math.PI * unfold)),
-				// Contre-balancement : la fleur qui s'ouvre fait osciller sa tige.
-				rotation: -0.1 * Math.sin(unfold * Math.PI * 2) * (1 - unfold),
-			},
-			pollen: p > swellEnd ? clamp01((p - swellEnd) / (1 - swellEnd)) : 0,
-		};
-	};
-
 	/**
 	 * JAUGE PLEINE — les quatre fleurs pulsent, décalées l'une de l'autre, tant
 	 * que le Bonus n'est pas parti. C'est l'état « prêt » du pack (`bloom_ready`).
 	 */
 	let now = $state(0);
+	// Horloge : jauge pleine, 4e bouton attendu, ou coup d'éclosion en cours.
+	const popping = $derived(popStart.some((start) => start >= 0) || sparks.length > 0);
 	$effect(() => {
-		if (charge !== WILD_MAX_CHARGE) return;
+		if (charge < WILD_MAX_CHARGE - 1 && !popping) return;
 		let frame = 0;
 		const step = (time: number) => {
 			now = time;
@@ -281,11 +365,38 @@
 					Math.sin((now / CHARGE_METER.fullPulse.periodMs) * Math.PI * 2 - index * 0.8)
 			: 1;
 
-	/** Grains de pollen, répartis régulièrement autour du cœur, vers le bas. */
-	const pollenAngles = Array.from(
-		{ length: CHARGE_METER.bloom.pollenCount },
-		(_, grain) => Math.PI * (0.1 + (0.8 * grain) / (CHARGE_METER.bloom.pollenCount - 1)) - Math.PI,
-	);
+	/**
+	 * SÈVE — voir `SapFilter`. Le filet suit l'arc de l'étincelle la plus
+	 * récente ; chaque impact lance une gerbe de gouttes au cœur de la fleur.
+	 * Le quadrilatère n'est dessiné que tant qu'il y a quelque chose à montrer.
+	 */
+	const sap = new SapFilter();
+	onDestroy(() => sap.destroy());
+	const heartOf = (bud: number) => ({ x: stems[bud].x, y: stems[bud].y + budSize * CHARGE_METER.heartY });
+	const burstT = (bud: number) => {
+		const start = burstStart[bud];
+		if (start < 0) return -1;
+		const t = (now - start) / (CHARGE_METER.sap.burstMs / stateBetDerived.timeScale());
+		return t >= 0 && t < 1 ? t : -1;
+	};
+	const sapActive = $derived(sparks.length > 0 || buds.some((bud) => burstT(bud) >= 0));
+	$effect(() => {
+		sap.time = now / 1000;
+		sap.setQuad(screen.left, screen.top, screen.right - screen.left, screen.bottom - screen.top);
+		const spark = sparks[sparks.length - 1];
+		if (spark) {
+			const head = sparkEase(spark.t.current);
+			const points = Array.from({ length: SAP_POINTS }, (_, i) => arcPoint(spark, i / (SAP_POINTS - 1)));
+			const tail = spark.tail.current > 0 ? head * spark.tail.current : Math.max(0, head - CHARGE_METER.sap.length);
+			sap.setStream(points, tail, head, budSize * CHARGE_METER.sap.width);
+		} else sap.setStream(null);
+		buds.forEach((bud) => {
+			const heart = heartOf(bud);
+			sap.setBurst(bud, heart.x, heart.y, burstT(bud), budSize * (CHARGE_METER.sap.burstSize + 0.18 * bud));
+		});
+		sap.commit();
+	});
+
 </script>
 
 {#if vineWidth > 0}
@@ -294,103 +405,33 @@
 
 		{#each buds as index (index)}
 			{@const stem = stems[index]}
-			{@const pose = bloomPose(index)}
 			<!--
-				Les DEUX états sont superposés, chacun dans son conteneur posé sur le
-				bout de tige : c'est ce point qui sert de pivot aux oscillations et
-				aux dilatations. Chaque état s'y accroche par son propre point haut —
-				la pointe du bouton, le bord des pétales.
+				La fleur pend au bout de sa tige : l'origine du squelette est la pointe
+				de sa couronne (`CHARGE_METER.hang`), qui ne bouge pas quand elle s'ouvre.
 			-->
-			<Container
-				x={stem.x}
-				y={stem.y}
-				rotation={pose.closed.rotation}
-				scale={{ x: pose.closed.scaleX, y: pose.closed.scaleY }}
-				alpha={pose.closed.alpha}
-			>
-				<Sprite
-					key="bud-closed"
-					anchor={{ x: 0.5, y: CHARGE_METER.hangAnchor.closed }}
-					width={budSize}
-					height={budSize}
-				/>
-			</Container>
-			<Container
-				x={stem.x}
-				y={stem.y}
-				rotation={pose.open.rotation}
-				scale={{
-					x: pose.open.scaleX * fullPulse(index),
-					y: pose.open.scaleY * fullPulse(index),
-				}}
-				alpha={pose.open.alpha}
-			>
-				<Sprite
-					key="bud-open"
-					anchor={{ x: 0.5, y: CHARGE_METER.hangAnchor.open }}
-					width={budSize}
-					height={budSize}
-				/>
-			</Container>
-
-			{#if pose.pollen > 0 && pose.pollen < 1}
-				<!-- Halo doré qui s'étend derrière la fleur au moment où elle s'ouvre. -->
-				<Circle
-					x={stem.x}
-					y={stem.y + budSize * 0.2}
-					anchor={0.5}
-					diameter={budSize * (0.5 + CHARGE_METER.bloom.haloReach * easeOutCubic(pose.pollen))}
-					backgroundColor={CHARGE_METER.bloom.haloColor}
-					backgroundAlpha={0.55 * (1 - pose.pollen)}
-				/>
-				{@const reach = budSize * CHARGE_METER.bloom.pollenReach * easeOutCubic(pose.pollen)}
-				{@const heart = stem.y + budSize * 0.18}
-				{#each pollenAngles as angle, grain (grain)}
-					<Circle
-						x={stem.x + Math.cos(angle) * reach}
-						y={heart - Math.sin(angle) * reach}
-						anchor={{ x: 0.5, y: 0.5 }}
-						diameter={budSize * 0.055}
-						alpha={1 - pose.pollen}
-						backgroundColor={CHARGE_METER.bloom.pollenColors[grain % 2]}
-						backgroundAlpha={1}
+			{@const pose = flowerPose(index)}
+			<Container x={stem.x} y={stem.y} scale={{ x: pose.sx, y: pose.sy }} rotation={pose.rotation}>
+				<SpineProvider key="chargeFlower" scale={budSize / 512}>
+					<SpineTrack
+						trackIndex={0}
+						animationName={animation[index]}
+						loop={animation[index] === 'open_idle'}
+						timeScale={stateBetDerived.timeScale()}
+						listener={listeners[index]}
 					/>
-				{/each}
-			{/if}
+				</SpineProvider>
+			</Container>
 		{/each}
 
-		{#each sparks as spark (spark.id)}
-			{@const t = sparkEase(spark.t.current)}
-			{#each Array.from({ length: CHARGE_METER.spark.trail }, (_, k) => k) as k (k)}
-				{@const back = Math.max(0, t - (k + 1) * 0.035)}
-				{@const point = arcPoint(spark, back)}
-				<Circle
-					x={point.x}
-					y={point.y}
-					anchor={{ x: 0.5, y: 0.5 }}
-					diameter={CHARGE_METER.spark.headSize * (1 - k / CHARGE_METER.spark.trail) * 0.8}
-					backgroundColor={CHARGE_METER.spark.haloColor}
-					backgroundAlpha={0.55 * (1 - k / CHARGE_METER.spark.trail)}
-				/>
-			{/each}
-			{@const head = arcPoint(spark, t)}
-			<Circle
-				x={head.x}
-				y={head.y}
-				anchor={{ x: 0.5, y: 0.5 }}
-				diameter={CHARGE_METER.spark.haloSize}
-				backgroundColor={CHARGE_METER.spark.haloColor}
-				backgroundAlpha={0.3}
+		{#if sapActive}
+			<BaseSprite
+				texture={PIXI.Texture.WHITE}
+				x={screen.left}
+				y={screen.top}
+				width={screen.right - screen.left}
+				height={screen.bottom - screen.top}
+				filters={[sap]}
 			/>
-			<Circle
-				x={head.x}
-				y={head.y}
-				anchor={{ x: 0.5, y: 0.5 }}
-				diameter={CHARGE_METER.spark.headSize}
-				backgroundColor={CHARGE_METER.spark.color}
-				backgroundAlpha={1}
-			/>
-		{/each}
-
+		{/if}
 	</Container>
 {/if}

@@ -283,6 +283,45 @@
 				2000,
 				30000
 			]
+		},
+		{
+			"name": "x32-win",
+			"label": "Spin x32 — gain (grille à x32)",
+			"mode": "spin_x32",
+			"lacks": [
+				"freeSpinTrigger",
+				"wincap"
+			],
+			"payout": [
+				5000,
+				40000
+			]
+		},
+		{
+			"name": "x32-bonus",
+			"label": "Spin x32 — Bonus déclenché",
+			"mode": "spin_x32",
+			"has": [
+				"freeSpinTrigger"
+			],
+			"lacks": [
+				"wincap"
+			]
+		},
+		{
+			"name": "wild-spins-bonus",
+			"label": "Wild Spins : Bonus (Wild garanti)",
+			"mode": "wild_spins",
+			"has": [
+				"freeSpinTrigger"
+			],
+			"lacks": [
+				"wincap"
+			],
+			"payout": [
+				2000,
+				20000
+			]
 		}
 	],
 	"pools": [
@@ -307,6 +346,28 @@
 			"mode": "super_bonus",
 			"sample": 12,
 			"seed": 3
+		},
+		{
+			"name": "x32",
+			"mode": "spin_x32",
+			"criteria": [
+				"0",
+				"basegame",
+				"freegame"
+			],
+			"sample": 40,
+			"seed": 4
+		},
+		{
+			"name": "wild-spins",
+			"mode": "wild_spins",
+			"criteria": [
+				"0",
+				"basegame",
+				"freegame"
+			],
+			"sample": 60,
+			"seed": 5
 		}
 	]
 }

@@ -23,9 +23,8 @@
 </script>
 
 <script lang="ts">
-	import _ from 'lodash';
 	import { Tween } from 'svelte/motion';
-	import { backOut } from 'svelte/easing';
+	import { quadIn, quadOut } from 'svelte/easing';
 
 	import { BoardContext } from 'components-shared';
 	import { waitForResolve } from 'utils-shared/wait';
@@ -36,7 +35,8 @@
 	import BoardMask from './BoardMask.svelte';
 	import { getSymbolY } from '../game/utils';
 	import { getContext } from '../game/context';
-	import { zIndexes } from '../game/constants';
+	import { CASCADE_DROP, SYMBOL_SIZE, WILD_SYMBOL_NAMES, zIndexes } from '../game/constants';
+	import SymbolDepth from './SymbolDepth.svelte';
 	import type { TumbleSymbol } from '../game/stateGame.svelte';
 
 	/**
@@ -116,10 +116,23 @@
 		tumbleBoardInit: ({ addingBoard }) => {
 			context.stateGame.tumbleBoardAdding = initTumbleBoardAdding({ addingBoard });
 			context.stateGame.tumbleBoardBase = initTumbleBoardBase();
+			// Le Wild principal en place (visible, non temporaire) ne tombera pas :
+			// voir `tumbleBoardFinal`.
+			context.stateGame.tumbleBoardPinned = null;
+			context.stateGame.tumbleBoardBase.forEach((column, reel) =>
+				column.forEach((tumbleSymbol, row) => {
+					const { name, temporary } = tumbleSymbol.rawSymbol;
+					if (row < 1 || row > column.length - 2) return;
+					if (WILD_SYMBOL_NAMES.has(name) && !temporary) {
+						context.stateGame.tumbleBoardPinned = { reel, row, tumbleSymbol };
+					}
+				}),
+			);
 		},
 		tumbleBoardReset: () => {
 			context.stateGame.tumbleBoardAdding = [];
 			context.stateGame.tumbleBoardBase = [];
+			context.stateGame.tumbleBoardPinned = null;
 		},
 		tumbleBoardExplode: async ({ explodingPositions, instant }) => {
 			const getPromises = () =>
@@ -143,17 +156,37 @@
 			});
 		},
 		tumbleBoardSlideDown: async () => {
+			const pace = stateBetDerived.timeScale();
+			const { cellMs, reelStaggerMs, rowStaggerMs, bounces } = CASCADE_DROP;
+			let landed = false;
 			const getPromises = () =>
-				_.flatten(
-					context.stateGameDerived.tumbleBoardCombined().map((tumbleReel) =>
-						tumbleReel.map(async (tumbleSymbol, symbolIndex) => {
-							const targetY = getSymbolY(symbolIndex - 1); // même repère que initTumbleBoardBase
-							if (targetY === tumbleSymbol.symbolY.current) return;
-
+				context.stateGameDerived.tumbleBoardFinal().flatMap((tumbleReel, reelIndex) =>
+					tumbleReel
+						.map((tumbleSymbol, symbolIndex) => ({
+							tumbleSymbol,
+							symbolIndex,
+							targetY: getSymbolY(symbolIndex - 1), // même repère que initTumbleBoardBase
+						}))
+						.filter(({ tumbleSymbol, targetY }) => targetY !== tumbleSymbol.symbolY.current)
+						// La case la plus basse part la première (`CASCADE_DROP`).
+						.reverse()
+						.map(async ({ tumbleSymbol, symbolIndex, targetY }, rank) => {
+							const cells = Math.abs(targetY - tumbleSymbol.symbolY.current) / SYMBOL_SIZE;
 							await tumbleSymbol.symbolY.set(targetY, {
-								duration: 200 / stateBetDerived.timeScale(),
-								easing: backOut,
+								delay: (reelIndex * reelStaggerMs + rank * rowStaggerMs) / pace,
+								duration: (cellMs * Math.sqrt(Math.max(1, cells))) / pace,
+								easing: quadIn,
 							});
+							// Le premier impact sonne la cascade.
+							if (!landed) {
+								landed = true;
+								context.eventEmitter.broadcast({ type: 'soundOnce', name: 'cascade_land' });
+							}
+							for (const { height, ms } of bounces) {
+								const half = ms / 2 / pace;
+								await tumbleSymbol.symbolY.set(targetY - height * SYMBOL_SIZE, { duration: half, easing: quadOut });
+								await tumbleSymbol.symbolY.set(targetY, { duration: half, easing: quadIn });
+							}
 
 							// Les lignes de padding ne jouent pas d'atterrissage.
 							if (symbolIndex > 0 && symbolIndex < tumbleReel.length - 1) {
@@ -166,7 +199,6 @@
 								});
 							}
 						}),
-					),
 				);
 
 			await Promise.all(getPromises());
@@ -178,13 +210,17 @@
 	<BoardContext animate={false}>
 		<BoardContainer zIndex={zIndexes.tumbleBoard}>
 			<BoardMask />
-			<TumbleBoardBase />
+			<SymbolDepth>
+				<TumbleBoardBase />
+			</SymbolDepth>
 		</BoardContainer>
 	</BoardContext>
 
 	<BoardContext animate={true}>
 		<BoardContainer zIndex={zIndexes.tumbleBoard}>
-			<TumbleBoardBase />
+			<SymbolDepth>
+				<TumbleBoardBase />
+			</SymbolDepth>
 		</BoardContainer>
 	</BoardContext>
 {/if}
