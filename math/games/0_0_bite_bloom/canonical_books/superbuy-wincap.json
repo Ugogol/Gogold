@@ -1,5 +1,5 @@
 {
- "id": 92450,
+ "id": 9269,
  "payoutMultiplier": 1000000,
  "events": [
   {
@@ -8,53 +8,7 @@
    "board": [
     [
      {
-      "name": "L1"
-     },
-     {
-      "name": "L4"
-     },
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     },
-     {
-      "name": "H1"
-     },
-     {
-      "name": "H2"
-     },
-     {
       "name": "H3"
-     }
-    ],
-    [
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L4"
-     },
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     },
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L4"
-     },
-     {
-      "name": "H1"
-     }
-    ],
-    [
-     {
-      "name": "L4"
      },
      {
       "name": "L2"
@@ -67,21 +21,21 @@
       "charge": 0
      },
      {
-      "name": "L1"
-     },
-     {
       "name": "L4"
      },
      {
-      "name": "L2"
+      "name": "H1"
+     },
+     {
+      "name": "H2"
      }
     ],
     [
      {
-      "name": "L4"
+      "name": "H2"
      },
      {
-      "name": "L4"
+      "name": "H3"
      },
      {
       "name": "L2"
@@ -94,41 +48,87 @@
      },
      {
       "name": "L4"
-     },
-     {
-      "name": "L2"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     },
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L4"
-     },
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
      },
      {
       "name": "H1"
      }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     }
     ]
    ],
    "paddingPositions": [
-    54,
-    186,
-    204,
-    47,
-    289
+    574,
+    1296,
+    636,
+    985,
+    997
    ],
    "gameType": "basegame",
    "anticipation": [
@@ -183,13 +183,17 @@
   {
    "index": 2,
    "type": "winInfo",
-   "totalWin": 90,
+   "totalWin": 40,
    "wins": [
     {
      "symbol": "L3",
-     "clusterSize": 5,
-     "win": 50,
+     "clusterSize": 4,
+     "win": 40,
      "positions": [
+      {
+       "reel": 0,
+       "row": 2
+      },
       {
        "reel": 0,
        "row": 3
@@ -201,46 +205,6 @@
       {
        "reel": 2,
        "row": 3
-      },
-      {
-       "reel": 3,
-       "row": 3
-      },
-      {
-       "reel": 2,
-       "row": 2
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 5,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 2,
-       "row": 3
-      }
-     }
-    },
-    {
-     "symbol": "L1",
-     "clusterSize": 4,
-     "win": 40,
-     "positions": [
-      {
-       "reel": 1,
-       "row": 4
-      },
-      {
-       "reel": 2,
-       "row": 4
-      },
-      {
-       "reel": 3,
-       "row": 4
-      },
-      {
-       "reel": 2,
-       "row": 3
       }
      ],
      "meta": {
@@ -248,8 +212,8 @@
       "clusterMult": 4,
       "winWithoutMult": 10,
       "overlay": {
-       "reel": 2,
-       "row": 4
+       "reel": 1,
+       "row": 3
       }
      }
     }
@@ -258,7 +222,7 @@
   {
    "index": 3,
    "type": "updateTumbleWin",
-   "amount": 90
+   "amount": 40
   },
   {
    "index": 4,
@@ -266,6 +230,13 @@
    "gridMultipliers": [
     [
      0,
+     2,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
      0,
      2,
      0,
@@ -275,21 +246,14 @@
      0,
      0,
      2,
-     2,
-     0
-    ],
-    [
      0,
-     2,
-     2,
-     2,
      0
     ],
     [
      0,
      0,
-     2,
-     2,
+     0,
+     0,
      0
     ],
     [
@@ -305,7 +269,7 @@
    "index": 5,
    "type": "wildMove",
    "from": {
-    "reel": 2,
+    "reel": 0,
     "row": 3
    },
    "to": {
@@ -320,143 +284,45 @@
    "newSymbols": [
     [
      {
-      "name": "L1"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     }
-    ],
-    [
-     {
-      "name": "L1"
+      "name": "H1"
      },
      {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
+      "name": "H2"
      }
     ],
+    [],
     [
      {
-      "name": "L4"
-     },
-     {
-      "name": "L4"
+      "name": "H1"
      }
     ],
+    [],
     []
    ],
    "explodingSymbols": [
     {
      "reel": 0,
-     "row": 3
-    },
-    {
-     "reel": 1,
-     "row": 4
-    },
-    {
-     "reel": 2,
      "row": 2
     },
     {
-     "reel": 2,
+     "reel": 0,
      "row": 3
     },
     {
      "reel": 2,
-     "row": 4
-    },
-    {
-     "reel": 3,
      "row": 3
-    },
-    {
-     "reel": 3,
-     "row": 4
     }
    ]
   },
   {
    "index": 7,
    "type": "winInfo",
-   "totalWin": 230,
+   "totalWin": 70,
    "wins": [
     {
-     "symbol": "L4",
-     "clusterSize": 4,
-     "win": 50,
-     "positions": [
-      {
-       "reel": 1,
-       "row": 5
-      },
-      {
-       "reel": 2,
-       "row": 5
-      },
-      {
-       "reel": 3,
-       "row": 5
-      },
-      {
-       "reel": 1,
-       "row": 4
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 5,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 2,
-       "row": 5
-      }
-     }
-    },
-    {
-     "symbol": "L4",
-     "clusterSize": 5,
-     "win": 70,
-     "positions": [
-      {
-       "reel": 2,
-       "row": 3
-      },
-      {
-       "reel": 3,
-       "row": 3
-      },
-      {
-       "reel": 4,
-       "row": 3
-      },
-      {
-       "reel": 3,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 1
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 7,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 3,
-       "row": 2
-      }
-     }
-    },
-    {
      "symbol": "L2",
-     "clusterSize": 6,
-     "win": 110,
+     "clusterSize": 4,
+     "win": 70,
      "positions": [
       {
        "reel": 0,
@@ -467,29 +333,21 @@
        "row": 3
       },
       {
-       "reel": 1,
-       "row": 4
-      },
-      {
        "reel": 2,
-       "row": 4
+       "row": 3
       },
       {
-       "reel": 3,
-       "row": 4
-      },
-      {
-       "reel": 4,
-       "row": 4
+       "reel": 1,
+       "row": 2
       }
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 11,
+      "clusterMult": 7,
       "winWithoutMult": 10,
       "overlay": {
-       "reel": 2,
-       "row": 4
+       "reel": 1,
+       "row": 3
       }
      }
     }
@@ -498,12 +356,26 @@
   {
    "index": 8,
    "type": "updateTumbleWin",
-   "amount": 320
+   "amount": 110
   },
   {
    "index": 9,
    "type": "updateGrid",
    "gridMultipliers": [
+    [
+     0,
+     2,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     4,
+     0,
+     0
+    ],
     [
      0,
      0,
@@ -514,29 +386,15 @@
     [
      0,
      0,
-     4,
-     4,
-     2
-    ],
-    [
      0,
-     2,
-     4,
-     4,
-     2
-    ],
-    [
-     2,
-     2,
-     4,
-     4,
-     2
+     0,
+     0
     ],
     [
      0,
      0,
-     2,
-     2,
+     0,
+     0,
      0
     ]
    ]
@@ -546,7 +404,7 @@
    "type": "wildMove",
    "from": {
     "reel": 1,
-    "row": 4
+    "row": 3
    },
    "to": {
     "reel": 2,
@@ -560,53 +418,20 @@
    "newSymbols": [
     [
      {
-      "name": "H3"
-     }
-    ],
-    [
-     {
-      "name": "H2"
-     },
-     {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
-     }
-    ],
-    [
-     {
-      "name": "H2"
-     },
-     {
-      "name": "H3"
-     }
-    ],
-    [
-     {
-      "name": "H2"
-     },
-     {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     }
-    ],
-    [
-     {
-      "name": "L3"
-     },
-     {
       "name": "L4"
      }
-    ]
+    ],
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [],
+    [],
+    []
    ],
    "explodingSymbols": [
     {
@@ -615,199 +440,18 @@
     },
     {
      "reel": 1,
-     "row": 3
-    },
-    {
-     "reel": 1,
-     "row": 4
-    },
-    {
-     "reel": 1,
-     "row": 5
-    },
-    {
-     "reel": 2,
-     "row": 4
-    },
-    {
-     "reel": 2,
-     "row": 5
-    },
-    {
-     "reel": 3,
-     "row": 1
-    },
-    {
-     "reel": 3,
      "row": 2
     },
     {
-     "reel": 3,
+     "reel": 1,
      "row": 3
-    },
-    {
-     "reel": 3,
-     "row": 4
-    },
-    {
-     "reel": 3,
-     "row": 5
-    },
-    {
-     "reel": 4,
-     "row": 3
-    },
-    {
-     "reel": 4,
-     "row": 4
     }
    ]
   },
   {
    "index": 12,
    "type": "winInfo",
-   "totalWin": 70,
-   "wins": [
-    {
-     "symbol": "L1",
-     "clusterSize": 5,
-     "win": 70,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 0,
-       "row": 2
-      },
-      {
-       "reel": 1,
-       "row": 2
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 2
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 7,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 1,
-       "row": 2
-      }
-     }
-    }
-   ]
-  },
-  {
-   "index": 13,
-   "type": "updateTumbleWin",
-   "amount": 390
-  },
-  {
-   "index": 14,
-   "type": "updateGrid",
-   "gridMultipliers": [
-    [
-     2,
-     2,
-     4,
-     0,
-     0
-    ],
-    [
-     0,
-     2,
-     4,
-     4,
-     2
-    ],
-    [
-     0,
-     4,
-     4,
-     4,
-     2
-    ],
-    [
-     2,
-     4,
-     4,
-     4,
-     2
-    ],
-    [
-     0,
-     0,
-     2,
-     2,
-     0
-    ]
-   ]
-  },
-  {
-   "index": 15,
-   "type": "tumbleBoard",
-   "newSymbols": [
-    [
-     {
-      "name": "H1"
-     },
-     {
-      "name": "H2"
-     }
-    ],
-    [
-     {
-      "name": "H1"
-     }
-    ],
-    [
-     {
-      "name": "H1"
-     }
-    ],
-    [
-     {
-      "name": "H1"
-     }
-    ],
-    []
-   ],
-   "explodingSymbols": [
-    {
-     "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
-     "row": 2
-    },
-    {
-     "reel": 1,
-     "row": 2
-    },
-    {
-     "reel": 2,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 2
-    }
-   ]
-  },
-  {
-   "index": 16,
-   "type": "winInfo",
-   "totalWin": 540,
+   "totalWin": 740,
    "wins": [
     {
      "symbol": "H2",
@@ -816,7 +460,11 @@
      "positions": [
       {
        "reel": 0,
-       "row": 1
+       "row": 2
+      },
+      {
+       "reel": 1,
+       "row": 2
       },
       {
        "reel": 1,
@@ -824,10 +472,6 @@
       },
       {
        "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
        "row": 1
       }
      ],
@@ -836,15 +480,190 @@
       "clusterMult": 6,
       "winWithoutMult": 30,
       "overlay": {
-       "reel": 2,
+       "reel": 1,
        "row": 1
       }
      }
     },
     {
      "symbol": "H3",
+     "clusterSize": 5,
+     "win": 560,
+     "positions": [
+      {
+       "reel": 0,
+       "row": 3
+      },
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 14,
+      "winWithoutMult": 40,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "type": "updateTumbleWin",
+   "amount": 850
+  },
+  {
+   "index": 14,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     8,
+     0,
+     0
+    ],
+    [
+     2,
+     4,
+     8,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     8,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 15,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 3
+   },
+   "to": {
+    "reel": 1,
+    "row": 2
+   },
+   "charge": 3
+  },
+  {
+   "index": 16,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 0,
+     "row": 2
+    },
+    {
+     "reel": 0,
+     "row": 3
+    },
+    {
+     "reel": 1,
+     "row": 1
+    },
+    {
+     "reel": 1,
+     "row": 3
+    },
+    {
+     "reel": 2,
+     "row": 1
+    },
+    {
+     "reel": 2,
+     "row": 2
+    },
+    {
+     "reel": 2,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 2
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "type": "winInfo",
+   "totalWin": 990,
+   "wins": [
+    {
+     "symbol": "L4",
      "clusterSize": 4,
-     "win": 360,
+     "win": 120,
      "positions": [
       {
        "reel": 0,
@@ -859,100 +678,146 @@
        "row": 2
       },
       {
-       "reel": 3,
-       "row": 2
+       "reel": 1,
+       "row": 1
       }
      ],
      "meta": {
       "globalMult": 1,
       "clusterMult": 12,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 1,
+       "row": 2
+      }
+     }
+    },
+    {
+     "symbol": "H1",
+     "clusterSize": 5,
+     "win": 870,
+     "positions": [
+      {
+       "reel": 0,
+       "row": 3
+      },
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 1,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 29,
       "winWithoutMult": 30,
       "overlay": {
-       "reel": 2,
-       "row": 2
+       "reel": 1,
+       "row": 3
       }
      }
     }
    ]
   },
   {
-   "index": 17,
+   "index": 18,
    "type": "updateTumbleWin",
-   "amount": 930
+   "amount": 1840
   },
   {
-   "index": 18,
+   "index": 19,
    "type": "updateGrid",
    "gridMultipliers": [
     [
+     0,
+     8,
+     16,
+     0,
+     0
+    ],
+    [
      4,
-     4,
-     4,
+     8,
+     16,
      0,
      0
     ],
     [
      2,
      4,
-     4,
-     4,
-     2
+     16,
+     0,
+     0
     ],
     [
+     0,
      2,
-     8,
-     4,
-     4,
-     2
-    ],
-    [
-     4,
-     8,
-     4,
-     4,
-     2
+     2,
+     0,
+     0
     ],
     [
      0,
      0,
-     2,
-     2,
+     0,
+     0,
      0
     ]
    ]
   },
   {
-   "index": 19,
+   "index": 20,
+   "type": "wildMove",
+   "from": {
+    "reel": 1,
+    "row": 2
+   },
+   "to": {
+    "reel": 1,
+    "row": 1
+   },
+   "charge": 4
+  },
+  {
+   "index": 21,
    "type": "tumbleBoard",
    "newSymbols": [
     [
      {
-      "name": "L3"
+      "name": "H3"
      },
      {
-      "name": "L4"
+      "name": "L1"
      }
     ],
     [
      {
-      "name": "L3"
+      "name": "L1"
      },
      {
-      "name": "L4"
+      "name": "L2"
      }
     ],
     [
      {
-      "name": "L3"
+      "name": "H3"
      },
      {
-      "name": "L4"
+      "name": "L1"
      }
     ],
     [
-     {
-      "name": "L3"
-     },
      {
       "name": "L4"
      }
@@ -962,370 +827,181 @@
    "explodingSymbols": [
     {
      "reel": 0,
-     "row": 1
+     "row": 2
     },
     {
      "reel": 0,
-     "row": 2
-    },
-    {
-     "reel": 1,
-     "row": 1
+     "row": 3
     },
     {
      "reel": 1,
      "row": 2
     },
     {
-     "reel": 2,
-     "row": 1
+     "reel": 1,
+     "row": 3
     },
     {
      "reel": 2,
      "row": 2
     },
     {
-     "reel": 3,
-     "row": 1
+     "reel": 2,
+     "row": 3
     },
     {
      "reel": 3,
-     "row": 2
+     "row": 3
     }
    ]
-  },
-  {
-   "index": 20,
-   "type": "winInfo",
-   "totalWin": 610,
-   "wins": [
-    {
-     "symbol": "L4",
-     "clusterSize": 5,
-     "win": 130,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 1,
-       "row": 1
-      },
-      {
-       "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
-       "row": 1
-      },
-      {
-       "reel": 4,
-       "row": 1
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 13,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 2,
-       "row": 1
-      }
-     }
-    },
-    {
-     "symbol": "H1",
-     "clusterSize": 4,
-     "win": 480,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 2
-      },
-      {
-       "reel": 1,
-       "row": 2
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 2
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 24,
-      "winWithoutMult": 20,
-      "overlay": {
-       "reel": 2,
-       "row": 2
-      }
-     }
-    }
-   ]
-  },
-  {
-   "index": 21,
-   "type": "updateTumbleWin",
-   "amount": 1540
   },
   {
    "index": 22,
-   "type": "updateGrid",
-   "gridMultipliers": [
-    [
-     8,
-     8,
-     4,
-     0,
-     0
-    ],
-    [
-     4,
-     8,
-     4,
-     4,
-     2
-    ],
-    [
-     4,
-     16,
-     4,
-     4,
-     2
-    ],
-    [
-     8,
-     16,
-     4,
-     4,
-     2
-    ],
-    [
-     2,
-     0,
-     2,
-     2,
-     0
-    ]
-   ]
-  },
-  {
-   "index": 23,
-   "type": "tumbleBoard",
-   "newSymbols": [
-    [
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L2"
-     }
-    ],
-    [
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L2"
-     }
-    ],
-    [
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L2"
-     }
-    ],
-    [
-     {
-      "name": "L1"
-     },
-     {
-      "name": "L2"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     }
-    ]
-   ],
-   "explodingSymbols": [
-    {
-     "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
-     "row": 2
-    },
-    {
-     "reel": 1,
-     "row": 1
-    },
-    {
-     "reel": 1,
-     "row": 2
-    },
-    {
-     "reel": 2,
-     "row": 1
-    },
-    {
-     "reel": 2,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 1
-    },
-    {
-     "reel": 3,
-     "row": 2
-    },
-    {
-     "reel": 4,
-     "row": 1
-    }
-   ]
-  },
-  {
-   "index": 24,
    "type": "winInfo",
-   "totalWin": 720,
+   "totalWin": 760,
    "wins": [
     {
      "symbol": "L2",
-     "clusterSize": 4,
-     "win": 240,
+     "clusterSize": 5,
+     "win": 260,
      "positions": [
       {
        "reel": 0,
-       "row": 1
+       "row": 2
       },
       {
        "reel": 1,
-       "row": 1
+       "row": 2
       },
       {
        "reel": 2,
-       "row": 1
+       "row": 2
       },
       {
        "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 1,
        "row": 1
       }
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 24,
+      "clusterMult": 26,
       "winWithoutMult": 10,
       "overlay": {
-       "reel": 2,
-       "row": 1
+       "reel": 1,
+       "row": 2
       }
      }
     },
     {
      "symbol": "L3",
      "clusterSize": 4,
-     "win": 480,
+     "win": 500,
      "positions": [
       {
        "reel": 0,
-       "row": 2
+       "row": 3
       },
       {
        "reel": 1,
-       "row": 2
+       "row": 3
       },
       {
        "reel": 2,
-       "row": 2
+       "row": 3
       },
       {
        "reel": 3,
-       "row": 2
+       "row": 3
       }
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 48,
+      "clusterMult": 50,
       "winWithoutMult": 10,
       "overlay": {
        "reel": 2,
-       "row": 2
+       "row": 3
       }
      }
     }
    ]
   },
   {
-   "index": 25,
+   "index": 23,
    "type": "updateTumbleWin",
-   "amount": 2260
+   "amount": 2600
   },
   {
-   "index": 26,
+   "index": 24,
    "type": "updateGrid",
    "gridMultipliers": [
     [
+     0,
      16,
-     16,
-     4,
+     32,
      0,
      0
     ],
     [
      8,
      16,
-     4,
-     4,
-     2
+     32,
+     0,
+     0
     ],
     [
+     2,
      8,
      32,
-     4,
-     4,
-     2
-    ],
-    [
-     16,
-     32,
-     4,
-     4,
-     2
-    ],
-    [
-     2,
      0,
-     2,
-     2,
+     0
+    ],
+    [
+     0,
+     4,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
      0
     ]
    ]
   },
   {
-   "index": 27,
+   "index": 25,
+   "type": "wildMove",
+   "from": {
+    "reel": 1,
+    "row": 1
+   },
+   "to": {
+    "reel": 0,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 26,
    "type": "tumbleBoard",
    "newSymbols": [
     [
      {
       "name": "H2"
-     },
-     {
-      "name": "H3"
      }
     ],
     [
+     {
+      "name": "H1"
+     },
      {
       "name": "H2"
      },
@@ -1335,18 +1011,18 @@
     ],
     [
      {
-      "name": "H2"
+      "name": "H1"
      },
      {
-      "name": "H3"
+      "name": "H2"
      }
     ],
     [
      {
-      "name": "H2"
+      "name": "L2"
      },
      {
-      "name": "H3"
+      "name": "L3"
      }
     ],
     []
@@ -1354,11 +1030,7 @@
    "explodingSymbols": [
     {
      "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
-     "row": 2
+     "row": 3
     },
     {
      "reel": 1,
@@ -1369,139 +1041,164 @@
      "row": 2
     },
     {
-     "reel": 2,
-     "row": 1
+     "reel": 1,
+     "row": 3
     },
     {
      "reel": 2,
      "row": 2
     },
     {
-     "reel": 3,
-     "row": 1
+     "reel": 2,
+     "row": 3
     },
     {
      "reel": 3,
      "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 3
     }
    ]
   },
   {
-   "index": 28,
+   "index": 27,
    "type": "winInfo",
-   "totalWin": 2400,
+   "totalWin": 2370,
    "wins": [
     {
      "symbol": "H3",
      "clusterSize": 4,
-     "win": 1440,
+     "win": 1230,
      "positions": [
       {
        "reel": 0,
        "row": 1
       },
       {
+       "reel": 0,
+       "row": 2
+      },
+      {
        "reel": 1,
-       "row": 1
+       "row": 2
       },
       {
        "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
-       "row": 1
+       "row": 2
       }
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 48,
+      "clusterMult": 41,
       "winWithoutMult": 30,
       "overlay": {
-       "reel": 2,
-       "row": 1
+       "reel": 1,
+       "row": 2
       }
      }
     },
     {
      "symbol": "L1",
-     "clusterSize": 4,
-     "win": 960,
+     "clusterSize": 6,
+     "win": 1140,
      "positions": [
       {
        "reel": 0,
-       "row": 2
+       "row": 3
       },
       {
        "reel": 1,
-       "row": 2
+       "row": 3
       },
       {
        "reel": 2,
-       "row": 2
+       "row": 3
       },
       {
-       "reel": 3,
+       "reel": 2,
+       "row": 4
+      },
+      {
+       "reel": 1,
+       "row": 4
+      },
+      {
+       "reel": 0,
        "row": 2
       }
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 96,
+      "clusterMult": 114,
       "winWithoutMult": 10,
       "overlay": {
-       "reel": 2,
-       "row": 2
+       "reel": 1,
+       "row": 3
       }
      }
     }
    ]
   },
   {
-   "index": 29,
+   "index": 28,
    "type": "updateTumbleWin",
-   "amount": 4660
+   "amount": 4970
   },
   {
-   "index": 30,
+   "index": 29,
    "type": "updateGrid",
    "gridMultipliers": [
     [
+     2,
      32,
+     64,
+     0,
+     0
+    ],
+    [
+     8,
      32,
+     64,
+     2,
+     0
+    ],
+    [
+     2,
+     16,
+     64,
+     2,
+     0
+    ],
+    [
+     0,
+     4,
      4,
      0,
      0
     ],
     [
-     16,
-     32,
-     4,
-     4,
-     2
-    ],
-    [
-     16,
-     64,
-     4,
-     4,
-     2
-    ],
-    [
-     32,
-     64,
-     4,
-     4,
-     2
-    ],
-    [
-     2,
      0,
-     2,
-     2,
+     0,
+     0,
+     0,
      0
     ]
    ]
+  },
+  {
+   "index": 30,
+   "type": "wildMove",
+   "from": {
+    "reel": 0,
+    "row": 2
+   },
+   "to": {
+    "reel": 0,
+    "row": 2
+   },
+   "charge": 4
   },
   {
    "index": 31,
@@ -1517,28 +1214,27 @@
     ],
     [
      {
-      "name": "L4"
+      "name": "L2"
      },
      {
-      "name": "H1"
+      "name": "L3"
+     },
+     {
+      "name": "L4"
      }
     ],
     [
      {
-      "name": "L4"
+      "name": "L2"
      },
      {
-      "name": "H1"
-     }
-    ],
-    [
-     {
-      "name": "L4"
+      "name": "L3"
      },
      {
-      "name": "H1"
+      "name": "L4"
      }
     ],
+    [],
     []
    ],
    "explodingSymbols": [
@@ -1548,845 +1244,7 @@
     },
     {
      "reel": 0,
-     "row": 2
-    },
-    {
-     "reel": 1,
-     "row": 1
-    },
-    {
-     "reel": 1,
-     "row": 2
-    },
-    {
-     "reel": 2,
-     "row": 1
-    },
-    {
-     "reel": 2,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 1
-    },
-    {
-     "reel": 3,
-     "row": 2
-    }
-   ]
-  },
-  {
-   "index": 32,
-   "type": "winInfo",
-   "totalWin": 7680,
-   "wins": [
-    {
-     "symbol": "H1",
-     "clusterSize": 4,
-     "win": 1920,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 1,
-       "row": 1
-      },
-      {
-       "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
-       "row": 1
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 96,
-      "winWithoutMult": 20,
-      "overlay": {
-       "reel": 2,
-       "row": 1
-      }
-     }
-    },
-    {
-     "symbol": "H2",
-     "clusterSize": 4,
-     "win": 5760,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 2
-      },
-      {
-       "reel": 1,
-       "row": 2
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 2
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 192,
-      "winWithoutMult": 30,
-      "overlay": {
-       "reel": 2,
-       "row": 2
-      }
-     }
-    }
-   ]
-  },
-  {
-   "index": 33,
-   "type": "updateTumbleWin",
-   "amount": 12340
-  },
-  {
-   "index": 34,
-   "type": "updateGrid",
-   "gridMultipliers": [
-    [
-     64,
-     64,
-     4,
-     0,
-     0
-    ],
-    [
-     32,
-     64,
-     4,
-     4,
-     2
-    ],
-    [
-     32,
-     128,
-     4,
-     4,
-     2
-    ],
-    [
-     64,
-     128,
-     4,
-     4,
-     2
-    ],
-    [
-     2,
-     0,
-     2,
-     2,
-     0
-    ]
-   ]
-  },
-  {
-   "index": 35,
-   "type": "tumbleBoard",
-   "newSymbols": [
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     }
-    ],
-    []
-   ],
-   "explodingSymbols": [
-    {
-     "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
-     "row": 2
-    },
-    {
-     "reel": 1,
-     "row": 1
-    },
-    {
-     "reel": 1,
-     "row": 2
-    },
-    {
-     "reel": 2,
-     "row": 1
-    },
-    {
-     "reel": 2,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 1
-    },
-    {
-     "reel": 3,
-     "row": 2
-    }
-   ]
-  },
-  {
-   "index": 36,
-   "type": "winInfo",
-   "totalWin": 5820,
-   "wins": [
-    {
-     "symbol": "L3",
-     "clusterSize": 5,
-     "win": 1940,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 1,
-       "row": 1
-      },
-      {
-       "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
-       "row": 1
-      },
-      {
-       "reel": 4,
-       "row": 1
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 194,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 2,
-       "row": 1
-      }
-     }
-    },
-    {
-     "symbol": "L4",
-     "clusterSize": 5,
-     "win": 3880,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 2
-      },
-      {
-       "reel": 1,
-       "row": 2
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 2
-      },
-      {
-       "reel": 0,
-       "row": 3
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 388,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 1,
-       "row": 2
-      }
-     }
-    }
-   ]
-  },
-  {
-   "index": 37,
-   "type": "updateTumbleWin",
-   "amount": 18160
-  },
-  {
-   "index": 38,
-   "type": "updateGrid",
-   "gridMultipliers": [
-    [
-     128,
-     128,
-     8,
-     0,
-     0
-    ],
-    [
-     64,
-     128,
-     4,
-     4,
-     2
-    ],
-    [
-     64,
-     256,
-     4,
-     4,
-     2
-    ],
-    [
-     128,
-     256,
-     4,
-     4,
-     2
-    ],
-    [
-     4,
-     0,
-     2,
-     2,
-     0
-    ]
-   ]
-  },
-  {
-   "index": 39,
-   "type": "tumbleBoard",
-   "newSymbols": [
-    [
-     {
-      "name": "H2"
-     },
-     {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
-     }
-    ],
-    [
-     {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
-     }
-    ],
-    [
-     {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
-     }
-    ],
-    [
-     {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
-     }
-    ],
-    [
-     {
-      "name": "L1"
-     }
-    ]
-   ],
-   "explodingSymbols": [
-    {
-     "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
-     "row": 2
-    },
-    {
-     "reel": 0,
      "row": 3
-    },
-    {
-     "reel": 1,
-     "row": 1
-    },
-    {
-     "reel": 1,
-     "row": 2
-    },
-    {
-     "reel": 2,
-     "row": 1
-    },
-    {
-     "reel": 2,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 1
-    },
-    {
-     "reel": 3,
-     "row": 2
-    },
-    {
-     "reel": 4,
-     "row": 1
-    }
-   ]
-  },
-  {
-   "index": 40,
-   "type": "winInfo",
-   "totalWin": 13300,
-   "wins": [
-    {
-     "symbol": "L2",
-     "clusterSize": 9,
-     "win": 13300,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 3
-      },
-      {
-       "reel": 1,
-       "row": 3
-      },
-      {
-       "reel": 2,
-       "row": 3
-      },
-      {
-       "reel": 3,
-       "row": 3
-      },
-      {
-       "reel": 3,
-       "row": 2
-      },
-      {
-       "reel": 4,
-       "row": 2
-      },
-      {
-       "reel": 4,
-       "row": 1
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 1,
-       "row": 2
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 665,
-      "winWithoutMult": 20,
-      "overlay": {
-       "reel": 2,
-       "row": 2
-      }
-     }
-    }
-   ]
-  },
-  {
-   "index": 41,
-   "type": "updateTumbleWin",
-   "amount": 31460
-  },
-  {
-   "index": 42,
-   "type": "updateGrid",
-   "gridMultipliers": [
-    [
-     128,
-     128,
-     16,
-     0,
-     0
-    ],
-    [
-     64,
-     256,
-     8,
-     4,
-     2
-    ],
-    [
-     64,
-     512,
-     8,
-     4,
-     2
-    ],
-    [
-     128,
-     512,
-     8,
-     4,
-     2
-    ],
-    [
-     8,
-     2,
-     2,
-     2,
-     0
-    ]
-   ]
-  },
-  {
-   "index": 43,
-   "type": "tumbleBoard",
-   "newSymbols": [
-    [
-     {
-      "name": "H1"
-     }
-    ],
-    [
-     {
-      "name": "H1"
-     },
-     {
-      "name": "H2"
-     }
-    ],
-    [
-     {
-      "name": "H1"
-     },
-     {
-      "name": "H2"
-     }
-    ],
-    [
-     {
-      "name": "H1"
-     },
-     {
-      "name": "H2"
-     }
-    ],
-    [
-     {
-      "name": "H2"
-     },
-     {
-      "name": "H3"
-     }
-    ]
-   ],
-   "explodingSymbols": [
-    {
-     "reel": 0,
-     "row": 3
-    },
-    {
-     "reel": 1,
-     "row": 2
-    },
-    {
-     "reel": 1,
-     "row": 3
-    },
-    {
-     "reel": 2,
-     "row": 2
-    },
-    {
-     "reel": 2,
-     "row": 3
-    },
-    {
-     "reel": 3,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 3
-    },
-    {
-     "reel": 4,
-     "row": 1
-    },
-    {
-     "reel": 4,
-     "row": 2
-    }
-   ]
-  },
-  {
-   "index": 44,
-   "type": "winInfo",
-   "totalWin": 54200,
-   "wins": [
-    {
-     "symbol": "H2",
-     "clusterSize": 4,
-     "win": 11520,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 1,
-       "row": 1
-      },
-      {
-       "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
-       "row": 1
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 384,
-      "winWithoutMult": 30,
-      "overlay": {
-       "reel": 2,
-       "row": 1
-      }
-     }
-    },
-    {
-     "symbol": "H3",
-     "clusterSize": 4,
-     "win": 42240,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 2
-      },
-      {
-       "reel": 1,
-       "row": 2
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 2
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 1408,
-      "winWithoutMult": 30,
-      "overlay": {
-       "reel": 2,
-       "row": 2
-      }
-     }
-    },
-    {
-     "symbol": "L1",
-     "clusterSize": 5,
-     "win": 440,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 3
-      },
-      {
-       "reel": 1,
-       "row": 3
-      },
-      {
-       "reel": 2,
-       "row": 3
-      },
-      {
-       "reel": 3,
-       "row": 3
-      },
-      {
-       "reel": 1,
-       "row": 4
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 44,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 1,
-       "row": 3
-      }
-     }
-    }
-   ]
-  },
-  {
-   "index": 45,
-   "type": "updateTumbleWin",
-   "amount": 85660
-  },
-  {
-   "index": 46,
-   "type": "updateGrid",
-   "gridMultipliers": [
-    [
-     256,
-     256,
-     32,
-     0,
-     0
-    ],
-    [
-     128,
-     512,
-     16,
-     8,
-     2
-    ],
-    [
-     128,
-     1024,
-     16,
-     4,
-     2
-    ],
-    [
-     256,
-     1024,
-     16,
-     4,
-     2
-    ],
-    [
-     8,
-     2,
-     2,
-     2,
-     0
-    ]
-   ]
-  },
-  {
-   "index": 47,
-   "type": "tumbleBoard",
-   "newSymbols": [
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     },
-     {
-      "name": "L4"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     },
-     {
-      "name": "L4"
-     },
-     {
-      "name": "H2"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     },
-     {
-      "name": "L4"
-     }
-    ],
-    [
-     {
-      "name": "L2"
-     },
-     {
-      "name": "L3"
-     },
-     {
-      "name": "L4"
-     }
-    ],
-    []
-   ],
-   "explodingSymbols": [
-    {
-     "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
-     "row": 2
-    },
-    {
-     "reel": 0,
-     "row": 3
-    },
-    {
-     "reel": 1,
-     "row": 1
     },
     {
      "reel": 1,
@@ -2402,10 +1260,6 @@
     },
     {
      "reel": 2,
-     "row": 1
-    },
-    {
-     "reel": 2,
      "row": 2
     },
     {
@@ -2413,67 +1267,27 @@
      "row": 3
     },
     {
-     "reel": 3,
-     "row": 1
-    },
-    {
-     "reel": 3,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 3
+     "reel": 2,
+     "row": 4
     }
    ]
   },
   {
-   "index": 48,
+   "index": 32,
    "type": "winInfo",
-   "totalWin": 35840,
+   "totalWin": 840,
    "wins": [
-    {
-     "symbol": "L3",
-     "clusterSize": 4,
-     "win": 7680,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 1,
-       "row": 1
-      },
-      {
-       "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
-       "row": 1
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 768,
-      "winWithoutMult": 10,
-      "overlay": {
-       "reel": 2,
-       "row": 1
-      }
-     }
-    },
     {
      "symbol": "L4",
      "clusterSize": 4,
-     "win": 28160,
+     "win": 840,
      "positions": [
       {
-       "reel": 0,
+       "reel": 1,
        "row": 2
       },
       {
-       "reel": 1,
+       "reel": 0,
        "row": 2
       },
       {
@@ -2487,7 +1301,7 @@
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 2816,
+      "clusterMult": 84,
       "winWithoutMult": 10,
       "overlay": {
        "reel": 2,
@@ -2498,83 +1312,80 @@
    ]
   },
   {
-   "index": 49,
+   "index": 33,
    "type": "updateTumbleWin",
-   "amount": 121500
+   "amount": 5810
   },
   {
-   "index": 50,
+   "index": 34,
    "type": "updateGrid",
    "gridMultipliers": [
     [
-     512,
-     512,
-     32,
+     2,
+     64,
+     64,
      0,
      0
     ],
     [
-     256,
-     1024,
-     16,
      8,
-     2
+     64,
+     64,
+     2,
+     0
     ],
     [
-     256,
-     2048,
-     16,
-     4,
-     2
+     2,
+     32,
+     64,
+     2,
+     0
     ],
     [
-     512,
-     2048,
-     16,
-     4,
-     2
-    ],
-    [
+     0,
      8,
-     2,
-     2,
-     2,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
      0
     ]
    ]
   },
   {
-   "index": 51,
+   "index": 35,
+   "type": "wildMove",
+   "from": {
+    "reel": 0,
+    "row": 2
+   },
+   "to": {
+    "reel": 2,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 36,
    "type": "tumbleBoard",
    "newSymbols": [
     [
      {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
+      "name": "L3"
      }
     ],
     [
      {
-      "name": "H3"
-     },
-     {
       "name": "L1"
      }
     ],
+    [],
     [
-     {
-      "name": "H3"
-     },
-     {
-      "name": "L1"
-     }
-    ],
-    [
-     {
-      "name": "H3"
-     },
      {
       "name": "L1"
      }
@@ -2584,31 +1395,11 @@
    "explodingSymbols": [
     {
      "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
      "row": 2
     },
     {
      "reel": 1,
-     "row": 1
-    },
-    {
-     "reel": 1,
      "row": 2
-    },
-    {
-     "reel": 2,
-     "row": 1
-    },
-    {
-     "reel": 2,
-     "row": 2
-    },
-    {
-     "reel": 3,
-     "row": 1
     },
     {
      "reel": 3,
@@ -2617,51 +1408,391 @@
    ]
   },
   {
-   "index": 52,
+   "index": 37,
    "type": "winInfo",
-   "totalWin": 71680,
+   "totalWin": 4340,
    "wins": [
     {
-     "symbol": "L1",
+     "symbol": "H1",
      "clusterSize": 4,
-     "win": 15360,
+     "win": 3280,
      "positions": [
       {
-       "reel": 0,
-       "row": 1
-      },
-      {
        "reel": 1,
-       "row": 1
+       "row": 3
       },
       {
        "reel": 2,
-       "row": 1
+       "row": 3
       },
       {
        "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 164,
+      "winWithoutMult": 20,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    },
+    {
+     "symbol": "L3",
+     "clusterSize": 4,
+     "win": 1060,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 2,
        "row": 1
       }
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 1536,
+      "clusterMult": 106,
       "winWithoutMult": 10,
       "overlay": {
        "reel": 2,
+       "row": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "type": "updateTumbleWin",
+   "amount": 10150
+  },
+  {
+   "index": 39,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     2,
+     64,
+     64,
+     0,
+     0
+    ],
+    [
+     8,
+     128,
+     128,
+     2,
+     0
+    ],
+    [
+     4,
+     64,
+     128,
+     2,
+     0
+    ],
+    [
+     0,
+     16,
+     8,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 40,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 2
+   },
+   "to": {
+    "reel": 1,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 41,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [
+     {
+      "name": "H3"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 1,
+     "row": 3
+    },
+    {
+     "reel": 2,
+     "row": 1
+    },
+    {
+     "reel": 2,
+     "row": 2
+    },
+    {
+     "reel": 2,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 3
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "type": "winInfo",
+   "totalWin": 6080,
+   "wins": [
+    {
+     "symbol": "L1",
+     "clusterSize": 4,
+     "win": 2160,
+     "positions": [
+      {
+       "reel": 1,
        "row": 1
+      },
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 216,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 2
       }
      }
     },
     {
      "symbol": "L2",
      "clusterSize": 4,
-     "win": 56320,
+     "win": 3920,
      "positions": [
       {
-       "reel": 0,
-       "row": 2
+       "reel": 1,
+       "row": 3
       },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 1,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 392,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "type": "updateTumbleWin",
+   "amount": 16230
+  },
+  {
+   "index": 44,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     2,
+     64,
+     64,
+     0,
+     0
+    ],
+    [
+     16,
+     256,
+     256,
+     2,
+     0
+    ],
+    [
+     4,
+     128,
+     256,
+     2,
+     0
+    ],
+    [
+     0,
+     32,
+     16,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 45,
+   "type": "wildMove",
+   "from": {
+    "reel": 1,
+    "row": 2
+   },
+   "to": {
+    "reel": 2,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 46,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 1,
+     "row": 1
+    },
+    {
+     "reel": 1,
+     "row": 2
+    },
+    {
+     "reel": 1,
+     "row": 3
+    },
+    {
+     "reel": 2,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 3
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "type": "winInfo",
+   "totalWin": 32280,
+   "wins": [
+    {
+     "symbol": "H2",
+     "clusterSize": 4,
+     "win": 12600,
+     "positions": [
       {
        "reel": 1,
        "row": 2
@@ -2673,15 +1804,239 @@
       {
        "reel": 3,
        "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 1
       }
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 5632,
+      "clusterMult": 420,
+      "winWithoutMult": 30,
+      "overlay": {
+       "reel": 2,
+       "row": 2
+      }
+     }
+    },
+    {
+     "symbol": "H3",
+     "clusterSize": 4,
+     "win": 19680,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 656,
+      "winWithoutMult": 30,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "type": "updateTumbleWin",
+   "amount": 48510
+  },
+  {
+   "index": 49,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     2,
+     64,
+     64,
+     0,
+     0
+    ],
+    [
+     16,
+     512,
+     512,
+     2,
+     0
+    ],
+    [
+     8,
+     256,
+     512,
+     2,
+     0
+    ],
+    [
+     0,
+     64,
+     32,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 50,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 2
+   },
+   "to": {
+    "reel": 2,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 51,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 1,
+     "row": 2
+    },
+    {
+     "reel": 1,
+     "row": 3
+    },
+    {
+     "reel": 2,
+     "row": 1
+    },
+    {
+     "reel": 2,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 3
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "type": "winInfo",
+   "totalWin": 34640,
+   "wins": [
+    {
+     "symbol": "L4",
+     "clusterSize": 4,
+     "win": 8400,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 1
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 840,
       "winWithoutMult": 10,
       "overlay": {
        "reel": 2,
        "row": 2
+      }
+     }
+    },
+    {
+     "symbol": "H1",
+     "clusterSize": 4,
+     "win": 26240,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 1312,
+      "winWithoutMult": 20,
+      "overlay": {
+       "reel": 2,
+       "row": 3
       }
      }
     }
@@ -2690,103 +2045,97 @@
   {
    "index": 53,
    "type": "updateTumbleWin",
-   "amount": 193180
+   "amount": 83150
   },
   {
    "index": 54,
    "type": "updateGrid",
    "gridMultipliers": [
     [
-     1024,
-     1024,
-     32,
+     2,
+     64,
+     64,
      0,
      0
     ],
     [
-     512,
-     2048,
      16,
-     8,
-     2
-    ],
-    [
-     512,
-     4096,
-     16,
-     4,
-     2
-    ],
-    [
      1024,
-     4096,
-     16,
-     4,
-     2
+     1024,
+     2,
+     0
     ],
     [
-     8,
+     16,
+     512,
+     1024,
      2,
-     2,
-     2,
+     0
+    ],
+    [
+     0,
+     128,
+     64,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
      0
     ]
    ]
   },
   {
    "index": 55,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 2
+   },
+   "to": {
+    "reel": 1,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 56,
    "type": "tumbleBoard",
    "newSymbols": [
+    [],
     [
      {
-      "name": "H1"
-     },
-     {
-      "name": "H2"
+      "name": "L1"
      }
     ],
     [
      {
-      "name": "H1"
+      "name": "H3"
      },
      {
-      "name": "H2"
+      "name": "L1"
+     },
+     {
+      "name": "L2"
      }
     ],
     [
      {
-      "name": "H1"
+      "name": "H3"
      },
      {
-      "name": "H2"
-     }
-    ],
-    [
-     {
-      "name": "H1"
-     },
-     {
-      "name": "H2"
+      "name": "L1"
      }
     ],
     []
    ],
    "explodingSymbols": [
     {
-     "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
-     "row": 2
-    },
-    {
      "reel": 1,
-     "row": 1
-    },
-    {
-     "reel": 1,
-     "row": 2
+     "row": 3
     },
     {
      "reel": 2,
@@ -2797,136 +2146,342 @@
      "row": 2
     },
     {
-     "reel": 3,
-     "row": 1
+     "reel": 2,
+     "row": 3
     },
     {
      "reel": 3,
      "row": 2
-    }
-   ]
-  },
-  {
-   "index": 56,
-   "type": "winInfo",
-   "totalWin": 430080,
-   "wins": [
-    {
-     "symbol": "H2",
-     "clusterSize": 4,
-     "win": 92160,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 1,
-       "row": 1
-      },
-      {
-       "reel": 2,
-       "row": 1
-      },
-      {
-       "reel": 3,
-       "row": 1
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 3072,
-      "winWithoutMult": 30,
-      "overlay": {
-       "reel": 2,
-       "row": 1
-      }
-     }
     },
     {
-     "symbol": "H3",
-     "clusterSize": 4,
-     "win": 337920,
-     "positions": [
-      {
-       "reel": 0,
-       "row": 2
-      },
-      {
-       "reel": 1,
-       "row": 2
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 2
-      }
-     ],
-     "meta": {
-      "globalMult": 1,
-      "clusterMult": 11264,
-      "winWithoutMult": 30,
-      "overlay": {
-       "reel": 2,
-       "row": 2
-      }
-     }
+     "reel": 3,
+     "row": 3
     }
    ]
   },
   {
    "index": 57,
-   "type": "updateTumbleWin",
-   "amount": 623260
+   "type": "winInfo",
+   "totalWin": 48160,
+   "wins": [
+    {
+     "symbol": "L2",
+     "clusterSize": 4,
+     "win": 16800,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 1
+      },
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 1680,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 2
+      }
+     }
+    },
+    {
+     "symbol": "L3",
+     "clusterSize": 4,
+     "win": 31360,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 1,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 3136,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
   },
   {
    "index": 58,
+   "type": "updateTumbleWin",
+   "amount": 131310
+  },
+  {
+   "index": 59,
    "type": "updateGrid",
    "gridMultipliers": [
     [
-     2048,
-     2048,
-     32,
+     2,
+     64,
+     64,
      0,
      0
     ],
     [
-     1024,
-     4096,
-     16,
-     8,
-     2
-    ],
-    [
-     1024,
-     4096,
-     16,
-     4,
-     2
-    ],
-    [
+     32,
      2048,
-     4096,
-     16,
-     4,
-     2
+     2048,
+     2,
+     0
     ],
     [
-     8,
+     16,
+     1024,
+     2048,
      2,
-     2,
-     2,
+     0
+    ],
+    [
+     0,
+     256,
+     128,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
      0
     ]
    ]
   },
   {
-   "index": 59,
+   "index": 60,
+   "type": "wildMove",
+   "from": {
+    "reel": 1,
+    "row": 2
+   },
+   "to": {
+    "reel": 2,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 61,
    "type": "tumbleBoard",
    "newSymbols": [
+    [],
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 1,
+     "row": 1
+    },
+    {
+     "reel": 1,
+     "row": 2
+    },
+    {
+     "reel": 1,
+     "row": 3
+    },
+    {
+     "reel": 2,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 3
+    }
+   ]
+  },
+  {
+   "index": 62,
+   "type": "winInfo",
+   "totalWin": 152800,
+   "wins": [
+    {
+     "symbol": "H3",
+     "clusterSize": 4,
+     "win": 100320,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 1
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 3344,
+      "winWithoutMult": 30,
+      "overlay": {
+       "reel": 2,
+       "row": 2
+      }
+     }
+    },
+    {
+     "symbol": "L1",
+     "clusterSize": 4,
+     "win": 52480,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 5248,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 63,
+   "type": "updateTumbleWin",
+   "amount": 284110
+  },
+  {
+   "index": 64,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     2,
+     64,
+     64,
+     0,
+     0
+    ],
+    [
+     32,
+     4096,
+     4096,
+     2,
+     0
+    ],
+    [
+     32,
+     2048,
+     4096,
+     2,
+     0
+    ],
+    [
+     0,
+     512,
+     256,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 65,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 2
+   },
+   "to": {
+    "reel": 3,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 66,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
     [
      {
       "name": "L3"
@@ -2941,20 +2496,12 @@
      },
      {
       "name": "L4"
+     },
+     {
+      "name": "H1"
      }
     ],
     [
-     {
-      "name": "L3"
-     },
-     {
-      "name": "L4"
-     }
-    ],
-    [
-     {
-      "name": "L3"
-     },
      {
       "name": "L4"
      }
@@ -2963,20 +2510,12 @@
    ],
    "explodingSymbols": [
     {
-     "reel": 0,
-     "row": 1
-    },
-    {
-     "reel": 0,
+     "reel": 1,
      "row": 2
     },
     {
      "reel": 1,
-     "row": 1
-    },
-    {
-     "reel": 1,
-     "row": 2
+     "row": 3
     },
     {
      "reel": 2,
@@ -2987,36 +2526,44 @@
      "row": 2
     },
     {
-     "reel": 3,
-     "row": 1
+     "reel": 2,
+     "row": 3
     },
     {
      "reel": 3,
-     "row": 2
+     "row": 3
     }
    ]
   },
   {
-   "index": 60,
+   "index": 67,
    "type": "winInfo",
-   "totalWin": 781890,
+   "totalWin": 743460,
    "wins": [
     {
-     "symbol": "L4",
-     "clusterSize": 4,
-     "win": 61440,
+     "symbol": "H1",
+     "clusterSize": 6,
+     "win": 201660,
      "positions": [
       {
        "reel": 0,
-       "row": 1
+       "row": 2
       },
       {
        "reel": 1,
-       "row": 1
+       "row": 2
       },
       {
        "reel": 2,
-       "row": 1
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 4,
+       "row": 2
       },
       {
        "reel": 3,
@@ -3025,37 +2572,25 @@
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 6144,
-      "winWithoutMult": 10,
+      "clusterMult": 6722,
+      "winWithoutMult": 30,
       "overlay": {
        "reel": 2,
-       "row": 1
+       "row": 2
       }
      }
     },
     {
-     "symbol": "H1",
+     "symbol": "H2",
      "clusterSize": 9,
-     "win": 720450,
+     "win": 541800,
      "positions": [
       {
        "reel": 0,
-       "row": 2
+       "row": 3
       },
       {
        "reel": 1,
-       "row": 2
-      },
-      {
-       "reel": 2,
-       "row": 2
-      },
-      {
-       "reel": 3,
-       "row": 2
-      },
-      {
-       "reel": 3,
        "row": 3
       },
       {
@@ -3063,11 +2598,23 @@
        "row": 3
       },
       {
-       "reel": 0,
+       "reel": 3,
        "row": 3
       },
       {
-       "reel": 0,
+       "reel": 4,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 4
+      },
+      {
+       "reel": 2,
        "row": 4
       },
       {
@@ -3077,10 +2624,10 @@
      ],
      "meta": {
       "globalMult": 1,
-      "clusterMult": 14409,
-      "winWithoutMult": 50,
+      "clusterMult": 9030,
+      "winWithoutMult": 60,
       "overlay": {
-       "reel": 1,
+       "reel": 2,
        "row": 3
       }
      }
@@ -3088,63 +2635,63 @@
    ]
   },
   {
-   "index": 61,
+   "index": 68,
    "type": "updateTumbleWin",
    "amount": 1000000
   },
   {
-   "index": 62,
+   "index": 69,
    "type": "wincap",
    "amount": 1000000
   },
   {
-   "index": 63,
+   "index": 70,
    "type": "updateGrid",
    "gridMultipliers": [
     [
+     2,
+     128,
+     128,
+     0,
+     0
+    ],
+    [
+     32,
      4096,
      4096,
-     64,
+     4,
+     0
+    ],
+    [
+     32,
+     4096,
+     4096,
+     4,
+     0
+    ],
+    [
+     2,
+     1024,
+     512,
      2,
      0
     ],
     [
-     2048,
-     4096,
-     16,
-     16,
-     2
-    ],
-    [
-     2048,
-     4096,
-     32,
-     4,
-     2
-    ],
-    [
-     4096,
-     4096,
-     32,
-     4,
-     2
-    ],
-    [
-     8,
+     0,
      2,
      2,
-     2,
+     0,
      0
     ]
    ]
   },
   {
-   "index": 64,
+   "index": 71,
    "type": "setTotalWin",
    "amount": 1000000
   },
   {
-   "index": 65,
+   "index": 72,
    "type": "finalWin",
    "amount": 1000000
   }

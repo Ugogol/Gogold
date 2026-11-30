@@ -56,14 +56,30 @@ VERSIONS = {
     #: conservé en Free Spins (payouts identiques à V10, LUT réoptimisée).
     #: V12 : le round s'arrête au gain maximal (plus de Free Spins joués après
     #: le plafond) — LUT réoptimisée.
-    "base": {"version": "BALANCING_V12", "prefix": "v12"},
+    #: V13 : Wild rare en Base Game (BR0/BR1, W et SW divisés par 5) et plus
+    #: aucun second Wild — `W` ou `SW` — amené par un refill.
+    #: V14 : resimulation complète avec le Wild principal collant (il ne tombe
+    #: jamais pendant un tumble), LUT réoptimisée.
+    "base": {"version": "BALANCING_V14", "prefix": "v14"},
     #: Buy V7 / Super Buy V2 : l'achat joue un vrai spin dont le Wild acheté se
     #: connecte au moins 4 fois (le setup), au lieu d'entrer directement en Bonus.
     #: Buy V8 : arrêt au gain maximal, comme V12.
-    "bonus": {"version": "BONUS_BUY_V8", "prefix": "buy"},
+    #: Buy V9 : bandes de Base Game de V13 pour le spin d'achat.
+    #: Buy V10 : resimulation de V14.
+    "bonus": {"version": "BONUS_BUY_V10", "prefix": "buy"},
     #: Super Buy V3 : mêmes changements que V11.
     #: Super Buy V4 : arrêt au gain maximal, comme V12.
-    "super_bonus": {"version": "SUPER_BONUS_BUY_V4", "prefix": "superbuy"},
+    #: Super Buy V5 : comme Buy V9.
+    #: Super Buy V6 : resimulation de V14.
+    "super_bonus": {"version": "SUPER_BONUS_BUY_V6", "prefix": "superbuy"},
+    #: Wild Spins V1 : l'ex-Bonus Hunt (BONUS_HUNT_V1) renommé, sur les bandes
+    #: de V13. Mode à activer à 3x, Wild garanti, Bonus 1 sur 23.
+    #: Wild Spins V2 : resimulation de V14.
+    "wild_spins": {"version": "WILD_SPINS_V2", "prefix": "wild"},
+    #: Spin x32 V1 : spin acheté à 20x, toute la grille à x32 au départ.
+    #: Spin x32 V2 : bandes de V13.
+    #: Spin x32 V3 : resimulation de V14.
+    "spin_x32": {"version": "SPIN_X32_V3", "prefix": "x32"},
 }
 
 #: Fichiers VERSIONNÉS qui définissent le candidat. Les régénérer à partir de
@@ -97,6 +113,13 @@ CRITERIA_BY_MODE = {
     "bonus": ["WINCAP", "MEGA", "HIGH", "MEDIUM", "LOW"],
     #: Même structure que le Bonus Buy : chaque achat EST un (Super) Bonus.
     "super_bonus": ["WINCAP", "MEGA", "HIGH", "MEDIUM", "LOW"],
+    #: Mêmes fences que le mode `base` (`base_game_mode_params`).
+    "wild_spins": [
+        "WINCAP", "FREEGAME_MEGA", "FREEGAME_HIGH", "FREEGAME_MEDIUM_LONG",
+        "FREEGAME_MEDIUM", "FREEGAME_LOW", "ZERO", "BASEGAME",
+    ],
+    #: Aucun Bonus « faible » à x32 : `medium` est une seule fence.
+    "spin_x32": ["WINCAP", "FREEGAME_MEGA", "FREEGAME_HIGH", "FREEGAME_MEDIUM", "ZERO", "BASEGAME"],
 }
 
 
@@ -137,6 +160,8 @@ def classify(book, bucket_of, wincap_hundredths, mode):
     if key is not None:
         bucket, retrigger = key
         if bucket == "medium":
+            if mode == "spin_x32":
+                return "FREEGAME_MEDIUM"
             return "FREEGAME_MEDIUM_LONG" if retrigger == "yes" else "FREEGAME_MEDIUM"
         return f"FREEGAME_{bucket.upper()}"
     if book["payoutMultiplier"] == 0:

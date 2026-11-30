@@ -14,7 +14,14 @@ import random
 
 from game_events import reveal_event, update_grid_event
 from game_executables import GameExecutables
-from game_config import WILD_MAX_CHARGE, BONUS_BUCKET_BOUNDS, SUPER_BONUS_START_MULT
+from game_config import (
+    WILD_MAX_CHARGE,
+    BONUS_BUCKET_BOUNDS,
+    SUPER_BONUS_START_MULT,
+    BONUS_BUY_MODES,
+    BAND_RECORD_MODES,
+    BAND_BIG_COST_MULTIPLE,
+)
 from game_calculations import WILD_NAME, SUPER_WILD_NAME
 
 
@@ -32,6 +39,7 @@ class GameStateOverride(GameExecutables):
         super().reset_book()
         self.tumble_win = 0
         self.reset_grid_mults()
+        self.apply_start_mult()
         self.wild_position = None
         self.wild_symbol = None
         #: Drapeau de ROUND, à ne pas confondre avec `super_bonus_pending` qui
@@ -40,6 +48,24 @@ class GameStateOverride(GameExecutables):
         #: nature du bonus serait perdue avant d'avoir pu servir.
         self.super_bonus_round = False
         self.reset_spin_state()
+
+    def apply_start_mult(self) -> None:
+        """SPIN x32 : toutes les cases démarrent au multiplicateur du mode.
+
+        Lu dans les conditions de la distribution (`start_mult`, mode `spin_x32`
+        uniquement) ; sans elles, la grille reste au x1 implicite. La grille est
+        annoncée par l'`updateGrid` qui suit déjà le reveal (`run_spin`) : le
+        joueur la voit dès le début du spin. Aucun tirage n'est consommé.
+        """
+        # Le SDK appelle `reset_book` dès la construction, avant tout pari.
+        if not hasattr(self, "betmode"):
+            return
+        start = self.get_current_distribution_conditions().get("start_mult")
+        if not start:
+            return
+        for column in self.position_multipliers:
+            for row in range(len(column)):
+                column[row] = min(start, self.config.maximum_board_mult)
 
     def reset_fs_spin(self) -> None:
         """Entrée en Bonus.
@@ -119,6 +145,7 @@ class GameStateOverride(GameExecutables):
         self.keep_wild_out_of_padding()
         self.place_carried_wild()
         self.place_buy_wild()
+        self.place_guaranteed_wild()
         self.enforce_single_main_wild()
         self.guarantee_wild()
         self.sync_wild_state()
@@ -138,7 +165,7 @@ class GameStateOverride(GameExecutables):
         """
         if self.gametype != self.config.basegame_type or self.forced_boards:
             return
-        if not self.get_current_betmode().get_buybonus():
+        if self.get_current_betmode().get_name() not in BONUS_BUY_MODES:
             return
         wanted = SUPER_WILD_NAME if self.forces_super_bonus() else WILD_NAME
         wilds = [pos for pos in self.wild_positions() if pos not in self.temporary_wilds]
@@ -146,6 +173,22 @@ class GameStateOverride(GameExecutables):
         for other in wilds[1:]:
             self.replace_symbol(other, self.filler_name(other["reel"]))
         self.replace_symbol(position, wanted)
+
+    def place_guaranteed_wild(self) -> None:
+        """WILD SPINS : un Wild est garanti sur le plateau de départ.
+
+        Seulement au reveal du Base Game, et seulement s'il manque : un Wild déjà
+        tiré est conservé tel quel. Il est posé sur une case visible tirée au
+        hasard, le reste du plateau étant le tirage normal. Rien n'est forcé
+        ensuite : ce Wild doit se connecter 4 fois comme n'importe quel autre.
+        """
+        if self.gametype != self.config.basegame_type or self.forced_boards:
+            return
+        if not self.get_current_distribution_conditions().get("guarantee_wild"):
+            return
+        if any(pos not in self.temporary_wilds for pos in self.wild_positions()):
+            return
+        self.replace_symbol(random.choice(self.all_positions()), WILD_NAME)
 
     def forces_super_bonus(self) -> bool:
         """La distribution en cours impose-t-elle le Super Bonus (mode `super_bonus`) ?"""
@@ -275,6 +318,7 @@ class GameStateOverride(GameExecutables):
         les fences `0` (payout exact 0) et `basegame` (attrape-tout).
         """
         if not self.triggered_freegame:
+            self.record_base_band()
             return
         # `retrigger` est une SECONDE dimension, independante du bucket. Dans ce
         # jeu, un Bonus n'atteint les paliers eleves qu'en retriggant : sans
@@ -293,6 +337,22 @@ class GameStateOverride(GameExecutables):
                 "retrigger": "yes" if self.retriggered_freegame() else "no",
             }
         )
+
+    def record_base_band(self) -> None:
+        """Classe un gain HORS Bonus au force record : `body` ou `big`.
+
+        Seulement pour `BAND_RECORD_MODES`, et seulement si le round paie : les
+        rounds nuls sont saisis par la fence `0`, le plafond par `wincap`. `big`
+        commence à 40 fois le PRIX du mode (limite 3 étoiles `etl40b`) : l'optimizer
+        peut ainsi doser ces gains séparément, sans toucher aux autres.
+        """
+        betmode = self.get_current_betmode()
+        if betmode.get_name() not in BAND_RECORD_MODES:
+            return
+        if self.final_win <= 0 or self.final_win >= self.config.wincap:
+            return
+        big = self.final_win >= BAND_BIG_COST_MULTIPLE * betmode.get_cost()
+        self.record({"criteria": "basegame", "band": "big" if big else "body"})
 
     def retriggered_freegame(self) -> bool:
         """Le Bonus a-t-il ete prolonge ?
@@ -321,7 +381,7 @@ class GameStateOverride(GameExecutables):
             # Un achat donne EXACTEMENT le bonus payé : le Super Bonus pour le
             # mode `super_bonus`, jamais pour le mode `bonus` — un Super Wild
             # tombé d'un refill aurait pu supplanter le Wild acheté.
-            if self.get_current_betmode().get_buybonus() and self.triggered_freegame:
+            if self.get_current_betmode().get_name() in BONUS_BUY_MODES and self.triggered_freegame:
                 if self.super_bonus_round != self.forces_super_bonus():
                     self.repeat = True
 

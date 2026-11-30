@@ -32,6 +32,8 @@ def parse_args():
     parser.add_argument("--base", type=int, default=50000, help="wagers du mode base")
     parser.add_argument("--bonus", type=int, default=10000, help="wagers du mode bonus")
     parser.add_argument("--super-bonus", type=int, default=10000, help="wagers du mode super_bonus")
+    parser.add_argument("--wild-spins", type=int, default=10000, help="wagers du mode wild_spins")
+    parser.add_argument("--spin-x32", type=int, default=10000, help="wagers du mode spin_x32")
     parser.add_argument(
         "--modes",
         default="base,bonus,super_bonus",
@@ -73,7 +75,13 @@ if __name__ == "__main__":
     compression = True
     profiling = False
 
-    num_sim_args = {"base": args.base, "bonus": args.bonus, "super_bonus": args.super_bonus}
+    num_sim_args = {
+        "base": args.base,
+        "bonus": args.bonus,
+        "super_bonus": args.super_bonus,
+        "wild_spins": args.wild_spins,
+        "spin_x32": args.spin_x32,
+    }
     # Un seul batch par mode : voir le défaut upstream décrit ci-dessus.
     batching_size = max(num_sim_args.values()) + 1
 

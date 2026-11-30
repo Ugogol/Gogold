@@ -46,6 +46,8 @@ MAX_POSITION_MULT = 4096
 #   4 connexions Wild en Base -> Bonus       10 Free Spins
 #   4 connexions Wild dans un FS -> +5       features sur dead spin
 #   H4 réservé au Bonus
+#   Wild principal collant : il ne tombe jamais pendant un tumble, il ne
+#   bouge qu'en se téléportant (`keep_wild_in_place`)
 # ═════════════════════════════════════════════════════════════════════════════
 
 #: Nombre de connexions du Wild menant au Bonus, puis au retrigger.
@@ -196,6 +198,47 @@ BUY_FREEGAME_QUOTA = 0.996
 #: même forme, le Super Bonus coûte plus parce qu'il rapporte plus.
 SUPER_BONUS_COST = 150.0
 
+#: Modes dont l'achat EST un Bonus : leur spin d'achat porte le Wild acheté
+#: (`place_buy_wild`) et doit donner exactement ce Bonus (`check_repeat`). Les
+#: autres modes payants (`spin_x32`) jouent un spin de Base Game ordinaire.
+BONUS_BUY_MODES = ("bonus", "super_bonus")
+
+#: WILD SPINS — mode à ACTIVER (`is_feature`, comme une mise « ante ») : chaque
+#: spin coûte WILD_SPINS_COST mises de base, un Wild est garanti sur le plateau
+#: de départ et le Bonus est plus fréquent. Le jeu lui-même ne change pas :
+#: seules les FRÉQUENCES le font, et c'est l'optimizer qui les fixe (fences
+#: de `game_optimization.py`). Prix rond voulu : 3x.
+#:
+#: Mesuré sur le mode `base` publié (BALANCING_V5, LUT pondérée) : le Bonus
+#: tombe 1 pari sur 78 et porte 0.80x des 0.96x de RTP ; le reste du Base Game
+#: rend 0.16x. À 3x, le RTP de 96 % finance 2.88x par spin, soit un Bonus
+#: environ 3.4 fois plus fréquent (1 sur ~23).
+WILD_SPINS_COST = 3.0
+
+#: SPIN x32 — mode à ACTIVER (comme les Wild Spins) : tant qu'il est actif,
+#: chaque spin coûte SPIN_X32_COST mises et TOUTES les cases de la grille de
+#: multiplicateurs démarrent à x32 au lieu du x1 implicite. Aucun
+#: gain garanti : sans connexion, la grille ne sert à rien (~91 % des spins).
+#: La progression reste celle du jeu (doublement, plafond x4096) et la grille
+#: passe au Bonus s'il se déclenche, comme pour n'importe quel spin.
+#:
+#: Prix mesuré (spins appariés x1 / x32 pondérés comme la LUT publiée) : gain
+#: moyen ~18x, soit ~19x pour 96 % de RTP — arrondi à 20x, l'optimizer cale
+#: les fréquences sur ce prix.
+SPIN_X32_START_MULT = 32
+
+#: Modes dont les gains HORS Bonus sont classés au force record (`band`), pour
+#: que l'optimizer dose séparément les gros gains de Base Game. Indispensable au
+#: spin x32, dont ~1 gain sur 6 dépasse 40 fois son prix (limite 3 étoiles
+#: `etl40b`) ; utile aux Wild Spins pour la même raison. Le mode `base`
+#: (BALANCING_V5) n'est pas concerné : ses force records restent inchangés.
+BAND_RECORD_MODES = ("wild_spins", "spin_x32")
+
+#: Seuil de la bande `big`, en multiples du PRIX du mode — celui de la limite
+#: 3 étoiles `etl40b` de Stake (`utils/analysis/distribution_functions.py`).
+BAND_BIG_COST_MULTIPLE = 40
+SPIN_X32_COST = 20.0
+
 #: Bornes de classement des Bonus, en multiplicateurs de mise. Convention :
 #: INTERVALLE FERME A GAUCHE, OUVERT A DROITE. Un Book tombe donc dans un seul
 #: bucket, et tout Book Bonus est classable. Le classement porte sur le payout
@@ -339,6 +382,15 @@ class GameConfig(Config):
 # Effet mesure a hit rate egal (16.7 %) : RTP 15.74 -> 8.95, clusterMult
 # 134 -> 66, wincap 1/556 -> 1/1429. Voir baseline/BASELINE.md.
 #
+# WILD RARE EN BASE GAME (BALANCING_V13). BR0 et BR1 sont leurs versions
+# precedentes repetees 5 fois, dont on n'a garde qu'un W et qu'un SW sur 5 ; les
+# cases liberees portent un symbole payant different de ses voisins, choisi pour
+# garder les proportions des autres symboles. W : 3,4 % -> 0,7 % des cases du
+# reveal, SW divise d'autant (le rapport W / SW est inchange). Un Wild est visible
+# au reveal 1 spin sur 6,4 au lieu de 1 sur 1,7. La frequence du Bonus, elle, ne
+# vient pas des bandes : ce sont les fences de l'optimizer qui la fixent.
+# Le Wild garanti est le role des Wild Spins (`wild_spins`).
+#
 #: Deux reelsets par mode : `*R0` pour le reveal, `*R1` pour les refills
         #: après tumble. Séparer les deux est le levier qui découple le premier
         #: hit (qu'on veut accessible) de la reconnexion (qu'on veut rare).
@@ -360,75 +412,7 @@ class GameConfig(Config):
                 #: des criteria et RETIRE les books au fur et a mesure : le
                 #: criteria attrape-tout doit venir en dernier, sinon il vide la
                 #: table avant les autres. Meme ordre que le sample officiel.
-                distributions=[
-                    Distribution(
-                        criteria="wincap",
-                        quota=WINCAP_QUOTA,
-                        win_criteria=self.wincap,
-                        conditions={
-                            #: Le sample officiel atteint le plafond avec une bande
-                            #: dediee (WCAP). Mesure ici : FR1, deja presente, y
-                            #: parvient 1,07 % du temps contre 0,00 % pour FR0
-                            #: (1500 Bonus forces chacun). Une bande de plus serait
-                            #: donc inutile. C'est coherent avec l'etape 15 : un
-                            #: reveal disperse concentre les gains autour du Wild.
-                            #: Ce melange ne sert QU'a peupler le criteria `wincap` ;
-                            #: la probabilite reelle du Max Win est fixee ensuite
-                            #: par le poids de la lookup table.
-                            "reel_weights": {
-                                self.basegame_type: {"BR0": 1},
-                                self.freegame_type: {"FR0": 1, "FR1": 5},
-                            },
-                            "force_wincap": True,
-                            "force_freegame": True,
-                        },
-                    ),
-                    Distribution(
-                        criteria="freegame",
-                        quota=FREEGAME_QUOTA,
-                        conditions={
-                            "reel_weights": {
-                                self.basegame_type: {"BR0": 1},
-                                self.freegame_type: {"FR0": 1},
-                            },
-                            "force_wincap": False,
-                            "force_freegame": True,
-                        },
-                    ),
-                    Distribution(
-                        criteria="0",
-                        quota=ZERO_QUOTA,
-                        win_criteria=0.0,
-                        conditions={
-                            #: BITE BLOOM declenche le Bonus sur la 4e connexion
-                            #: du Wild, pas sur des scatters : meme sans
-                            #: `force_freegame`, un round peut y entrer. Les bandes
-                            #: du Bonus doivent donc etre declarees ici aussi.
-                            "reel_weights": {
-                                self.basegame_type: {"BR0": 1},
-                                self.freegame_type: {"FR0": 1},
-                            },
-                            "force_wincap": False,
-                            "force_freegame": False,
-                        },
-                    ),
-                    Distribution(
-                        criteria="basegame",
-                        quota=BASEGAME_QUOTA,
-                        conditions={
-                            #: BITE BLOOM declenche le Bonus sur la 4e connexion
-                            #: du Wild, pas sur des scatters : meme sans
-                            #: `force_freegame`, un round peut y entrer. Les bandes
-                            #: du Bonus doivent donc etre declarees ici aussi.
-                            "reel_weights": {
-                                self.basegame_type: {"BR0": 1},
-                                self.freegame_type: {"FR0": 1},
-                            },
-                            "force_wincap": False,
-                            "force_freegame": False,
-                        },
-                    ),
-                ],
+                distributions=self.base_distributions(),
             ),
             BetMode(
                 name="bonus",
@@ -517,5 +501,116 @@ class GameConfig(Config):
                         },
                     ),
                 ],
+            ),
+            BetMode(
+                name="wild_spins",
+                cost=WILD_SPINS_COST,
+                rtp=self.rtp,
+                max_win=self.wincap,
+                auto_close_disabled=False,
+                #: Mode à activer : il reste actif d'un pari à l'autre (`is_feature`),
+                #: comme une mise « ante ». Ce n'est pas un achat direct.
+                is_feature=True,
+                is_buybonus=False,
+                #: Les distributions du mode `base`, Wild garanti en plus
+                #: (`guarantee_wild`, voir `place_guaranteed_wild`). La fréquence du
+                #: Bonus est fixée par l'optimizer, pas par les bandes.
+                distributions=self.base_distributions({"guarantee_wild": True}),
+            ),
+            BetMode(
+                name="spin_x32",
+                cost=SPIN_X32_COST,
+                rtp=self.rtp,
+                max_win=self.wincap,
+                auto_close_disabled=False,
+                #: Mode à activer : il reste actif d'un pari à l'autre (`is_feature`),
+                #: comme les Wild Spins. Ce n'est pas un achat direct.
+                is_feature=True,
+                is_buybonus=False,
+                #: Les distributions du mode `base`, grille de départ à x32
+                #: (`start_mult`, voir `apply_start_mult`).
+                distributions=self.base_distributions({"start_mult": SPIN_X32_START_MULT}),
+            ),
+        ]
+
+    def base_distributions(self, extra: dict = None) -> list:
+        """Distributions du Base Game, partagées par `base`, `wild_spins` et `spin_x32`.
+
+        `extra` s'ajoute aux conditions de chaque criteria : `guarantee_wild`
+        pour les Wild Spins, `start_mult` pour le spin x32. Le mode `base` n'en
+        reçoit aucune — ses conditions sont exactement celles de BALANCING_V5.
+        """
+        extra = extra or {}
+        return [
+            Distribution(
+                criteria="wincap",
+                quota=WINCAP_QUOTA,
+                win_criteria=self.wincap,
+                conditions={
+                    **extra,
+                    #: Le sample officiel atteint le plafond avec une bande
+                    #: dediee (WCAP). Mesure ici : FR1, deja presente, y
+                    #: parvient 1,07 % du temps contre 0,00 % pour FR0
+                    #: (1500 Bonus forces chacun). Une bande de plus serait
+                    #: donc inutile. C'est coherent avec l'etape 15 : un
+                    #: reveal disperse concentre les gains autour du Wild.
+                    #: Ce melange ne sert QU'a peupler le criteria `wincap` ;
+                    #: la probabilite reelle du Max Win est fixee ensuite
+                    #: par le poids de la lookup table.
+                    "reel_weights": {
+                        self.basegame_type: {"BR0": 1},
+                        self.freegame_type: {"FR0": 1, "FR1": 5},
+                    },
+                    "force_wincap": True,
+                    "force_freegame": True,
+                },
+            ),
+            Distribution(
+                criteria="freegame",
+                quota=FREEGAME_QUOTA,
+                conditions={
+                    **extra,
+                    "reel_weights": {
+                        self.basegame_type: {"BR0": 1},
+                        self.freegame_type: {"FR0": 1},
+                    },
+                    "force_wincap": False,
+                    "force_freegame": True,
+                },
+            ),
+            Distribution(
+                criteria="0",
+                quota=ZERO_QUOTA,
+                win_criteria=0.0,
+                conditions={
+                    **extra,
+                    #: BITE BLOOM declenche le Bonus sur la 4e connexion
+                    #: du Wild, pas sur des scatters : meme sans
+                    #: `force_freegame`, un round peut y entrer. Les bandes
+                    #: du Bonus doivent donc etre declarees ici aussi.
+                    "reel_weights": {
+                        self.basegame_type: {"BR0": 1},
+                        self.freegame_type: {"FR0": 1},
+                    },
+                    "force_wincap": False,
+                    "force_freegame": False,
+                },
+            ),
+            Distribution(
+                criteria="basegame",
+                quota=BASEGAME_QUOTA,
+                conditions={
+                    **extra,
+                    #: BITE BLOOM declenche le Bonus sur la 4e connexion
+                    #: du Wild, pas sur des scatters : meme sans
+                    #: `force_freegame`, un round peut y entrer. Les bandes
+                    #: du Bonus doivent donc etre declarees ici aussi.
+                    "reel_weights": {
+                        self.basegame_type: {"BR0": 1},
+                        self.freegame_type: {"FR0": 1},
+                    },
+                    "force_wincap": False,
+                    "force_freegame": False,
+                },
             ),
         ]

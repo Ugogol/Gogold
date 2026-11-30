@@ -180,11 +180,16 @@ class GameExecutables(GameCalculations):
 
         Le Wild continue d'apparaître normalement au reveal et dans les cases
         visibles d'un refill : ces deux chemins-là, eux, sont annoncés.
+
+        Vaut pour les DEUX Wild. Ne visant que `W`, la règle laissait passer un
+        `SW` en padding : il descendait au tumble suivant, supplantait le `W`
+        déjà chargé (effacé sans event) et le Bonus du `W` démarrait sous un
+        Super Wild — constaté en jeu, ~0,4 % des rounds de base.
         """
         pending = getattr(self, "new_symbols_from_tumble", None)
         for reel in range(self.config.num_reels):
             for holder in (self.top_symbols, self.bottom_symbols):
-                if holder is None or holder[reel].name != WILD_NAME:
+                if holder is None or holder[reel].name not in WILD_NAMES:
                     continue
                 replacement = self.create_symbol(self.filler_name(reel))
                 if pending:
@@ -193,6 +198,34 @@ class GameExecutables(GameCalculations):
                             pending[reel][index] = replacement
                             break
                 holder[reel] = replacement
+
+    def keep_refill_to_one_wild(self) -> None:
+        """Un refill n'amène jamais un second Wild, `W` ou `SW`.
+
+        Le Wild déjà sur le plateau est celui que le joueur suit et dont la
+        charge s'affiche : un Wild qui tombe à côté de lui est remplacé par un
+        symbole de la bande AVANT l'event `tumbleBoard` — `replace_symbol` corrige
+        aussi `new_symbols_from_tumble`, le frontend ne le voit donc jamais.
+        Sans Wild sur le plateau, le premier Wild qui tombe devient le Wild
+        principal ; les suivants sont remplacés.
+
+        `enforce_single_main_wild` fait primer le `SW` : c'est juste au reveal,
+        où les deux arrivent ensemble, mais pas en cours de spin, où le `W` en
+        place serait effacé sans event avec sa charge.
+        """
+        pending = getattr(self, "new_symbols_from_tumble", None)
+        if not pending:
+            return
+        incoming = {id(symbol) for column in pending for symbol in column}
+        wilds = self.wild_positions()
+        present = any(id(self.symbol_at(pos)) not in incoming for pos in wilds)
+        for pos in wilds:
+            if id(self.symbol_at(pos)) not in incoming:
+                continue
+            if present:
+                self.replace_symbol(pos, self.filler_name(pos["reel"]))
+            else:
+                present = True
 
     def place_carried_wild(self) -> None:
         """En Bonus, le Wild principal est CONSERVÉ d'un Free Spin à l'autre.
@@ -278,6 +311,38 @@ class GameExecutables(GameCalculations):
 
     # ── Tumble ──────────────────────────────────────────────────────────────
 
+    def pinned_wild(self):
+        """Wild principal présent avant le tumble et qui reste en jeu : (case, symbole)."""
+        if self.wild_position is None or self.wild_symbol is None:
+            return None
+        if self.symbol_at(self.wild_position) is not self.wild_symbol or self.wild_symbol.explode:
+            return None
+        return dict(self.wild_position), self.wild_symbol
+
+    def keep_wild_in_place(self, pinned) -> None:
+        """Le Wild principal NE TOMBE PAS : il garde sa case pendant le tumble.
+
+        `Tumble.tumble_board` du SDK fait descendre chaque survivant d'autant de
+        cases qu'il en a explosé sous lui — le Wild compris : posé par son
+        `wildMove` sur une case de la connexion, il retombait ensuite dès qu'une
+        case en dessous était libérée (27 % des déplacements). Décision produit :
+        il reste là où il s'est téléporté (et, plus largement, il ne bouge
+        jamais qu'en se téléportant). Le tumble du SDK n'est pas modifié : sa
+        colonne recomposée est seulement réordonnée — le Wild est retiré et
+        remis à sa ligne, les autres symboles le TRAVERSENT et gardent leur
+        ordre. Le frontend applique la même règle au même `tumbleBoard`.
+        """
+        if pinned is None:
+            return
+        position, symbol = pinned
+        column = self.board[position["reel"]]
+        index = next((i for i, item in enumerate(column) if item is symbol), None)
+        if index is None or index == position["row"]:
+            return
+        column.pop(index)
+        column.insert(position["row"], symbol)
+        self.get_special_symbols_on_board()
+
     def tumble_game_board(self) -> None:
         """Retire les symboles marqués et recomplète.
 
@@ -298,12 +363,15 @@ class GameExecutables(GameCalculations):
         # simplement l'autre bande, le temps du refill.
         reveal_strip = self.reelstrip
         self.reelstrip = self.config.reels[self.config.refill_reels[self.gametype]]
+        pinned = self.pinned_wild()
         try:
             self.tumble_board()
         finally:
             self.reelstrip = reveal_strip
+        self.keep_wild_in_place(pinned)
 
         self.keep_wild_out_of_padding()
+        self.keep_refill_to_one_wild()
         self.enforce_single_main_wild()
         self.sync_wild_state()
         tumble_board_event(self, exploding)

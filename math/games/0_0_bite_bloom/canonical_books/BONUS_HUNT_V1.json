@@ -1,0 +1,82 @@
+{
+ "version": "BONUS_HUNT_V1",
+ "status": "FROZEN_FOR_INTEGRATION",
+ "mode": "bonus_hunt",
+ "population": 100000,
+ "sources": {
+  "game_config.py": "5f2bfc178f9e24bec5012119d6d43fba79a4a8a46a985bc71505ba6ab3daac25",
+  "game_optimization.py": "9bf26d6566635351f9a73a09a2699626e8627c4ba98c23735c672804dafee7c7",
+  "game_override.py": "9ebde703b2e3f2852ae20102a61a9a7890c407ea4a8cc1b42427490f411df100",
+  "game_executables.py": "c6ead0d34ac5cc77a57df09da2a6fcddd4802c34d0ea357ac914ba6e95e87e8f",
+  "game_calculations.py": "4c4f98da00c8dade262f770c3e5d90230a11f77f41c8c32caca826b54e3506d7",
+  "game_events.py": "18a35236b0eab50e5ff35f5b1e4e7883f4fb9f19f6e0e77f1f176cef7a1da5b4",
+  "gamestate.py": "d95ad73dfc323277373c29dad0bcb095a73187f55f234f56203ebcc03109eff7",
+  "reels/BR0.csv": "ca463837f1b97e6e4a641e75592bc297863a3c15d7a8e88f5092af1644b88ec4",
+  "reels/BR1.csv": "8c8c8d82b1eb22cd3d79dc041d3d743c7ae93f6224af094b8f583125a8fc486e",
+  "reels/FR0.csv": "c671eaf2c8f0b0dcad98274b6a4c537f2a5531736a0546a98e4132595e299eea",
+  "reels/FR1.csv": "b66bd37d626df3e6891f287452a6875c0a287c6181c949fc3db48994ad7320a0"
+ },
+ "artefacts": {
+  "lookUpTable_bonus_hunt_0.csv": "56bdbd0901bec656f6f199469a02223dba28d1f1480d499bc95a1ac32546cd87",
+  "books_bonus_hunt.jsonl.zst": "983a1d7a1ba884e7d09b254f3f61f6d768c55372d5cf36b1e99ac37770cfadd9",
+  "force_record_bonus_hunt.json": "83a8d4f27fe041f2b3b97dbcb14d40489828e97b07268f0615e55234b3a87624"
+ },
+ "books": [
+  {
+   "name": "hunt-wincap",
+   "criteria": "WINCAP",
+   "simId": 92450,
+   "events": 66,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "hunt-freegame-mega",
+   "criteria": "FREEGAME_MEGA",
+   "simId": 99423,
+   "events": 96,
+   "payoutMultiplier": 50270
+  },
+  {
+   "name": "hunt-freegame-high",
+   "criteria": "FREEGAME_HIGH",
+   "simId": 37038,
+   "events": 79,
+   "payoutMultiplier": 14910
+  },
+  {
+   "name": "hunt-freegame-medium-long",
+   "criteria": "FREEGAME_MEDIUM_LONG",
+   "simId": 2045,
+   "events": 109,
+   "payoutMultiplier": 2100
+  },
+  {
+   "name": "hunt-freegame-medium",
+   "criteria": "FREEGAME_MEDIUM",
+   "simId": 30329,
+   "events": 67,
+   "payoutMultiplier": 2080
+  },
+  {
+   "name": "hunt-freegame-low",
+   "criteria": "FREEGAME_LOW",
+   "simId": 49,
+   "events": 67,
+   "payoutMultiplier": 540
+  },
+  {
+   "name": "hunt-zero",
+   "criteria": "ZERO",
+   "simId": 0,
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "hunt-basegame",
+   "criteria": "BASEGAME",
+   "simId": 1415,
+   "events": 9,
+   "payoutMultiplier": 40
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "version": "SPIN_X32_V2",
+ "status": "FROZEN_FOR_INTEGRATION",
+ "mode": "spin_x32",
+ "population": 100000,
+ "sources": {
+  "game_config.py": "d8d6f06d2ebfbded61c58a3cc6737ba3d8902c8b5ae3bec8782d44553de1af89",
+  "game_optimization.py": "2631c4b3065eb637aa868242fc871b5d2825929c00910646df5a456993a6b015",
+  "game_override.py": "71c4496f8caa83cabfa021cef12216b748aebda4c592233bb5973893eb2b8847",
+  "game_executables.py": "021933aeeb7a7b89bea4af9ffa479b58c15d3755df35b09337962700fc6edbf7",
+  "game_calculations.py": "4c4f98da00c8dade262f770c3e5d90230a11f77f41c8c32caca826b54e3506d7",
+  "game_events.py": "18a35236b0eab50e5ff35f5b1e4e7883f4fb9f19f6e0e77f1f176cef7a1da5b4",
+  "gamestate.py": "d95ad73dfc323277373c29dad0bcb095a73187f55f234f56203ebcc03109eff7",
+  "reels/BR0.csv": "03ea77d7573a1a4ecadef91980050af597b9fd1a0a4a983f24a1806b973f7ecd",
+  "reels/BR1.csv": "b4499c91d2c168d945731199fb3e944d0e8f801a1bd4a81ebbdf1c3e5f3db61e",
+  "reels/FR0.csv": "c671eaf2c8f0b0dcad98274b6a4c537f2a5531736a0546a98e4132595e299eea",
+  "reels/FR1.csv": "b66bd37d626df3e6891f287452a6875c0a287c6181c949fc3db48994ad7320a0"
+ },
+ "artefacts": {
+  "lookUpTable_spin_x32_0.csv": "95f211ac8a124cf5ee194d0c56f632b81b27483ed47b4d0f602a75a9267e70cf",
+  "books_spin_x32.jsonl.zst": "f303df778dc4cf3f181b22e9f8f2f61197d1f18e1ee17cb4e548507dcf073905",
+  "force_record_spin_x32.json": "70e8bb9828581a0a2108b0c24478a17fe99193dd8590fc5412246f1bdbc0db31"
+ },
+ "books": [
+  {
+   "name": "x32-wincap",
+   "criteria": "WINCAP",
+   "simId": 52851,
+   "events": 36,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "x32-freegame-mega",
+   "criteria": "FREEGAME_MEGA",
+   "simId": 5622,
+   "events": 67,
+   "payoutMultiplier": 51520
+  },
+  {
+   "name": "x32-freegame-high",
+   "criteria": "FREEGAME_HIGH",
+   "simId": 4,
+   "events": 67,
+   "payoutMultiplier": 22400
+  },
+  {
+   "name": "x32-freegame-medium",
+   "criteria": "FREEGAME_MEDIUM",
+   "simId": 15,
+   "events": 67,
+   "payoutMultiplier": 6720
+  },
+  {
+   "name": "x32-zero",
+   "criteria": "ZERO",
+   "simId": 0,
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "x32-basegame",
+   "criteria": "BASEGAME",
+   "simId": 41,
+   "events": 9,
+   "payoutMultiplier": 1280
+  }
+ ]
+}

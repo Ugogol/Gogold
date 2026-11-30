@@ -78,7 +78,7 @@
     ],
     [
      {
-      "name": "SW"
+      "name": "L3"
      },
      {
       "name": "L4"
@@ -96,7 +96,7 @@
       "name": "L4"
      },
      {
-      "name": "SW"
+      "name": "L3"
      }
     ],
     [
@@ -326,10 +326,6 @@
      "positions": [
       {
        "reel": 0,
-       "row": 1
-      },
-      {
-       "reel": 0,
        "row": 2
       },
       {
@@ -339,6 +335,10 @@
       {
        "reel": 1,
        "row": 3
+      },
+      {
+       "reel": 0,
+       "row": 1
       }
      ],
      "meta": {
@@ -404,11 +404,11 @@
    "type": "wildMove",
    "from": {
     "reel": 0,
-    "row": 2
+    "row": 1
    },
    "to": {
     "reel": 0,
-    "row": 1
+    "row": 2
    },
    "charge": 2
   },
@@ -436,7 +436,7 @@
    "explodingSymbols": [
     {
      "reel": 0,
-     "row": 2
+     "row": 1
     },
     {
      "reel": 1,

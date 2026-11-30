@@ -1,0 +1,61 @@
+{
+ "version": "SUPER_BONUS_BUY_V5",
+ "status": "FROZEN_FOR_INTEGRATION",
+ "mode": "super_bonus",
+ "population": 100000,
+ "sources": {
+  "game_config.py": "d8d6f06d2ebfbded61c58a3cc6737ba3d8902c8b5ae3bec8782d44553de1af89",
+  "game_optimization.py": "2631c4b3065eb637aa868242fc871b5d2825929c00910646df5a456993a6b015",
+  "game_override.py": "71c4496f8caa83cabfa021cef12216b748aebda4c592233bb5973893eb2b8847",
+  "game_executables.py": "021933aeeb7a7b89bea4af9ffa479b58c15d3755df35b09337962700fc6edbf7",
+  "game_calculations.py": "4c4f98da00c8dade262f770c3e5d90230a11f77f41c8c32caca826b54e3506d7",
+  "game_events.py": "18a35236b0eab50e5ff35f5b1e4e7883f4fb9f19f6e0e77f1f176cef7a1da5b4",
+  "gamestate.py": "d95ad73dfc323277373c29dad0bcb095a73187f55f234f56203ebcc03109eff7",
+  "reels/BR0.csv": "03ea77d7573a1a4ecadef91980050af597b9fd1a0a4a983f24a1806b973f7ecd",
+  "reels/BR1.csv": "b4499c91d2c168d945731199fb3e944d0e8f801a1bd4a81ebbdf1c3e5f3db61e",
+  "reels/FR0.csv": "c671eaf2c8f0b0dcad98274b6a4c537f2a5531736a0546a98e4132595e299eea",
+  "reels/FR1.csv": "b66bd37d626df3e6891f287452a6875c0a287c6181c949fc3db48994ad7320a0"
+ },
+ "artefacts": {
+  "lookUpTable_super_bonus_0.csv": "cbfdc5f9e5e494613e6b7197bbeefa38d9edd727ff009c48e245e7a0517f6836",
+  "books_super_bonus.jsonl.zst": "95b1acb3b3afc0213e31b8ffe756c43ec0774cecf68238a7f56cc8b92729872b",
+  "force_record_super_bonus.json": "e3f741c233effb7b5444bf426813b568966aecf5e3fc69c38525363eef480afd"
+ },
+ "books": [
+  {
+   "name": "superbuy-wincap",
+   "criteria": "WINCAP",
+   "simId": 12013,
+   "events": 73,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "superbuy-mega",
+   "criteria": "MEGA",
+   "simId": 24595,
+   "events": 86,
+   "payoutMultiplier": 50860
+  },
+  {
+   "name": "superbuy-high",
+   "criteria": "HIGH",
+   "simId": 18746,
+   "events": 78,
+   "payoutMultiplier": 11250
+  },
+  {
+   "name": "superbuy-medium",
+   "criteria": "MEDIUM",
+   "simId": 13506,
+   "events": 68,
+   "payoutMultiplier": 2090
+  },
+  {
+   "name": "superbuy-low",
+   "criteria": "LOW",
+   "simId": 65,
+   "events": 68,
+   "payoutMultiplier": 570
+  }
+ ]
+}

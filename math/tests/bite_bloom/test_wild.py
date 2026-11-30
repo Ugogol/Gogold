@@ -11,6 +11,10 @@ from tests.bite_bloom.conftest import load, neutral_board, place, unpad
 #: configuration, même book retenu.
 TRIGGER_SEARCH = 600
 
+#: Les deux Wild principaux. Les règles « un seul Wild » valent pour les deux :
+#: ne compter que `W` a laissé passer un `SW` en padding (voir test 43).
+WILDS = ("W", "SW")
+
 
 def cluster_with_wild():
     """Trois H1 et le Wild qui les complète, en haut à gauche."""
@@ -148,13 +152,19 @@ def test_11_le_trigger_arrive_apres_la_stabilisation(trigger_book):
 
 @pytest.fixture(scope="module")
 def mixed_books():
-    """Un échantillon déterministe des deux modes."""
+    """Un échantillon déterministe de chaque bet mode."""
     from game_config import GameConfig
     from gamestate import GameState
 
     config = GameConfig()
     books = []
-    for mode, criteria, count in (("base", "basegame", 60), ("bonus", "freegame", 15)):
+    for mode, criteria, count in (
+        ("base", "basegame", 60),
+        ("bonus", "freegame", 15),
+        ("super_bonus", "freegame", 15),
+        ("wild_spins", "freegame", 10),
+        ("spin_x32", "freegame", 10),
+    ):
         state = GameState(config)
         state.betmode = mode
         state.criteria = criteria
@@ -178,15 +188,15 @@ def test_39_le_wild_n_arrive_jamais_par_une_case_de_padding(mixed_books):
         for event in events:
             if event["type"] == "reveal":
                 for column in event["board"]:
-                    padding_wilds += sum(1 for row in (0, -1) if column[row]["name"] == "W")
+                    padding_wilds += sum(1 for row in (0, -1) if column[row]["name"] in WILDS)
             elif event["type"] == "tumbleBoard":
                 # L'entrée 0 de chaque reel est le NOUVEAU symbole de padding haut.
                 for column in event["newSymbols"]:
-                    if column and column[0]["name"] == "W":
+                    if column and column[0]["name"] in WILDS:
                         padding_wilds += 1
             elif event["type"] == "wildFeature" and event["feature"] in ("rage", "wildSnake"):
                 for column in event["board"]:
-                    padding_wilds += sum(1 for row in (0, -1) if column[row]["name"] == "W")
+                    padding_wilds += sum(1 for row in (0, -1) if column[row]["name"] in WILDS)
 
     assert padding_wilds == 0
 
@@ -196,41 +206,59 @@ def test_40_un_seul_wild_est_visible_a_tout_instant(mixed_books):
 
     C'est la seule vérification qui voit ce que le joueur voit : le plateau du
     Math est toujours correct, c'est la vue du frontend qui pouvait diverger.
-    Pendant un Wild Split, les trois temporaires s'ajoutent au Wild principal.
+
+    Le rejeu suit la règle du frontend (`tumbleBoardFinal`) : le Wild principal
+    GARDE SA LIGNE pendant la chute, les autres symboles de sa colonne le
+    traversent. Chaque `wildMove` doit alors partir d'une case qui porte
+    vraiment le Wild : sinon le frontend ferait voler un symbole ordinaire et
+    fabriquerait un `W` à côté du `SW` resté en place (bug vu sur un Book
+    produit avant le Wild collant).
+
+    Les Wild temporaires du Split (`Wt` ici) sont les seuls à pouvoir
+    accompagner le Wild principal — `W` ou `SW`.
     """
     for events in mixed_books:
         board = None
-        split = False
         for event in events:
             kind = event["type"]
             if kind == "reveal":
                 board = [[cell["name"] for cell in column] for column in event["board"]]
-                split = False
             elif kind == "wildMove" and board:
                 source, target = event["from"], event["to"]
                 a = board[source["reel"]][source["row"]]
+                assert a in WILDS, f"wildMove depuis une case sans Wild ({a}) : {source}"
                 b = board[target["reel"]][target["row"]]
                 board[source["reel"]][source["row"]] = b
                 board[target["reel"]][target["row"]] = a
             elif kind == "tumbleBoard" and board:
+                pinned = next(
+                    ((reel, row) for reel, column in enumerate(board)
+                     for row in range(1, len(column) - 1) if column[row] in WILDS),
+                    None,
+                )
                 exploding = {}
                 for position in event["explodingSymbols"]:
                     exploding.setdefault(position["reel"], set()).add(position["row"])
                 for reel, rows in exploding.items():
-                    survivors = [board[reel][row] for row in range(7) if row not in rows]
+                    survivors = [board[reel][row] for row in range(len(board[reel])) if row not in rows]
                     incoming = [cell["name"] for cell in event["newSymbols"][reel]]
                     board[reel] = incoming + survivors
+                    if pinned and pinned[0] == reel and pinned[1] not in rows:
+                        column = board[reel]
+                        index = next(i for i, name in enumerate(column) if name in WILDS)
+                        column.insert(pinned[1], column.pop(index))
             elif kind == "wildFeature" and board:
                 if event["feature"] in ("rage", "wildSnake"):
                     board = [[cell["name"] for cell in column] for column in event["board"]]
                 else:
-                    split = True
                     for position in event["positions"]:
-                        board[position["reel"]][position["row"]] = "W"
+                        board[position["reel"]][position["row"]] = "Wt"
 
             if board:
-                visible = sum(column[1:6].count("W") for column in board)
-                assert visible <= (4 if split else 1), f"{visible} Wild visibles après {kind}"
+                visible = [name for column in board for name in column[1:-1]]
+                main = [name for name in visible if name in WILDS]
+                assert len(main) <= 1, f"{main} visibles ensemble après {kind}"
+                assert visible.count("Wt") <= 3, f"trop de Wild temporaires après {kind}"
 
 
 def test_41_deux_clusters_dans_une_cascade_ne_chargent_le_wild_qu_une_fois(game):
@@ -271,3 +299,77 @@ def test_42_la_charge_ne_progresse_que_dun_cran_par_cascade(mixed_books):
                     # Un cran, ou aucun une fois le plafond atteint.
                     assert step == 1 or (step == 0 and charges[-1] == WILD_MAX_CHARGE)
                 charges.append(event["charge"])
+
+
+def test_43_un_super_wild_n_arrive_jamais_par_une_case_de_padding(game):
+    """Régression : un `SW` en padding descendait au tumble suivant, effaçait le
+    `W` chargé sans event et le Bonus du `W` démarrait sous un Super Wild."""
+    load(game, place(neutral_board(), [(2, 4)], "W"))
+    game.top_symbols[1] = game.create_symbol("SW")
+    game.new_symbols_from_tumble = [[], [game.top_symbols[1]], [], [], []]
+
+    game.keep_wild_out_of_padding()
+
+    assert game.top_symbols[1].name not in WILDS
+    assert game.new_symbols_from_tumble[1][0] is game.top_symbols[1]
+
+
+@pytest.mark.parametrize("incoming", WILDS)
+def test_44_un_refill_n_amene_jamais_un_second_wild(game, incoming):
+    """Le Wild en place garde sa case et sa charge ; celui qui tombe est remplacé,
+    dans le plateau ET dans les `newSymbols` annoncés au frontend."""
+    load(game, place(neutral_board(), [(2, 4)], "W"))
+    game.wild_charge = 3
+    fallen = game.create_symbol(incoming)
+    game.board[0][0] = fallen
+    game.new_symbols_from_tumble = [[game.create_symbol("L1"), fallen], [], [], [], []]
+
+    game.keep_refill_to_one_wild()
+    game.enforce_single_main_wild()
+    game.sync_wild_state()
+
+    assert game.board[0][0].name not in WILDS
+    assert game.new_symbols_from_tumble[0][1] is game.board[0][0]
+    assert game.symbol_at({"reel": 2, "row": 4}).name == "W"
+    assert game.wild_charge == 3
+
+
+def test_45_sans_wild_en_place_le_premier_wild_tombe_reste(game):
+    """Plateau sans Wild : un seul Wild qui tombe est gardé, il devient le Wild suivi."""
+    load(game, neutral_board())
+    fallen = game.create_symbol("SW")
+    game.board[3][0] = fallen
+    game.new_symbols_from_tumble = [[], [], [], [game.create_symbol("L2"), fallen], []]
+
+    game.keep_refill_to_one_wild()
+
+    assert game.board[3][0] is fallen
+
+
+def test_wild_ne_retombe_pas_apres_le_tumble(game):
+    """Le Wild principal garde sa case au tumble : les symboles le traversent.
+
+    Wild en (2, 1), connexion de quatre H1 en dessous de lui sur sa colonne et
+    à côté : le tumble du SDK le ferait descendre de deux cases.
+    """
+    board = place(neutral_board(), [(2, 3), (2, 4), (3, 3), (3, 4)], "H1")
+    load(game, place(board, [(2, 1)], "W"))
+    game.get_clusters_update_wins()
+    assert {"reel": 2, "row": 1} not in game.winning_positions()
+    game.tumble_game_board()
+
+    assert game.symbol_at({"reel": 2, "row": 1}).name == "W"
+    assert game.wild_position == {"reel": 2, "row": 1}
+    assert len(game.board[2]) == 5
+
+
+def test_wild_reste_sur_sa_case_de_teleportation(game):
+    """Après son `wildMove`, le Wild finit le tumble sur la case d'arrivée."""
+    for seed in range(200):
+        load(game, cluster_with_wild())
+        game.get_clusters_update_wins()
+        game.handle_wild_connection()
+        destination = dict(game.wild_position)
+        game.tumble_game_board()
+        assert game.symbol_at(destination).name == "W", seed
+        assert game.wild_position == destination

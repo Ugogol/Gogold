@@ -196,6 +196,53 @@ SUPER_AVERAGE = {"low": 10.0, "medium": 58.0, "medium_long": 60.0, "high": 270.0
 SUPER_WINCAP_RTP = 0.001
 
 
+# ═════════════════════════════════════════════════════════════════════════════
+# MODES DE BASE GAME PAYANTS — `wild_spins` (3x) et `spin_x32` (20x)
+# ═════════════════════════════════════════════════════════════════════════════
+#
+# Même jeu que le mode `base`, mêmes fences, mais un PRIX différent : chaque
+# fence est décrite par sa PROBABILITÉ par pari et son gain moyen en MISES DE
+# BASE, puis convertie dans les unités du Rust (`rtp` = p × moyenne / coût,
+# `hr` = 1 / p). La fence `*_mega` absorbe le solde du RTP ; la fence `0`
+# absorbe la probabilité restante.
+#
+# LIMITES 3 ÉTOILES (Stake, `utils/rgs_verification.py`) — exprimées en mises
+# de BASE, pas en prix du mode :
+#   etl40b ≤ 0.9   somme gain × probabilité au-delà de 40 FOIS LE PRIX
+#   etl10k ≤ 0.8   idem au plafond (10 000x)      prob5k ≤ 1 %   prob10k ≤ 0.5 %
+#   cvar   ≤ 800   moyenne du 0.1 % supérieur, ramenée au prix
+# Pour un mode à 3x, la queue commence donc à 120x ; à 20x, à 800x. Mesuré sur
+# les populations (100 000 Books par mode) : AUCUN gain hors Bonus n'y entre —
+# spin x32 : 12.8x - 486x (médiane 28.8x, moyenne 40x) ; Wild Spins : 0.4x -
+# 15x. La queue vient donc des Bonus et du plafond, dosés par leurs fences. La
+# bande `big` du force record (`record_base_band`) le vérifie à chaque
+# génération : elle est vide, et une fence vide arrêterait l'optimizer — elle
+# n'est donc pas déclarée.
+
+#: WILD SPINS — 3x par spin, Wild garanti. Bonus 1 pari sur 23 (×3.4 par
+#: rapport au mode `base`, 1 sur 78). Pour tenir `etl40b`, la queue de ces Bonus
+#: est plus mince qu'en `base` : surtout des Bonus moyens (20-100x). Budget de
+#: queue visé ≈ 0.8 mise de base (limite 0.9).
+WILD_SPINS_BONUS_HIT = 23.0
+WILD_SPINS_SHARE = {"low": 0.15, "medium": 0.77, "medium_long": 0.03, "high": 0.04, "mega": 0.01}
+WILD_SPINS_AVERAGE = {"low": 10.0, "medium": 52.0, "medium_long": 58.0, "high": 200.0}
+#: Gains hors Bonus : la même fréquence et la même moyenne que le mode `base`.
+WILD_SPINS_BASEGAME_HIT = 12.5
+WILD_SPINS_BASEGAME_AVERAGE = 2.0
+
+#: SPIN x32 — 20x, toutes les cases à x32. 1 pari sur 12.5 paie hors Bonus
+#: (les mêmes connexions qu'en `base`, multipliées par la grille), ~52x en
+#: moyenne (population : médiane 28.8x, P75 51.2x, P90 83.2x). Les Bonus
+#: déclenchés avec une grille à x32 rapportent surtout 100-500x, 1 pari sur 19 ;
+#: les très gros (`mega`) restent rares pour tenir `etl40b`. Budget de queue
+#: visé ≈ 0.5 mise de base (limite 0.9).
+X32_BONUS_HIT = 19.0
+X32_SHARE = {"medium": 0.02, "high": 0.974, "mega": 0.006}
+X32_AVERAGE = {"medium": 83.0, "high": 280.0}
+X32_BASEGAME_HIT = 12.5
+X32_BASEGAME_AVERAGE = 52.0
+
+
 class OptimizationSetup:
     """Conditions d'optimisation, par bet mode."""
 
@@ -375,6 +422,35 @@ class OptimizationSetup:
             game_config, "super_bonus", SUPER_SHARE, SUPER_AVERAGE, SUPER_WINCAP_RTP
         )
 
+        self.game_config.opt_params["wild_spins"] = self.base_game_mode_params(
+            game_config,
+            "wild_spins",
+            bonus_hit=WILD_SPINS_BONUS_HIT,
+            bonus_fences=[
+                ("freegame_high", {"bucket": "high"}, WILD_SPINS_SHARE["high"], WILD_SPINS_AVERAGE["high"]),
+                ("freegame_medium_long", {"bucket": "medium", "retrigger": "yes"},
+                 WILD_SPINS_SHARE["medium_long"], WILD_SPINS_AVERAGE["medium_long"]),
+                ("freegame_medium", {"bucket": "medium", "retrigger": "no"},
+                 WILD_SPINS_SHARE["medium"], WILD_SPINS_AVERAGE["medium"]),
+                ("freegame", {"bucket": "low"}, WILD_SPINS_SHARE["low"], WILD_SPINS_AVERAGE["low"]),
+            ],
+            mega_share=WILD_SPINS_SHARE["mega"],
+            body=(WILD_SPINS_BASEGAME_HIT, WILD_SPINS_BASEGAME_AVERAGE),
+        )
+        self.game_config.opt_params["spin_x32"] = self.base_game_mode_params(
+            game_config,
+            "spin_x32",
+            bonus_hit=X32_BONUS_HIT,
+            bonus_fences=[
+                ("freegame_high", {"bucket": "high"}, X32_SHARE["high"], X32_AVERAGE["high"]),
+                # Aucun Bonus « faible » à x32 : `freegame` (nom exigé par le SDK)
+                # porte donc le bucket `medium`, retriggé ou non.
+                ("freegame", {"bucket": "medium"}, X32_SHARE["medium"], X32_AVERAGE["medium"]),
+            ],
+            mega_share=X32_SHARE["mega"],
+            body=(X32_BASEGAME_HIT, X32_BASEGAME_AVERAGE),
+        )
+
         verify_optimization_input(self.game_config, self.game_config.opt_params)
 
     @staticmethod
@@ -424,6 +500,72 @@ class OptimizationSetup:
                 ).return_dict(),
                 "freegame": ConstructConditions(rtp=rtp("low"), hr=hr("low")).return_dict(),
             },
+            "scaling": ConstructScaling([]).return_dict(),
+            "parameters": ConstructParameters(
+                num_show=5000,
+                num_per_fence=10000,
+                min_m2m=2,
+                max_m2m=20,
+                pmb_rtp=1.0,
+                sim_trials=2000,
+                test_spins=[50, 100, 200],
+                test_weights=[0.3, 0.4, 0.3],
+                score_type="rtp",
+            ).return_dict(),
+        }
+
+    @staticmethod
+    def base_game_mode_params(game_config, mode, bonus_hit, bonus_fences, mega_share, body):
+        """Fences d'un mode de Base Game payant (`wild_spins`, `spin_x32`).
+
+        Chaque fence est décrite en PROBABILITÉ par pari et en gain moyen en
+        mises de BASE ; elle est convertie ici dans les unités du Rust :
+        `rtp` = p × moyenne / coût, `hr` = 1 / p. `*_mega` absorbe le solde du
+        RTP, `0` la probabilité restante. Même ordre que le mode `base` : Bonus,
+        puis `0`, l'attrape-tout `basegame` en dernier.
+
+        `bonus_fences` : (nom, recherche, part dans les Bonus, moyenne).
+        `body` : (1 pari sur N, moyenne) des gains hors Bonus.
+        """
+        cost = next(b.get_cost() for b in game_config.bet_modes if b.get_name() == mode)
+
+        def rtp(probability, average):
+            return round(probability * average / cost, 6)
+
+        wincap_rtp = WINCAP_RTP
+        bonus_p = {name: share / bonus_hit for name, _, share, _ in bonus_fences}
+        body_hit, body_average = body
+        allocated = (
+            wincap_rtp
+            + sum(rtp(bonus_p[name], average) for name, _, _, average in bonus_fences)
+            + rtp(1 / body_hit, body_average)
+        )
+        mega_p = mega_share / bonus_hit
+        mega_rtp = round(game_config.rtp - allocated, 6)
+        mega_average = mega_rtp * cost / mega_p
+        assert 500.0 < mega_average < game_config.wincap, (
+            f"{mode} : moyenne visée pour `mega` hors de portée : {mega_average:.0f}x"
+        )
+
+        conditions = {
+            # Payout exact : `av_win` en mise de base — voir le mode `bonus`.
+            "wincap": ConstructConditions(
+                rtp=wincap_rtp, av_win=game_config.wincap, search_conditions=game_config.wincap
+            ).return_dict(),
+            "freegame_mega": ConstructConditions(
+                rtp=mega_rtp, hr=1 / mega_p, search_conditions={"bucket": "mega"}
+            ).return_dict(),
+        }
+        for name, search, _, average in bonus_fences:
+            conditions[name] = ConstructConditions(
+                rtp=rtp(bonus_p[name], average), hr=1 / bonus_p[name], search_conditions=search
+            ).return_dict()
+        conditions["0"] = ConstructConditions(rtp=0, av_win=0, search_conditions=0).return_dict()
+        conditions["basegame"] = ConstructConditions(
+            rtp=rtp(1 / body_hit, body_average), hr=body_hit
+        ).return_dict()
+        return {
+            "conditions": conditions,
             "scaling": ConstructScaling([]).return_dict(),
             "parameters": ConstructParameters(
                 num_show=5000,
