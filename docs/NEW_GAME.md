@@ -68,8 +68,10 @@ Ordre et règles : `CLAUDE.md` (« Nouvelle fonctionnalité »), `docs/MATH.md`,
 - **Math** : même RTP pour tous les modes ; viser les limites 3 étoiles avec
   marge. Le panneau Stake plafonne la CVaR par mise à **700**, notre copie du SDK
   (`utils/rgs_verification.py`) à 800 : viser 700.
-- **Modes payants** : achats de Bonus (`buy`, confirmation) et modes de spin à
-  activer (`activate`, sans confirmation, désactivables sur place). Chaque offre
+- **Modes payants** : achats de Bonus (`buy`) et modes de spin à activer
+  (`activate`) passent TOUS par la fenêtre de confirmation avec leur prix
+  (exigence de la revue Engine, règle #31 : mode à plus de 2× la mise) ; un
+  mode activé se désactive d'un clic, sur place. Chaque offre
   du menu a une illustration (`art`) et un emblème détouré (`emblem`), voir
   `GoGoldBuyBonusMenu`.
 - **Textes joueur** : phrases courtes, retours à la ligne plutôt que tirets
