@@ -60,3 +60,35 @@ measurement*).
 
 Preset validé pour produire des atlas consommables par le frontend Stake.
 Voir [`texturepacker/README.md`](texturepacker/README.md).
+
+## `merge-spine-packs.py`
+
+Réunit plusieurs packs Spine livrés pour un MÊME squelette (une animation par
+pack) en un seul : refuse si `skeleton`, `bones`, `slots` ou `skins` diffèrent,
+retire les clés qu'une interpolation linéaire restitue (`--tolerance`), compacte
+les déformations et peut ajouter une boucle de repos `breathe` (`--breathe`).
+Encodage runtime ensuite avec `build-spine-pack.py`. Exemple complet dans
+l'en-tête du script (Vorax de BITE BLOOM).
+
+Le même arrondi (`rounder`) sert à `premium-spine.py` (le pack livrait jusqu'à
+18 décimales : JSON du premium « pod » 864 → 666 Ko).
+
+⚠️ Les coordonnées de texture (`uvs`) et les temps (`time`) gardent 6
+décimales (`PRECISE_KEYS`) : arrondies avec le reste, elles pixelisaient décor,
+cadre et Vorax en gros blocs.
+
+## `upscale-spine-page.py`
+
+Agrandit la page d'un pack Spine d'une seule page (Real-ESRGAN ×4 puis Lanczos)
+et réécrit l'atlas à la même échelle ; squelette et taille d'affichage
+inchangés. Décors jour / nuit et ancien cadre animé de BITE BLOOM (×1,5).
+
+## `split-sky-layers.py`
+
+Découpe un décor peint en ciel / nuages mobiles / premier plan. Plus utilisé
+par BITE BLOOM depuis les décors Spine livrés ; gardé pour un décor fixe à
+animer. Pour un nuage
+qui DÉRIVE, utiliser `"opaque": true` dans le spec (corps plein, bord fondu,
+aucun trou) et ne choisir que des nuages ENTIERS. `"ground_from"` évite qu'un
+nuage coloré soit pris pour du relief. Contrôle : simuler la dérive (couches composées à plusieurs instants) et
+vérifier les recouvrements.

@@ -1,0 +1,4012 @@
+{
+ "id": 0,
+ "payoutMultiplier": 5200,
+ "events": [
+  {
+   "index": 0,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "L2"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    507,
+    1311,
+    1328,
+    595,
+    1289
+   ],
+   "gameType": "basegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 1,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "type": "winInfo",
+   "totalWin": 80,
+   "wins": [
+    {
+     "symbol": "L3",
+     "clusterSize": 4,
+     "win": 40,
+     "positions": [
+      {
+       "reel": 2,
+       "row": 1
+      },
+      {
+       "reel": 3,
+       "row": 1
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 4,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 4,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 3,
+       "row": 1
+      }
+     }
+    },
+    {
+     "symbol": "L1",
+     "clusterSize": 4,
+     "win": 40,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 3
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 4,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "type": "updateTumbleWin",
+   "amount": 80
+  },
+  {
+   "index": 4,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "type": "wildMove",
+   "from": {
+    "reel": 3,
+    "row": 2
+   },
+   "to": {
+    "reel": 3,
+    "row": 2
+   },
+   "charge": 1
+  },
+  {
+   "index": 6,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [
+     {
+      "name": "H3"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     }
+    ]
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 1,
+     "row": 2
+    },
+    {
+     "reel": 2,
+     "row": 1
+    },
+    {
+     "reel": 2,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 1
+    },
+    {
+     "reel": 3,
+     "row": 3
+    },
+    {
+     "reel": 4,
+     "row": 2
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "type": "winInfo",
+   "totalWin": 80,
+   "wins": [
+    {
+     "symbol": "L2",
+     "clusterSize": 4,
+     "win": 80,
+     "positions": [
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      },
+      {
+       "reel": 4,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 3
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 8,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 3,
+       "row": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "type": "updateTumbleWin",
+   "amount": 160
+  },
+  {
+   "index": 9,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     4,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 10,
+   "type": "wildMove",
+   "from": {
+    "reel": 3,
+    "row": 2
+   },
+   "to": {
+    "reel": 3,
+    "row": 2
+   },
+   "charge": 2
+  },
+  {
+   "index": 11,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [],
+    [
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     }
+    ]
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 2,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 3
+    },
+    {
+     "reel": 4,
+     "row": 2
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "type": "winInfo",
+   "totalWin": 330,
+   "wins": [
+    {
+     "symbol": "H2",
+     "clusterSize": 4,
+     "win": 330,
+     "positions": [
+      {
+       "reel": 0,
+       "row": 2
+      },
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 11,
+      "winWithoutMult": 30,
+      "overlay": {
+       "reel": 2,
+       "row": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "type": "updateTumbleWin",
+   "amount": 490
+  },
+  {
+   "index": 14,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     8,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     8,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 15,
+   "type": "wildMove",
+   "from": {
+    "reel": 3,
+    "row": 2
+   },
+   "to": {
+    "reel": 3,
+    "row": 2
+   },
+   "charge": 3
+  },
+  {
+   "index": 16,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     }
+    ],
+    [],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 0,
+     "row": 2
+    },
+    {
+     "reel": 1,
+     "row": 2
+    },
+    {
+     "reel": 2,
+     "row": 2
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "type": "winInfo",
+   "totalWin": 440,
+   "wins": [
+    {
+     "symbol": "H1",
+     "clusterSize": 4,
+     "win": 440,
+     "positions": [
+      {
+       "reel": 0,
+       "row": 2
+      },
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 3,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 22,
+      "winWithoutMult": 20,
+      "overlay": {
+       "reel": 2,
+       "row": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "type": "updateTumbleWin",
+   "amount": 930
+  },
+  {
+   "index": 19,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     16,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     16,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 20,
+   "type": "wildMove",
+   "from": {
+    "reel": 3,
+    "row": 2
+   },
+   "to": {
+    "reel": 2,
+    "row": 2
+   },
+   "charge": 4
+  },
+  {
+   "index": 21,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     }
+    ],
+    [],
+    [
+     {
+      "name": "H3"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 0,
+     "row": 2
+    },
+    {
+     "reel": 1,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 2
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "type": "winInfo",
+   "totalWin": 200,
+   "wins": [
+    {
+     "symbol": "L4",
+     "clusterSize": 4,
+     "win": 200,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 1
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 20,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "type": "updateTumbleWin",
+   "amount": 1130
+  },
+  {
+   "index": 24,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     32,
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     16,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 25,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 2
+   },
+   "to": {
+    "reel": 2,
+    "row": 3
+   },
+   "charge": 4
+  },
+  {
+   "index": 26,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 1,
+     "row": 3
+    },
+    {
+     "reel": 2,
+     "row": 1
+    },
+    {
+     "reel": 2,
+     "row": 2
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "type": "setWin",
+   "amount": 1130,
+   "winLevel": 5
+  },
+  {
+   "index": 28,
+   "type": "setTotalWin",
+   "amount": 1130
+  },
+  {
+   "index": 29,
+   "type": "freeSpinTrigger",
+   "totalFs": 10,
+   "positions": [
+    {
+     "reel": 2,
+     "row": 3
+    }
+   ],
+   "super": false
+  },
+  {
+   "index": 30,
+   "type": "updateFreeSpin",
+   "amount": 1,
+   "total": 10
+  },
+  {
+   "index": 31,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    5,
+    178,
+    135,
+    210,
+    278
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 32,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     32,
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     16,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 33,
+   "type": "wildFeature",
+   "feature": "wildSnake",
+   "from": {
+    "reel": 2,
+    "row": 3
+   },
+   "path": [
+    {
+     "reel": 2,
+     "row": 4
+    },
+    {
+     "reel": 3,
+     "row": 4
+    }
+   ],
+   "to": {
+    "reel": 3,
+    "row": 3
+   },
+   "symbol": "L2",
+   "board": [
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ]
+   ]
+  },
+  {
+   "index": 34,
+   "type": "winInfo",
+   "totalWin": 80,
+   "wins": [
+    {
+     "symbol": "L2",
+     "clusterSize": 4,
+     "win": 80,
+     "positions": [
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 4
+      },
+      {
+       "reel": 2,
+       "row": 4
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 8,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "type": "updateTumbleWin",
+   "amount": 80
+  },
+  {
+   "index": 36,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     32,
+     4,
+     2,
+     0
+    ],
+    [
+     2,
+     16,
+     8,
+     2,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 37,
+   "type": "wildMove",
+   "from": {
+    "reel": 3,
+    "row": 3
+   },
+   "to": {
+    "reel": 2,
+    "row": 3
+   },
+   "charge": 1
+  },
+  {
+   "index": 38,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [],
+    [
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 2,
+     "row": 4
+    },
+    {
+     "reel": 3,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 4
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "type": "winInfo",
+   "totalWin": 690,
+   "wins": [
+    {
+     "symbol": "L2",
+     "clusterSize": 4,
+     "win": 230,
+     "positions": [
+      {
+       "reel": 2,
+       "row": 1
+      },
+      {
+       "reel": 3,
+       "row": 1
+      },
+      {
+       "reel": 4,
+       "row": 1
+      },
+      {
+       "reel": 3,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 23,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 3,
+       "row": 1
+      }
+     }
+    },
+    {
+     "symbol": "L3",
+     "clusterSize": 4,
+     "win": 460,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      },
+      {
+       "reel": 2,
+       "row": 2
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 46,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "type": "updateTumbleWin",
+   "amount": 770
+  },
+  {
+   "index": 41,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     4,
+     0,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     2,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     2,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 42,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 3
+   },
+   "to": {
+    "reel": 1,
+    "row": 3
+   },
+   "charge": 2
+  },
+  {
+   "index": 43,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     }
+    ],
+    [
+     {
+      "name": "H4"
+     }
+    ]
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 2,
+     "row": 1
+    },
+    {
+     "reel": 2,
+     "row": 2
+    },
+    {
+     "reel": 2,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 1
+    },
+    {
+     "reel": 3,
+     "row": 2
+    },
+    {
+     "reel": 3,
+     "row": 3
+    },
+    {
+     "reel": 4,
+     "row": 1
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "type": "setWin",
+   "amount": 770,
+   "winLevel": 5
+  },
+  {
+   "index": 45,
+   "type": "setTotalWin",
+   "amount": 1900
+  },
+  {
+   "index": 46,
+   "type": "updateFreeSpin",
+   "amount": 2,
+   "total": 10
+  },
+  {
+   "index": 47,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     }
+    ],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    216,
+    35,
+    181,
+    34,
+    226
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 48,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     4,
+     0,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     2,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     2,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 49,
+   "type": "setTotalWin",
+   "amount": 1900
+  },
+  {
+   "index": 50,
+   "type": "updateFreeSpin",
+   "amount": 3,
+   "total": 10
+  },
+  {
+   "index": 51,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    47,
+    205,
+    141,
+    155,
+    106
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 52,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     4,
+     0,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     2,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     2,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 53,
+   "type": "setTotalWin",
+   "amount": 1900
+  },
+  {
+   "index": 54,
+   "type": "updateFreeSpin",
+   "amount": 4,
+   "total": 10
+  },
+  {
+   "index": 55,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    38,
+    267,
+    188,
+    239,
+    261
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 56,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     4,
+     0,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     2,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     2,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 57,
+   "type": "setTotalWin",
+   "amount": 1900
+  },
+  {
+   "index": 58,
+   "type": "updateFreeSpin",
+   "amount": 5,
+   "total": 10
+  },
+  {
+   "index": 59,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     }
+    ],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    284,
+    138,
+    182,
+    118,
+    200
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 60,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     4,
+     0,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     2,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     2,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 61,
+   "type": "setTotalWin",
+   "amount": 1900
+  },
+  {
+   "index": 62,
+   "type": "updateFreeSpin",
+   "amount": 6,
+   "total": 10
+  },
+  {
+   "index": 63,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    168,
+    113,
+    132,
+    125,
+    15
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 64,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     4,
+     0,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     2,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     2,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 65,
+   "type": "winInfo",
+   "totalWin": 90,
+   "wins": [
+    {
+     "symbol": "L3",
+     "clusterSize": 4,
+     "win": 90,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 4
+      },
+      {
+       "reel": 2,
+       "row": 4
+      },
+      {
+       "reel": 3,
+       "row": 4
+      },
+      {
+       "reel": 1,
+       "row": 3
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 9,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 66,
+   "type": "updateTumbleWin",
+   "amount": 90
+  },
+  {
+   "index": 67,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     8,
+     2,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     4,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 68,
+   "type": "wildMove",
+   "from": {
+    "reel": 1,
+    "row": 3
+   },
+   "to": {
+    "reel": 2,
+    "row": 4
+   },
+   "charge": 1
+  },
+  {
+   "index": 69,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [],
+    [
+     {
+      "name": "H2"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 1,
+     "row": 3
+    },
+    {
+     "reel": 1,
+     "row": 4
+    },
+    {
+     "reel": 3,
+     "row": 4
+    }
+   ]
+  },
+  {
+   "index": 70,
+   "type": "setWin",
+   "amount": 90,
+   "winLevel": 2
+  },
+  {
+   "index": 71,
+   "type": "setTotalWin",
+   "amount": 1990
+  },
+  {
+   "index": 72,
+   "type": "updateFreeSpin",
+   "amount": 7,
+   "total": 10
+  },
+  {
+   "index": 73,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     }
+    ],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    97,
+    37,
+    84,
+    296,
+    227
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 74,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     8,
+     2,
+     0
+    ],
+    [
+     8,
+     64,
+     8,
+     4,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 75,
+   "type": "winInfo",
+   "totalWin": 150,
+   "wins": [
+    {
+     "symbol": "L4",
+     "clusterSize": 4,
+     "win": 150,
+     "positions": [
+      {
+       "reel": 0,
+       "row": 4
+      },
+      {
+       "reel": 1,
+       "row": 4
+      },
+      {
+       "reel": 2,
+       "row": 4
+      },
+      {
+       "reel": 2,
+       "row": 3
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 15,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 1,
+       "row": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 76,
+   "type": "updateTumbleWin",
+   "amount": 150
+  },
+  {
+   "index": 77,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     8,
+     8,
+     4,
+     0
+    ],
+    [
+     8,
+     64,
+     16,
+     8,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 78,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 4
+   },
+   "to": {
+    "reel": 2,
+    "row": 4
+   },
+   "charge": 1
+  },
+  {
+   "index": 79,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     }
+    ],
+    [],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 0,
+     "row": 4
+    },
+    {
+     "reel": 1,
+     "row": 4
+    },
+    {
+     "reel": 2,
+     "row": 3
+    }
+   ]
+  },
+  {
+   "index": 80,
+   "type": "winInfo",
+   "totalWin": 300,
+   "wins": [
+    {
+     "symbol": "L1",
+     "clusterSize": 4,
+     "win": 300,
+     "positions": [
+      {
+       "reel": 0,
+       "row": 4
+      },
+      {
+       "reel": 1,
+       "row": 4
+      },
+      {
+       "reel": 2,
+       "row": 4
+      },
+      {
+       "reel": 2,
+       "row": 3
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 30,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 1,
+       "row": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 81,
+   "type": "updateTumbleWin",
+   "amount": 450
+  },
+  {
+   "index": 82,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     8,
+     8,
+     8,
+     0
+    ],
+    [
+     8,
+     64,
+     32,
+     16,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 83,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 4
+   },
+   "to": {
+    "reel": 2,
+    "row": 3
+   },
+   "charge": 2
+  },
+  {
+   "index": 84,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     }
+    ],
+    [],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 0,
+     "row": 4
+    },
+    {
+     "reel": 1,
+     "row": 4
+    },
+    {
+     "reel": 2,
+     "row": 4
+    }
+   ]
+  },
+  {
+   "index": 85,
+   "type": "setWin",
+   "amount": 450,
+   "winLevel": 4
+  },
+  {
+   "index": 86,
+   "type": "setTotalWin",
+   "amount": 2440
+  },
+  {
+   "index": 87,
+   "type": "updateFreeSpin",
+   "amount": 8,
+   "total": 10
+  },
+  {
+   "index": 88,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "H4"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    70,
+    70,
+    225,
+    184,
+    158
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 89,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     8,
+     8,
+     8,
+     0
+    ],
+    [
+     8,
+     64,
+     32,
+     16,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 90,
+   "type": "setTotalWin",
+   "amount": 2440
+  },
+  {
+   "index": 91,
+   "type": "updateFreeSpin",
+   "amount": 9,
+   "total": 10
+  },
+  {
+   "index": 92,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    156,
+    34,
+    54,
+    116,
+    203
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 93,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     8,
+     8,
+     8,
+     0
+    ],
+    [
+     8,
+     64,
+     32,
+     16,
+     0
+    ],
+    [
+     4,
+     32,
+     16,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 94,
+   "type": "winInfo",
+   "totalWin": 1200,
+   "wins": [
+    {
+     "symbol": "L2",
+     "clusterSize": 4,
+     "win": 1200,
+     "positions": [
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 3
+      },
+      {
+       "reel": 3,
+       "row": 3
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 120,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 2,
+       "row": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 95,
+   "type": "updateTumbleWin",
+   "amount": 1200
+  },
+  {
+   "index": 96,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     16,
+     8,
+     8,
+     0
+    ],
+    [
+     8,
+     128,
+     64,
+     16,
+     0
+    ],
+    [
+     4,
+     32,
+     32,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 97,
+   "type": "wildMove",
+   "from": {
+    "reel": 2,
+    "row": 3
+   },
+   "to": {
+    "reel": 1,
+    "row": 2
+   },
+   "charge": 1
+  },
+  {
+   "index": 98,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [],
+    [],
+    [
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     }
+    ],
+    [
+     {
+      "name": "H1"
+     }
+    ],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 2,
+     "row": 2
+    },
+    {
+     "reel": 2,
+     "row": 3
+    },
+    {
+     "reel": 3,
+     "row": 3
+    }
+   ]
+  },
+  {
+   "index": 99,
+   "type": "setWin",
+   "amount": 1200,
+   "winLevel": 5
+  },
+  {
+   "index": 100,
+   "type": "setTotalWin",
+   "amount": 3640
+  },
+  {
+   "index": 101,
+   "type": "updateFreeSpin",
+   "amount": 10,
+   "total": 10
+  },
+  {
+   "index": 102,
+   "type": "reveal",
+   "board": [
+    [
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "W",
+      "charge": 0
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H3"
+     },
+     {
+      "name": "H4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     }
+    ],
+    [
+     {
+      "name": "L1"
+     },
+     {
+      "name": "L4"
+     },
+     {
+      "name": "H1"
+     },
+     {
+      "name": "H2"
+     },
+     {
+      "name": "L2"
+     },
+     {
+      "name": "L3"
+     },
+     {
+      "name": "L1"
+     }
+    ]
+   ],
+   "paddingPositions": [
+    23,
+    28,
+    11,
+    110,
+    17
+   ],
+   "gameType": "freegame",
+   "anticipation": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "index": 103,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     4,
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     16,
+     8,
+     8,
+     0
+    ],
+    [
+     8,
+     128,
+     64,
+     16,
+     0
+    ],
+    [
+     4,
+     32,
+     32,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 104,
+   "type": "winInfo",
+   "totalWin": 1560,
+   "wins": [
+    {
+     "symbol": "L3",
+     "clusterSize": 4,
+     "win": 1560,
+     "positions": [
+      {
+       "reel": 0,
+       "row": 2
+      },
+      {
+       "reel": 1,
+       "row": 2
+      },
+      {
+       "reel": 2,
+       "row": 2
+      },
+      {
+       "reel": 1,
+       "row": 3
+      }
+     ],
+     "meta": {
+      "globalMult": 1,
+      "clusterMult": 156,
+      "winWithoutMult": 10,
+      "overlay": {
+       "reel": 1,
+       "row": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "index": 105,
+   "type": "updateTumbleWin",
+   "amount": 1560
+  },
+  {
+   "index": 106,
+   "type": "updateGrid",
+   "gridMultipliers": [
+    [
+     0,
+     8,
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     32,
+     16,
+     8,
+     0
+    ],
+    [
+     8,
+     256,
+     64,
+     16,
+     0
+    ],
+    [
+     4,
+     32,
+     32,
+     4,
+     0
+    ],
+    [
+     2,
+     4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "index": 107,
+   "type": "wildMove",
+   "from": {
+    "reel": 1,
+    "row": 2
+   },
+   "to": {
+    "reel": 2,
+    "row": 2
+   },
+   "charge": 1
+  },
+  {
+   "index": 108,
+   "type": "tumbleBoard",
+   "newSymbols": [
+    [
+     {
+      "name": "L2"
+     }
+    ],
+    [
+     {
+      "name": "H4"
+     },
+     {
+      "name": "L1"
+     }
+    ],
+    [],
+    [],
+    []
+   ],
+   "explodingSymbols": [
+    {
+     "reel": 0,
+     "row": 2
+    },
+    {
+     "reel": 1,
+     "row": 2
+    },
+    {
+     "reel": 1,
+     "row": 3
+    }
+   ]
+  },
+  {
+   "index": 109,
+   "type": "setWin",
+   "amount": 1560,
+   "winLevel": 6
+  },
+  {
+   "index": 110,
+   "type": "setTotalWin",
+   "amount": 5200
+  },
+  {
+   "index": 111,
+   "type": "freeSpinEnd",
+   "amount": 4070,
+   "winLevel": 5
+  },
+  {
+   "index": 112,
+   "type": "finalWin",
+   "amount": 5200
+  }
+ ],
+ "criteria": "freegame",
+ "baseGameWins": 11.3,
+ "freeGameWins": 40.7
+}

@@ -1,0 +1,8 @@
+{
+  "name": "bite-bloom-motion-v2",
+  "private": true,
+  "type": "module",
+  "scripts": {"check": "node tools/check-motion.mjs", "preview:build": "node tools/build-preview.mjs"},
+  "dependencies": {"@esotericsoftware/spine-core": "4.2.120", "pixi.js": "8.16.0"},
+  "devDependencies": {"esbuild": "0.25.5", "@xmldom/xmldom": "0.8.15"}
+}

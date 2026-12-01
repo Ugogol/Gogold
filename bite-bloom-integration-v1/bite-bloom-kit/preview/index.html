@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#35152e"><title>Bite Bloom — Atelier d’intégration</title>  <script type="module" crossorigin src="./demo-assets/index-Bly-ZE0a.js"></script>
+  <link rel="stylesheet" crossorigin href="./demo-assets/index-khCXjOpq.css">
+</head><body>
+<header><a class="brand" href="#atelier"><span class="flower">✳</span> BITE BLOOM <small>Visual kit / 01</small></a>
+<nav><a href="#atelier">Animations</a><a href="#assets">Composants</a><a href="#export">Export</a></nav>
+<button id="download" class="download">Exporter le pack ↗</button></header>
+<main><section class="intro"><p class="eyebrow">L’ATELIER VISUEL</p><h1>Le jardin prend vie.</h1>
+<p>Des éléments séparés, des valeurs libres, une grille qui répond.<br>Teste les animations avec les fichiers du pack.</p></section>
+<section id="atelier" class="studio"><div class="stage-card"><div class="stage-head"><span><i></i> Aperçu en direct</span><div class="format"><button id="landscape" class="active">Paysage</button><button id="portrait">Portrait</button></div></div>
+<div id="canvas-wrap"><div id="loading"><span class="flower">✳</span><p>Le jardin se réveille…</p></div></div>
+<div class="stage-footer"><span id="runtime-status">Chargement des textures…</span><span>5 × 5 · valeurs de démonstration</span></div></div>
+<aside class="controls"><p class="eyebrow">MISE EN SCÈNE</p><h2>À toi de jouer.</h2>
+<label>Animation<select id="scene"><option value="cluster">Cluster gagnant</option><option value="cascade">Effacement & cascade</option><option value="charge">Charge des bourgeons</option><option value="split">Split · plusieurs Wilds</option><option value="root">Traînée de racines</option><option value="rage">Rage</option><option value="bite">Morsure de Vorax</option><option value="bonus-entry">Entrée en free spins</option><option value="retrigger">Retrigger</option><option value="bonus-total">Total du bonus</option><option value="big-win">Big win</option><option value="max-win">Max win</option><option value="confirm">Coût du bonus</option></select></label>
+<label>Cases ciblées<select id="shape"><option value="L">Un L</option><option value="cross">Une croix</option><option value="corners">Les quatre coins</option><option value="all">Toutes les cases</option><option value="single">Une case</option></select></label>
+<div class="two"><label>Montant<input id="amount" value="24.00" maxlength="18"></label><label>Multiplicateur<input id="multiplier" type="number" min="1" max="9999" value="4"></label></div>
+<div class="two"><label>Free spins<input id="free-spins" type="number" min="0" max="999" value="15"></label><label>Retrigger<input id="retrigger" type="number" min="1" max="999" value="5"></label></div>
+<label>Charge <output id="charge-value">3 / 4</output><input id="charge" type="range" min="0" max="4" value="3"></label>
+<div class="two"><label>Rythme<select id="speed"><option value="normal">Normal</option><option value="turbo">Turbo</option><option value="instant">Instantané</option></select></label><label>Univers<select id="universe"><option value="base">Base</option><option value="bonus">Bonus</option></select></label></div>
+<button id="play" class="play" disabled>▶ Lancer l’animation</button><div class="actions"><button id="skip" disabled>Passer</button><button id="reset" disabled>Réinitialiser</button></div>
+<p class="small">Les résultats sont des exemples fixes. Claude fournira les cases, les symboles et les gains du jeu.</p></aside></section>
+<section id="assets"><div class="section-head"><div><p class="eyebrow">DES PIÈCES QUI SE COMBINENT</p><h2>Un visuel. Toutes les situations.</h2></div><span class="pill">PNG alpha + atlas + Spine</span></div><div id="component-grid" class="component-grid"></div></section>
+<section id="export" class="export-section"><div><p class="eyebrow">LE PASSAGE À CLAUDE</p><h2>Tout part dans le même pack.</h2><p>Textures, animations, placements, zones de texte et exemples d’intégration. Les anciennes illustrations composées restent dans un dossier de références.</p>
+<button id="download-bottom" class="download">Télécharger le ZIP ↗</button></div><div class="export-list"><p><span>01</span> 17 symboles · 5 animations communes</p><p><span>02</span> Composants séparés · compteurs libres</p><p><span>03</span> Grille, cibles & placements mobiles</p><p><span>04</span> Manifestes & guide d’intégration</p><p class="remaining">À finaliser pour un personnage entièrement articulé : mâchoire et yeux de Vorax, membres et expressions de Combius. Audio à produire séparément.</p></div></section>
+<footer><span>BITE BLOOM / ATELIER VISUEL</span><span>Préparation du pack · le site d’origine reste inchangé</span></footer></main>
+<div id="notice" role="status" aria-live="polite"></div></body></html>

@@ -1,0 +1,12 @@
+{
+  "passed": 7,
+  "checks": [
+    "All sprite paths exist and PNG logical dimensions match metadata",
+    "Atlas frames are unique, in bounds and have exact logical canvases",
+    "All 25 cell centers and their extents fit both layouts",
+    "Charge supports all states 0..4 and refuses invalid states",
+    "Outcome targets support 1..25 cells, string amounts and incoming symbols",
+    "Official Spine 4.2.120 parses all 3 rigs, all 17 symbol skins, finite geometry at 240 samples/s and seamless idle/attack return",
+    "ZIP CRC matches standard known vector and writes binary/text files"
+  ]
+}

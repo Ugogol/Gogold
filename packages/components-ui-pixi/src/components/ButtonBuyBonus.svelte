@@ -4,6 +4,7 @@
 	import { stateModal, stateBet, stateBetDerived } from 'state-shared';
 
 	import UiSprite from './UiSprite.svelte';
+	import { getContextUiSkin } from '../skin';
 	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
 	import { getContext } from '../context';
 	import { i18nDerived } from '../i18n/i18nDerived';
@@ -14,17 +15,24 @@
 	const disabled = $derived(!stateXstateDerived.isIdle());
 	const active = $derived(stateBetDerived.activeBetMode()?.type === 'activate');
 
+	// [DIVERGENCE GOGOLD] voir `skin.ts`.
+	const uiSkin = getContextUiSkin();
+
 	const openModal = () => (stateModal.modal = { name: 'buyBonus' });
 	const disableActiveBetMode = () => (stateBet.activeBetModeKey = 'BASE');
 	const onpress = () => {
 		eventEmitter.broadcast({ type: 'soundPressGeneral' });
 
-		if (active) {
+		// [DIVERGENCE GOGOLD] voir `skin.ts` (`buyBonusOpensMenu`).
+		if (active && !uiSkin?.buyBonusOpensMenu) {
 			disableActiveBetMode();
 		} else {
 			openModal();
 		}
 	};
+
+	const showLabel = !uiSkin?.hidesLabel?.('buyBonus');
+	const hidden = uiSkin?.hides?.('buyBonus') ?? false;
 
 	const getState = (value: {
 		active: boolean;
@@ -40,7 +48,7 @@
 	};
 </script>
 
-<Button {...props} {sizes} {disabled} {onpress}>
+{#if !hidden}<Button {...props} {sizes} {disabled} {onpress}>
 	{#snippet children({ center, hovered, pressed })}
 		{@const state = getState({
 			active,
@@ -51,6 +59,7 @@
 
 		<UiSprite
 			key="buyBonus"
+			skin={{ key: 'buyBonus', disabled, active, hovered, pressed }}
 			{...center}
 			anchor={0.5}
 			width={sizes.width}
@@ -68,7 +77,7 @@
 				: {}}
 		/>
 
-		<Text
+		{#if showLabel}<Text
 			{...center}
 			anchor={0.5}
 			text={state === 'active' ? i18nDerived.disable() : i18nDerived.buyBonus()}
@@ -81,6 +90,6 @@
 				fontSize: UI_BASE_FONT_SIZE * 0.9,
 				fill: 0xffffff,
 			}}
-		/>
+		/>{/if}
 	{/snippet}
-</Button>
+</Button>{/if}

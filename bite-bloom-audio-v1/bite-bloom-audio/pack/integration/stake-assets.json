@@ -1,0 +1,7 @@
+{
+  "sounds": {
+    "type": "audio",
+    "src": "./assets/bite-bloom-audio/runtime/sprite/sounds.json",
+    "preload": false
+  }
+}

@@ -1,0 +1,562 @@
+{
+	"src": [
+		"./assets/audio/sounds.ogg",
+		"./assets/audio/sounds.mp3"
+	],
+	"sprite": {
+		"music_base": [
+			0.0,
+			57600.0,
+			true
+		],
+		"music_bonus": [
+			58000.0,
+			48000.0,
+			true
+		],
+		"music_bonus_intense": [
+			106400.0,
+			43636.327,
+			true
+		],
+		"sting_welcome": [
+			150436.327,
+			5500.0,
+			false
+		],
+		"sting_anticipation": [
+			156336.327,
+			4400.0,
+			false
+		],
+		"sting_bonus_trigger": [
+			161136.327,
+			2100.0,
+			false
+		],
+		"sting_bonus_transition": [
+			163636.327,
+			4599.977,
+			false
+		],
+		"sting_extra_spins": [
+			168636.304,
+			2100.0,
+			false
+		],
+		"sting_super_wild": [
+			171136.304,
+			1399.977,
+			false
+		],
+		"bud_bloom_1": [
+			172936.281,
+			1300.0,
+			false
+		],
+		"bud_bloom_2": [
+			174636.281,
+			1300.0,
+			false
+		],
+		"bud_bloom_3": [
+			176336.281,
+			1300.0,
+			false
+		],
+		"bud_bloom_4": [
+			178036.281,
+			1300.0,
+			false
+		],
+		"win_rollup": [
+			179736.281,
+			1600.0,
+			true
+		],
+		"sting_bonus_end": [
+			181736.281,
+			7800.0,
+			false
+		],
+		"sting_return_base": [
+			189936.281,
+			2500.0,
+			false
+		],
+		"ui_click_01": [
+			192836.281,
+			120.0,
+			false
+		],
+		"ui_click_02": [
+			193356.281,
+			120.0,
+			false
+		],
+		"ui_click_03": [
+			193876.281,
+			120.0,
+			false
+		],
+		"ui_click_04": [
+			194396.281,
+			120.0,
+			false
+		],
+		"reel_spin": [
+			194916.281,
+			1005.42,
+			false
+		],
+		"reel_stop_1": [
+			196321.701,
+			220.0,
+			false
+		],
+		"reel_stop_2": [
+			196941.701,
+			220.0,
+			false
+		],
+		"reel_stop_3": [
+			197561.701,
+			220.0,
+			false
+		],
+		"reel_stop_4": [
+			198181.701,
+			220.0,
+			false
+		],
+		"reel_stop_5": [
+			198801.701,
+			220.0,
+			false
+		],
+		"symbol_hit_01": [
+			199421.701,
+			200.0,
+			false
+		],
+		"symbol_hit_02": [
+			200021.701,
+			200.0,
+			false
+		],
+		"symbol_hit_03": [
+			200621.701,
+			200.0,
+			false
+		],
+		"symbol_hit_04": [
+			201221.701,
+			200.0,
+			false
+		],
+		"premium_hit_01": [
+			201821.701,
+			400.0,
+			false
+		],
+		"premium_hit_02": [
+			202621.701,
+			400.0,
+			false
+		],
+		"premium_hit_03": [
+			203421.701,
+			400.0,
+			false
+		],
+		"premium_hit_04": [
+			204221.701,
+			400.0,
+			false
+		],
+		"cascade_clear": [
+			205021.701,
+			400.0,
+			false
+		],
+		"cascade_fall": [
+			205821.701,
+			500.0,
+			false
+		],
+		"cascade_land": [
+			206721.701,
+			260.0,
+			false
+		],
+		"wild_land_01": [
+			207381.701,
+			400.0,
+			false
+		],
+		"wild_land_02": [
+			208181.701,
+			400.0,
+			false
+		],
+		"wild_land_03": [
+			208981.701,
+			400.0,
+			false
+		],
+		"wild_land_04": [
+			209781.701,
+			400.0,
+			false
+		],
+		"wild_hop_01": [
+			210581.701,
+			350.0,
+			false
+		],
+		"wild_hop_02": [
+			211331.701,
+			350.0,
+			false
+		],
+		"wild_hop_03": [
+			212081.701,
+			350.0,
+			false
+		],
+		"wild_hop_04": [
+			212831.701,
+			350.0,
+			false
+		],
+		"bud_charge_01": [
+			213581.701,
+			550.0,
+			false
+		],
+		"bud_charge_02": [
+			214531.701,
+			550.0,
+			false
+		],
+		"bud_charge_03": [
+			215481.701,
+			550.0,
+			false
+		],
+		"bud_charge_04": [
+			216431.701,
+			550.0,
+			false
+		],
+		"bud_open_01": [
+			217381.701,
+			600.0,
+			false
+		],
+		"bud_open_02": [
+			218381.701,
+			600.0,
+			false
+		],
+		"bud_open_03": [
+			219381.701,
+			600.0,
+			false
+		],
+		"bud_open_04": [
+			220381.701,
+			600.0,
+			false
+		],
+		"vorax_wake_01": [
+			221381.701,
+			900.0,
+			false
+		],
+		"vorax_wake_02": [
+			222681.701,
+			900.0,
+			false
+		],
+		"vorax_wake_03": [
+			223981.701,
+			900.0,
+			false
+		],
+		"vorax_wake_04": [
+			225281.701,
+			900.0,
+			false
+		],
+		"vorax_bite_01": [
+			226581.701,
+			550.0,
+			false
+		],
+		"vorax_bite_02": [
+			227531.701,
+			550.0,
+			false
+		],
+		"vorax_bite_03": [
+			228481.701,
+			550.0,
+			false
+		],
+		"vorax_bite_04": [
+			229431.701,
+			550.0,
+			false
+		],
+		"root_grow_01": [
+			230381.701,
+			700.0,
+			false
+		],
+		"root_grow_02": [
+			231481.701,
+			700.0,
+			false
+		],
+		"root_grow_03": [
+			232581.701,
+			700.0,
+			false
+		],
+		"root_grow_04": [
+			233681.701,
+			700.0,
+			false
+		],
+		"multiplier_up": [
+			234781.701,
+			400.0,
+			false
+		],
+		"win_end": [
+			235581.701,
+			650.0,
+			false
+		],
+		"bonus_open": [
+			236631.701,
+			1100.0,
+			false
+		],
+		"bonus_close": [
+			238131.701,
+			800.0,
+			false
+		]
+	},
+	"config": {
+		"music_base": {
+			"volume": 0.45
+		},
+		"music_bonus": {
+			"volume": 0.45
+		},
+		"music_bonus_intense": {
+			"volume": 0.45
+		},
+		"sting_welcome": {
+			"volume": 0.5
+		},
+		"sting_anticipation": {
+			"volume": 0.5
+		},
+		"sting_bonus_trigger": {
+			"volume": 0.6
+		},
+		"sting_bonus_transition": {
+			"volume": 0.55
+		},
+		"sting_extra_spins": {
+			"volume": 0.6
+		},
+		"sting_super_wild": {
+			"volume": 0.55
+		},
+		"bud_bloom_1": {
+			"volume": 0.6
+		},
+		"bud_bloom_2": {
+			"volume": 0.6
+		},
+		"bud_bloom_3": {
+			"volume": 0.6
+		},
+		"bud_bloom_4": {
+			"volume": 0.6
+		},
+		"win_rollup": {
+			"volume": 0.5
+		},
+		"sting_bonus_end": {
+			"volume": 0.55
+		},
+		"sting_return_base": {
+			"volume": 0.5
+		},
+		"ui_click_01": {
+			"volume": 0.45
+		},
+		"ui_click_02": {
+			"volume": 0.45
+		},
+		"ui_click_03": {
+			"volume": 0.45
+		},
+		"ui_click_04": {
+			"volume": 0.45
+		},
+		"reel_spin": {
+			"volume": 1
+		},
+		"reel_stop_1": {
+			"volume": 0.6
+		},
+		"reel_stop_2": {
+			"volume": 0.6
+		},
+		"reel_stop_3": {
+			"volume": 0.6
+		},
+		"reel_stop_4": {
+			"volume": 0.6
+		},
+		"reel_stop_5": {
+			"volume": 0.6
+		},
+		"symbol_hit_01": {
+			"volume": 0.6
+		},
+		"symbol_hit_02": {
+			"volume": 0.6
+		},
+		"symbol_hit_03": {
+			"volume": 0.6
+		},
+		"symbol_hit_04": {
+			"volume": 0.6
+		},
+		"premium_hit_01": {
+			"volume": 0.6
+		},
+		"premium_hit_02": {
+			"volume": 0.6
+		},
+		"premium_hit_03": {
+			"volume": 0.6
+		},
+		"premium_hit_04": {
+			"volume": 0.6
+		},
+		"cascade_clear": {
+			"volume": 0.55
+		},
+		"cascade_fall": {
+			"volume": 0.5
+		},
+		"cascade_land": {
+			"volume": 0.5
+		},
+		"wild_land_01": {
+			"volume": 0.6
+		},
+		"wild_land_02": {
+			"volume": 0.6
+		},
+		"wild_land_03": {
+			"volume": 0.6
+		},
+		"wild_land_04": {
+			"volume": 0.6
+		},
+		"wild_hop_01": {
+			"volume": 0.6
+		},
+		"wild_hop_02": {
+			"volume": 0.6
+		},
+		"wild_hop_03": {
+			"volume": 0.6
+		},
+		"wild_hop_04": {
+			"volume": 0.6
+		},
+		"bud_charge_01": {
+			"volume": 0.55
+		},
+		"bud_charge_02": {
+			"volume": 0.55
+		},
+		"bud_charge_03": {
+			"volume": 0.55
+		},
+		"bud_charge_04": {
+			"volume": 0.55
+		},
+		"bud_open_01": {
+			"volume": 0.6
+		},
+		"bud_open_02": {
+			"volume": 0.6
+		},
+		"bud_open_03": {
+			"volume": 0.6
+		},
+		"bud_open_04": {
+			"volume": 0.6
+		},
+		"vorax_wake_01": {
+			"volume": 0.6
+		},
+		"vorax_wake_02": {
+			"volume": 0.6
+		},
+		"vorax_wake_03": {
+			"volume": 0.6
+		},
+		"vorax_wake_04": {
+			"volume": 0.6
+		},
+		"vorax_bite_01": {
+			"volume": 0.6
+		},
+		"vorax_bite_02": {
+			"volume": 0.6
+		},
+		"vorax_bite_03": {
+			"volume": 0.6
+		},
+		"vorax_bite_04": {
+			"volume": 0.6
+		},
+		"root_grow_01": {
+			"volume": 0.6
+		},
+		"root_grow_02": {
+			"volume": 0.6
+		},
+		"root_grow_03": {
+			"volume": 0.6
+		},
+		"root_grow_04": {
+			"volume": 0.6
+		},
+		"multiplier_up": {
+			"volume": 0.5
+		},
+		"win_end": {
+			"volume": 0.6
+		},
+		"bonus_open": {
+			"volume": 0.6
+		},
+		"bonus_close": {
+			"volume": 0.6
+		}
+	}
+}

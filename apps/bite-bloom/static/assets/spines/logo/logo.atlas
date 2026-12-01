@@ -1,0 +1,104 @@
+logo.webp
+size: 1971,1056
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+pma: false
+sheen
+  rotate: false
+  xy: 4,4
+  size: 128,850
+  orig: 128,850
+  offset: 0,0
+  index: -1
+foreground
+  rotate: false
+  xy: 136,4
+  size: 547,425
+  orig: 547,425
+  offset: 0,0
+  index: -1
+orange_left
+  rotate: false
+  xy: 687,4
+  size: 389,310
+  orig: 389,310
+  offset: 0,0
+  index: -1
+orange_crown
+  rotate: false
+  xy: 1080,4
+  size: 331,304
+  orig: 331,304
+  offset: 0,0
+  index: -1
+orange_right
+  rotate: false
+  xy: 1415,4
+  size: 281,272
+  orig: 281,272
+  offset: 0,0
+  index: -1
+leaf_left_lower
+  rotate: false
+  xy: 1700,4
+  size: 267,202
+  orig: 267,202
+  offset: 0,0
+  index: -1
+orange_lower_left
+  rotate: false
+  xy: 4,858
+  size: 177,194
+  orig: 177,194
+  offset: 0,0
+  index: -1
+orange_lower_center
+  rotate: false
+  xy: 185,858
+  size: 201,194
+  orig: 201,194
+  offset: 0,0
+  index: -1
+orange_lower_right
+  rotate: false
+  xy: 390,858
+  size: 171,180
+  orig: 171,180
+  offset: 0,0
+  index: -1
+leaf_right_lower
+  rotate: false
+  xy: 565,858
+  size: 247,174
+  orig: 247,174
+  offset: 0,0
+  index: -1
+leaf_bottom_right
+  rotate: false
+  xy: 816,858
+  size: 145,112
+  orig: 145,112
+  offset: 0,0
+  index: -1
+leaf_bottom_left
+  rotate: false
+  xy: 965,858
+  size: 140,107
+  orig: 140,107
+  offset: 0,0
+  index: -1
+leaf_left_upper
+  rotate: false
+  xy: 1109,858
+  size: 189,103
+  orig: 189,103
+  offset: 0,0
+  index: -1
+leaf_right_upper
+  rotate: false
+  xy: 1302,858
+  size: 188,103
+  orig: 188,103
+  offset: 0,0
+  index: -1

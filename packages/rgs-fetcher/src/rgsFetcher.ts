@@ -1,6 +1,11 @@
 import type { paths } from './schema';
 import { fetcher } from 'utils-fetcher';
 
+// [DIVERGENCE GOGOLD] `rgs_url` peut arriver avec ou sans protocole (règle
+// Engine #181) : `https://` n'est ajouté que s'il manque, sinon l'adresse
+// devenait `https://https://…`.
+const withScheme = (rgsUrl: string) => (/^https?:\/\//i.test(rgsUrl) ? rgsUrl : `https://${rgsUrl}`);
+
 export const rgsFetcher = {
 	post: async function post<
 		T extends keyof paths,
@@ -13,7 +18,7 @@ export const rgsFetcher = {
 		const response = await fetcher({
 			method: 'POST',
 			variables: options.variables,
-			endpoint: `https://${options.rgsUrl}${options.url}`,
+			endpoint: `${withScheme(options.rgsUrl)}${options.url}`,
 		});
 
 		if (response.status !== 200) console.error('error', response);
@@ -26,7 +31,7 @@ export const rgsFetcher = {
 	>(options: { url: T; rgsUrl: string }): Promise<TResponse> {
 		const response = await fetcher({
 			method: 'GET',
-			endpoint: `https://${options.rgsUrl}${options.url}`,
+			endpoint: `${withScheme(options.rgsUrl)}${options.url}`,
 		});
 
 		if (response.status !== 200) console.error('error', response);

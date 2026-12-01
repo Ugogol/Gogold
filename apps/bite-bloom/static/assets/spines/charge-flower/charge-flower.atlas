@@ -1,0 +1,34 @@
+charge-flower.webp
+size: 587, 1104
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+crown
+  bounds: 4, 491, 318, 335
+  rotate: false
+  index: -1
+rear-left
+  bounds: 370, 4, 213, 244
+  rotate: false
+  index: -1
+rear-right
+  bounds: 370, 252, 175, 241
+  rotate: false
+  index: -1
+heart
+  bounds: 4, 4, 362, 483
+  rotate: false
+  index: -1
+front-left
+  bounds: 326, 497, 243, 218
+  rotate: false
+  index: -1
+front-right
+  bounds: 326, 719, 224, 217
+  rotate: false
+  index: -1
+base
+  bounds: 4, 940, 364, 160
+  rotate: false
+  index: -1

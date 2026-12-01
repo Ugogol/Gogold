@@ -28,7 +28,7 @@ const TEMP_EXTENSIONS = new Set(['.tmp', '.temp', '.bak', '.old', '.orig', '.swp
 const TEMP_NAMES = new Set(['thumbs.db', '.ds_store', 'desktop.ini']);
 
 /** Catégories runtime de référence (voir docs/ASSETS.md §2). */
-const KNOWN_CATEGORIES = new Set(['audio', 'fonts', 'spines', 'sprites']);
+const KNOWN_CATEGORIES = new Set(['audio', 'fonts', 'spines', 'sprites', 'video']);
 
 const BYTE_UNITS = ['B', 'KB', 'MB', 'GB'];
 
@@ -153,9 +153,9 @@ function renderIssues({ masters, temps, unknownCategories }) {
 	}
 	if (unknownCategories.length > 0) {
 		lines.push(`  ! dossier(s) hors convention : ${unknownCategories.join(', ')}`);
-		lines.push('      attendu : audio/ fonts/ spines/ sprites/ (docs/ASSETS.md §2)');
+		lines.push('      attendu : audio/ fonts/ spines/ sprites/ video/ (docs/ASSETS.md §2)');
 	} else {
-		lines.push('  ✓ dossiers conformes à audio/ fonts/ spines/ sprites/');
+		lines.push('  ✓ dossiers conformes à audio/ fonts/ spines/ sprites/ video/');
 	}
 	lines.push('\nCe script ne supprime rien. Corriger les ✗ à la main avant publication.');
 	return lines;

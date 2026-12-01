@@ -1,0 +1,82 @@
+{
+ "version": "BALANCING_V10",
+ "status": "FROZEN_FOR_INTEGRATION",
+ "mode": "base",
+ "population": 100000,
+ "sources": {
+  "game_config.py": "c6248812fd145e4afa66f78f62c2e894d27188168a021bb27f083905b24af16c",
+  "game_optimization.py": "e85c32fe0c2d5df5e0fc702aa060d0a271847e224d8a62ffc106970b29941911",
+  "game_override.py": "29b6cf5889e9e5100ec3a1007f6664cc2b645d9598799703dc34c8aed2ed6fac",
+  "game_executables.py": "43c0a5a19a7e42614570a569125ae964087c25d09b667a97ac1e49fd46136812",
+  "game_calculations.py": "92bd7b6f2a3379cd3775f98bc3026b7451698f0542876a94ea53181b01d5b7cb",
+  "game_events.py": "4e50d4f29e4c29fc902bcb71c0e85c569d79029cc26c9eb092e02782bea3659f",
+  "gamestate.py": "c9baa3aa76ccbef6b66b40de60758f466651b11055e63ba59eb27b446791dd14",
+  "reels/BR0.csv": "ca463837f1b97e6e4a641e75592bc297863a3c15d7a8e88f5092af1644b88ec4",
+  "reels/BR1.csv": "8c8c8d82b1eb22cd3d79dc041d3d743c7ae93f6224af094b8f583125a8fc486e",
+  "reels/FR0.csv": "c671eaf2c8f0b0dcad98274b6a4c537f2a5531736a0546a98e4132595e299eea",
+  "reels/FR1.csv": "b66bd37d626df3e6891f287452a6875c0a287c6181c949fc3db48994ad7320a0"
+ },
+ "artefacts": {
+  "lookUpTable_base_0.csv": "96e98188ae3096ef58083cbbe642f46ebbaebbb7111a4f9fe48c7b713cfa241f",
+  "books_base.jsonl.zst": "feefb79490c419112ea152d7b2d7e0857f3d910e99eded9ff7f9d02383961c10",
+  "force_record_base.json": "b685b76ed78e8fbce1f19b59347b2a669406e37da97f8fe943a070c15a5de6ea"
+ },
+ "books": [
+  {
+   "name": "v10-wincap",
+   "criteria": "WINCAP",
+   "simId": 3385,
+   "events": 110,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "v10-freegame-mega",
+   "criteria": "FREEGAME_MEGA",
+   "simId": 36459,
+   "events": 95,
+   "payoutMultiplier": 61770
+  },
+  {
+   "name": "v10-freegame-high",
+   "criteria": "FREEGAME_HIGH",
+   "simId": 59247,
+   "events": 80,
+   "payoutMultiplier": 11070
+  },
+  {
+   "name": "v10-freegame-medium-long",
+   "criteria": "FREEGAME_MEDIUM_LONG",
+   "simId": 5572,
+   "events": 109,
+   "payoutMultiplier": 8170
+  },
+  {
+   "name": "v10-freegame-medium",
+   "criteria": "FREEGAME_MEDIUM",
+   "simId": 23328,
+   "events": 67,
+   "payoutMultiplier": 2040
+  },
+  {
+   "name": "v10-freegame-low",
+   "criteria": "FREEGAME_LOW",
+   "simId": 18,
+   "events": 67,
+   "payoutMultiplier": 710
+  },
+  {
+   "name": "v10-zero",
+   "criteria": "ZERO",
+   "simId": 0,
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "v10-basegame",
+   "criteria": "BASEGAME",
+   "simId": 327,
+   "events": 9,
+   "payoutMultiplier": 80
+  }
+ ]
+}

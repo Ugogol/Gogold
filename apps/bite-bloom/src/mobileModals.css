@@ -1,0 +1,358 @@
+/*
+ * MODALES HTML DE STAKE SUR TÉLÉPHONE — mise, jeu auto, réglages, confirmation
+ * d'achat.
+ *
+ * Ces modales viennent de `components-ui-html` et sont dimensionnées pour un
+ * écran de bureau : sur téléphone, les choix de mise tenaient dans la moitié de
+ * l'écran, en texte de 14 px, et en paysage la fenêtre débordait en hauteur.
+ *
+ * On ne touche pas au package : ce fichier restyle depuis le jeu, par des
+ * sélecteurs STRUCTURELS sous `.pop-up-wrap` (le conteneur de `Popup`), qui ne
+ * correspondent qu'aux composants Stake. Le cadre de la fenêtre n'est
+ * redimensionné que s'il contient une primitive Stake (grille d'options, bouton
+ * pleine largeur, curseur de volume) : nos propres pages (règles, table des
+ * gains, achat de bonus) passent par le même `Popup` mais ont leur propre mise
+ * en page en `--u`.
+ *
+ * Les tailles fixées en ligne par le package (`style="font-size: 1rem"`) ne se
+ * surchargent qu'avec `!important` : c'est le seul cas où il est employé.
+ */
+
+/*
+ * DOUBLE-TAP : pas de zoom (règle Engine #223). `user-scalable=no` ne suffit pas
+ * sur iOS Safari. Le SDK pose `touch-action: auto` en ligne sur le canvas Pixi,
+ * pour permettre de faire défiler une page qui le contiendrait ; la page du jeu
+ * ne défile pas (`overflow: hidden`), d'où le `!important`.
+ */
+html,
+body,
+canvas {
+	touch-action: manipulation !important;
+}
+
+/* ── Base de taille ───────────────────────────────────────────────────────────
+ * La feuille globale de Stake passe `html` à 50 % sous 500 px de large : tout
+ * le texte des modales tombait à 8 px. `html:root` est plus spécifique que son
+ * `html` et l'emporte. */
+@media screen and (max-width: 500px) {
+	html:root {
+		font-size: 16px;
+	}
+}
+
+/* ── Téléphone en portrait : grosses cibles tactiles, pleine largeur ───────── */
+@media screen and (max-width: 500px) and (orientation: portrait) {
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) {
+		width: calc(100vw - 32px);
+		max-height: calc(100dvh - 4rem);
+		gap: 1.25rem;
+	}
+
+	.pop-up-wrap .ui-modal-title-wrap {
+		font-size: 1.6rem;
+		font-weight: 800;
+		letter-spacing: 0.04em;
+	}
+
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range)
+		> .content.column {
+		width: 100%;
+		min-height: 0;
+		font-size: 1.15rem;
+	}
+
+	/* Grilles d'options (choix de la mise, nombre de tours, limites). */
+	.pop-up-wrap .wrap > .content-wrap {
+		width: 100%;
+	}
+	.pop-up-wrap .wrap:has(> .content-wrap > .grid) {
+		min-width: 0;
+		width: 100%;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid {
+		gap: 0.75rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 3.5rem;
+		border-radius: 14px;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 1.4rem !important;
+		font-weight: 700;
+	}
+
+	/* Limites du jeu auto (« Advanced ») : grilles `miniSize`, 3 colonnes, dans
+	 * un cadre pleine largeur au lieu d'un cadre rétréci sur son contenu. */
+	.pop-up-wrap .content.column > div:has(> .wrap > .content-wrap > .grid.miniSize) {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid.miniSize {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid.miniSize .rectangle {
+		height: 3rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid.miniSize .base-button-content span {
+		font-size: 1.25rem !important;
+	}
+
+	/* − montant + du menu de mise. */
+	.pop-up-wrap .toggle-wrap {
+		gap: 1.25rem;
+	}
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 3.75rem;
+		height: 3.75rem;
+		border-radius: 14px;
+	}
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 7ch;
+		font-size: 1.9rem;
+		font-weight: 800;
+	}
+
+	/* Boutons pleine largeur : CONFIRM, START AUTOPLAY. */
+	.pop-up-wrap .ui-modal-button-wrap .rectangle {
+		height: 4rem;
+		border-radius: 16px;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .base-button-content span {
+		font-size: 1.35rem !important;
+		font-weight: 800;
+	}
+
+	/* Réglages : pleine largeur, bouton ON/OFF et curseur plus grands. */
+	.pop-up-wrap .content.column > .wrap:not(:has(> .content-wrap)) {
+		width: 100%;
+		gap: 1.5rem;
+	}
+	.pop-up-wrap .col > .row {
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.pop-up-wrap .col > .row > .button-wrap .rectangle {
+		width: 3.75rem;
+		height: 3.25rem;
+	}
+	.pop-up-wrap .col > .row > .range {
+		height: 2.5rem;
+	}
+	.pop-up-wrap .col > .row > .value {
+		font-size: 1.3rem;
+	}
+}
+
+/* ── Téléphone en paysage : peu de hauteur, on compacte et on élargit ─────── */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) {
+		width: min(calc(100vw - 8rem), 46rem);
+		max-height: 100dvh;
+		padding: 0.75rem 0;
+		box-sizing: border-box;
+		gap: 0.6rem;
+	}
+
+	.pop-up-wrap .ui-modal-title-wrap {
+		font-size: 1.25rem;
+		font-weight: 800;
+	}
+
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range)
+		> .content.column {
+		width: 100%;
+		min-height: 0;
+		gap: 0.6rem;
+	}
+
+	.pop-up-wrap .wrap:has(> .content-wrap > .grid) {
+		min-width: 0;
+		width: 100%;
+	}
+	/* Colonnes selon la place (6 fixes se chevauchaient en popout S). */
+	.pop-up-wrap .wrap > .content-wrap > .grid {
+		grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr));
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 2.75rem;
+	}
+	.pop-up-wrap .content.column > div:has(> .wrap > .content-wrap > .grid.miniSize) {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.5rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 1.2rem !important;
+		font-weight: 700;
+	}
+
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 7ch;
+		font-size: 1.5rem;
+		font-weight: 800;
+	}
+
+	.pop-up-wrap .ui-modal-button-wrap .rectangle {
+		height: 3rem;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .base-button-content span {
+		font-size: 1.2rem !important;
+		font-weight: 800;
+	}
+}
+
+/* ── Ligne − montant + du menu des mises, à toutes les tailles ───────────────
+ * Le montant tient sur une ligne et ne rétrécit jamais : il passait sur deux
+ * lignes (« 1.00 / SC ») ou glissait sous le bouton +. */
+.pop-up-wrap .toggle-wrap {
+	justify-content: center;
+	flex-wrap: nowrap;
+}
+.pop-up-wrap .toggle-wrap .amount {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	padding: 0 0.15em;
+}
+
+/* ── Menu des mises : le sous-titre répète le titre ──────────────────────────
+ * « PLAY AMOUNT » puis « SELECT YOUR PLAY AMOUNT » : sur petit écran, la ligne
+ * en double prend la place des mises (deux lignes en Mobile S). */
+@media screen and (max-width: 500px), screen and (max-height: 500px) {
+	.pop-up-wrap .content.column:has(> .toggle-wrap, > * > .toggle-wrap) > span:first-child {
+		display: none;
+	}
+}
+
+/* ── Téléphone étroit (Mobile S, 320 px) : la ligne − montant + sortait du cadre ── */
+@media screen and (max-width: 360px) and (orientation: portrait) {
+	.pop-up-wrap .toggle-wrap {
+		gap: 0.5rem;
+	}
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 2.6rem;
+		height: 2.6rem;
+	}
+	/* « 1000.00 SC » doit tenir entre − et + dans 256 px. */
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 0;
+		font-size: 1.2rem;
+		white-space: nowrap;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 3rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 1.2rem !important;
+	}
+	/* Texte des confirmations (même sélecteur que la règle « portrait » qu'il remplace). */
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) > .content.column:not(:has(*)) {
+		font-size: 0.95rem;
+		line-height: 1.4;
+	}
+}
+
+/* ── Très peu de hauteur (Popout S, 400 × 225) ────────────────────────────────
+ * Tout doit tenir dans ~210 px : titre, choix, action. Les tailles « paysage »
+ * ci-dessus laissaient une seule rangée de mises, coupée. On resserre tout ; la
+ * zone des choix défile, le titre et le bouton restent visibles. */
+@media screen and (max-height: 300px) {
+	.pop-up-wrap .close-button {
+		width: 40px;
+		height: 40px;
+		margin: 4px 4px 0 0;
+		font-size: 32px;
+	}
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) {
+		width: min(calc(100vw - 96px), 40rem);
+		max-height: calc(100dvh - 8px);
+		padding: 6px 12px 6px;
+		gap: 0.3rem;
+		overflow: hidden;
+	}
+	.pop-up-wrap .ui-modal-title-wrap {
+		font-size: 0.9rem;
+		letter-spacing: 0.06em;
+	}
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-title-wrap) > .content.column {
+		width: 100%;
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+		gap: 0.4rem;
+		font-size: 0.75rem;
+	}
+	.pop-up-wrap .toggle-wrap {
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .toggle-wrap .rectangle {
+		width: 1.9rem;
+		height: 1.9rem;
+	}
+	.pop-up-wrap .toggle-wrap .base-button-content span {
+		font-size: 1.3rem !important;
+	}
+	.pop-up-wrap .toggle-wrap .amount {
+		min-width: 0;
+		font-size: 1.1rem;
+		white-space: nowrap;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid {
+		grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+		gap: 0.35rem 0.45rem;
+		padding: 0 0.2rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .rectangle {
+		height: 1.85rem;
+	}
+	.pop-up-wrap .wrap > .content-wrap > .grid .base-button-content span {
+		font-size: 0.85rem !important;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .rectangle {
+		height: 2rem;
+	}
+	.pop-up-wrap .ui-modal-button-wrap .base-button-content span {
+		font-size: 0.95rem !important;
+	}
+	/* Texte des confirmations : un seul paragraphe continu — les lignes vides
+	 * entre paragraphes repoussaient la dernière phrase hors de la fenêtre. */
+	.pop-up-wrap .ui-popup-standard-content-wrap:has(.ui-modal-button-wrap, .wrap > .content-wrap > .grid, .col > .row > .range) > .content.column:not(:has(*)) {
+		display: block;
+		white-space: normal;
+		font-size: 0.76rem;
+		line-height: 1.3;
+	}
+	/* Réglages du son : trois réglages visibles sans défiler. */
+	.pop-up-wrap .content.column > .wrap:not(:has(> .content-wrap)) {
+		gap: 0.3rem;
+	}
+	.pop-up-wrap .col {
+		gap: 0.15rem;
+	}
+	.pop-up-wrap .col > span {
+		font-size: 0.72rem;
+	}
+	.pop-up-wrap .col > .row {
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.pop-up-wrap .col > .row > .button-wrap .rectangle {
+		width: 2.6rem;
+		height: 1.7rem;
+	}
+	.pop-up-wrap .col > .row > .button-wrap span {
+		font-size: 0.72rem !important;
+	}
+	.pop-up-wrap .col > .row > .value {
+		font-size: 0.8rem;
+	}
+}

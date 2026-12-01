@@ -1,0 +1,653 @@
+{
+  "passed": true,
+  "pngFiles": 47,
+  "glyphs": 226,
+  "artParts": 21,
+  "checks": [
+    "RGBA PNGs decode and include transparency",
+    "Atlas pages exist and dimensions match",
+    "Bitmap XML and metrics agree",
+    "Vector font formats open and have essential characters",
+    "SDK declaration resolves every path",
+    "Original symbol atlas remains byte-identical"
+  ],
+  "images": [
+    {
+      "path": "runtime/fonts/BiteBloomVictory.png",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "runtime/sprites/cocoon.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/bonus-panel-blank.png",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "runtime/sprites/moth.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/firefly.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/bud-open.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "runtime/sprites/seed.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/club.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/drop.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/orchid.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/win-panel-blank.png",
+      "width": 1536,
+      "height": 768
+    },
+    {
+      "path": "runtime/sprites/spade.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/shell.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/combius.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/pod.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/wild.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/bud-closed.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "runtime/sprites/diamond.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/multiplier-ring-blank.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "runtime/sprites/beetle.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/bloom.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/cell-win-frame.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "runtime/sprites/berry.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/sprites/heart.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "path": "runtime/spine/symbols/symbols.png",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "runtime/spine/vorax/vorax-parts.png",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "path": "runtime/spine/vorax/parts/stem.png",
+      "width": 276,
+      "height": 505
+    },
+    {
+      "path": "runtime/spine/vorax/parts/iris_right.png",
+      "width": 112,
+      "height": 166
+    },
+    {
+      "path": "runtime/spine/vorax/parts/leaf_left.png",
+      "width": 418,
+      "height": 344
+    },
+    {
+      "path": "runtime/spine/vorax/parts/mouth_back.png",
+      "width": 953,
+      "height": 383
+    },
+    {
+      "path": "runtime/spine/vorax/parts/brow_right.png",
+      "width": 411,
+      "height": 181
+    },
+    {
+      "path": "runtime/spine/vorax/parts/teeth_upper.png",
+      "width": 968,
+      "height": 273
+    },
+    {
+      "path": "runtime/spine/vorax/parts/brow_left.png",
+      "width": 407,
+      "height": 171
+    },
+    {
+      "path": "runtime/spine/vorax/parts/eye_right.png",
+      "width": 396,
+      "height": 171
+    },
+    {
+      "path": "runtime/spine/vorax/parts/iris_left.png",
+      "width": 120,
+      "height": 174
+    },
+    {
+      "path": "runtime/spine/vorax/parts/lid_right.png",
+      "width": 405,
+      "height": 224
+    },
+    {
+      "path": "runtime/spine/vorax/parts/saliva_small.png",
+      "width": 87,
+      "height": 214
+    },
+    {
+      "path": "runtime/spine/vorax/parts/roots.png",
+      "width": 593,
+      "height": 234
+    },
+    {
+      "path": "runtime/spine/vorax/parts/tongue.png",
+      "width": 347,
+      "height": 253
+    },
+    {
+      "path": "runtime/spine/vorax/parts/leaf_right.png",
+      "width": 407,
+      "height": 370
+    },
+    {
+      "path": "runtime/spine/vorax/parts/saliva_big.png",
+      "width": 231,
+      "height": 351
+    },
+    {
+      "path": "runtime/spine/vorax/parts/tendril.png",
+      "width": 312,
+      "height": 351
+    },
+    {
+      "path": "runtime/spine/vorax/parts/jaw_lower.png",
+      "width": 458,
+      "height": 380
+    },
+    {
+      "path": "runtime/spine/vorax/parts/lid_left.png",
+      "width": 374,
+      "height": 219
+    },
+    {
+      "path": "runtime/spine/vorax/parts/jaw_upper.png",
+      "width": 554,
+      "height": 265
+    },
+    {
+      "path": "runtime/spine/vorax/parts/teeth_lower.png",
+      "width": 953,
+      "height": 278
+    },
+    {
+      "path": "runtime/spine/vorax/parts/eye_left.png",
+      "width": 367,
+      "height": 179
+    }
+  ],
+  "files": [
+    {
+      "path": "runtime/fonts/BiteBloomVictory.fnt",
+      "bytes": 27962,
+      "sha256": "7a79b8e03a782e8a9abf4cd543bf162600d6510efe084881a4d52d3943c6f793"
+    },
+    {
+      "path": "runtime/fonts/BiteBloomVictory.metrics.json",
+      "bytes": 43794,
+      "sha256": "19c33cb110d8d2a86f01e2074a3ec9eeeb6eca62e86bf7d99660a5f47819fd54"
+    },
+    {
+      "path": "runtime/fonts/BiteBloomVictory.png",
+      "bytes": 836021,
+      "sha256": "66599dee5cadb4fcad2edeac176979a77c0282be325edc1a8e42bfe502ee72d3"
+    },
+    {
+      "path": "runtime/fonts/LilitaOne-Regular.ttf",
+      "bytes": 28092,
+      "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59"
+    },
+    {
+      "path": "runtime/fonts/LilitaOne-Regular.woff",
+      "bytes": 15520,
+      "sha256": "d71b8ed38aa3e2765ae568688f54aac491c46295d3c3ce11e90a4abcc7563962"
+    },
+    {
+      "path": "runtime/fonts/LilitaOne-Regular.woff2",
+      "bytes": 11940,
+      "sha256": "9a91d2e86435afb3fc941db5aaf7f14efae26f3bb843587e3061aa3f9c7bfef3"
+    },
+    {
+      "path": "runtime/fonts/OFL-LilitaOne.txt",
+      "bytes": 4392,
+      "sha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1"
+    },
+    {
+      "path": "runtime/spine/symbols/symbols.atlas",
+      "bytes": 1751,
+      "sha256": "283eedab5e622f31832531d1317a7d3f19f57e2fc63231127a56f7aed170c5b2"
+    },
+    {
+      "path": "runtime/spine/symbols/symbols.json",
+      "bytes": 1748740,
+      "sha256": "66a76e6ad7c7f7f6d02a8c6f7d0bf0b7e411bb41bd6167a85c2b0f99b5fddbeb"
+    },
+    {
+      "path": "runtime/spine/symbols/symbols.png",
+      "bytes": 2841708,
+      "sha256": "c3d5cac5d3d3780bb61e4cd6383d6ad1c23645509db3055c7a4d9c6cc7367a03"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/brow_left.png",
+      "bytes": 88856,
+      "sha256": "4a921ecefc19d204220750fa7dbfb66d265e60df2444af1eeec9828acd611268"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/brow_right.png",
+      "bytes": 86306,
+      "sha256": "83b2a8c2e0cdf5aea12f04b7c3124119a3f07ad31c0302f582a0a429f3630bd2"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/eye_left.png",
+      "bytes": 64059,
+      "sha256": "6d50055a27d54a9afbb1a2a4e074f28bf880767d7dd9408bda1733a2764ef1de"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/eye_right.png",
+      "bytes": 68239,
+      "sha256": "4a8476e292cede067ef6334b2b37a07be0b651b09a96ede88e7b70c9d8d45aa9"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/iris_left.png",
+      "bytes": 27274,
+      "sha256": "a382ee88d94ec1153d9fc00d0ba54741f0488ec4cdae73c2e68d12f6f756cb9f"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/iris_right.png",
+      "bytes": 27081,
+      "sha256": "2fa1b3ab31a347c8c9607150aa2520c9852ae7374d1132ac0da99f19e84e6848"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/jaw_lower.png",
+      "bytes": 207969,
+      "sha256": "c8fb392955b2d3b2113b2dcf1b3cddc85220695c1c2195b971dde192488c2181"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/jaw_upper.png",
+      "bytes": 198414,
+      "sha256": "cd565ea3e5f00cc7e885e73aee34ec9b3ecac64f4415b9d6c740a1c2897f4d66"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/leaf_left.png",
+      "bytes": 168667,
+      "sha256": "d72fe6120241c8aa22d4762efd4e3c9998acf7273417bca03bce4da51c6e0d0e"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/leaf_right.png",
+      "bytes": 198245,
+      "sha256": "f22ed0a56b654159baf3790dfaea3e4df51788d924a3eaa9c9363d7e125ad699"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/lid_left.png",
+      "bytes": 112948,
+      "sha256": "a2d0dc2787765b0567236244019c70bf8c760761ca8bbf691482e525419d9588"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/lid_right.png",
+      "bytes": 128529,
+      "sha256": "c5ee4171cf092bd6c4046db9b1025d89c02d98ebd5ea9735a6bfa8833c6af19d"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/mouth_back.png",
+      "bytes": 626429,
+      "sha256": "1bfe2fdf566e9618133da9592cce9ce9ffc8b106ad818f860ea080dbcca70492"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/roots.png",
+      "bytes": 229528,
+      "sha256": "8a1a505b70b60bbf8aab0c217f583fa82b852230c7de638494160338c6c754cd"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/saliva_big.png",
+      "bytes": 73875,
+      "sha256": "95ea01543439c9e1fb2376254f9db44749d0a74260079236cb0b7d019303b191"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/saliva_small.png",
+      "bytes": 28024,
+      "sha256": "15e31ca03d713a0d59de848455a0c438219b3ba5e51fe2cf070f96cb478b1c4e"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/stem.png",
+      "bytes": 215520,
+      "sha256": "42384635e1d982ab56c0b3b05ad8911917f60d9522467d6ec43620814a41f51b"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/teeth_lower.png",
+      "bytes": 351304,
+      "sha256": "d32179f01fd19ed0a749f9f6d98e6dac93483044dfc13c8f09449176ab2b0562"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/teeth_upper.png",
+      "bytes": 345385,
+      "sha256": "63f8091c28ddc74ce825c706008f6b81391535f7c2b5084549a8b59292293c65"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/tendril.png",
+      "bytes": 122201,
+      "sha256": "7fe374d8b2afc75e821e440734396715c4c724cec886b3b91ba61127e0862910"
+    },
+    {
+      "path": "runtime/spine/vorax/parts/tongue.png",
+      "bytes": 108630,
+      "sha256": "ed0d41feb80ca9ff9244d88ff9431a88749cad91c931402b98761acb97967704"
+    },
+    {
+      "path": "runtime/spine/vorax/vorax-parts.json",
+      "bytes": 7298,
+      "sha256": "e478f2c00f3f562cff0a62371e29f103d7b3baeabfaba6d2ce468508e00b097a"
+    },
+    {
+      "path": "runtime/spine/vorax/vorax-parts.png",
+      "bytes": 3621347,
+      "sha256": "fda930bbaed00c5afc9c7354f9579b546ef3699d565469ccb5a0994d3f7ff2c8"
+    },
+    {
+      "path": "runtime/spine/vorax/vorax.atlas",
+      "bytes": 2231,
+      "sha256": "b555266e1c9b290a80ceb9e76c1de4e0c8cee506e639e6e816bd7a15eaa9e4f8"
+    },
+    {
+      "path": "runtime/spine/vorax/vorax.json",
+      "bytes": 1019815,
+      "sha256": "a6bf784e9095cd5dc6c1c6f9e054ad066d8af21984c736c49fb5c17443e5378a"
+    },
+    {
+      "path": "runtime/sprites/beetle.png",
+      "bytes": 196169,
+      "sha256": "3955ef5cf4be8ef42c21a97594a2032d7da60a32bfbc30ccf670d9a62ad0a12c"
+    },
+    {
+      "path": "runtime/sprites/berry.png",
+      "bytes": 150470,
+      "sha256": "db08ba2efc29f02ab5be43d0c4c3e332262a731c31e84c805870aa2b6cd99311"
+    },
+    {
+      "path": "runtime/sprites/bloom.png",
+      "bytes": 190595,
+      "sha256": "216facbe9e6b0f494e6e91d4b0433fb8b342622651f5cf30e42f49bed1ba9283"
+    },
+    {
+      "path": "runtime/sprites/bonus-panel-blank.png",
+      "bytes": 1994942,
+      "sha256": "b5171fdc509d1703ae4dd6e5c94064564592de584227e8ed40261734c1ba70c8"
+    },
+    {
+      "path": "runtime/sprites/bud-closed.png",
+      "bytes": 107272,
+      "sha256": "2830580246262a7049ccc472cf7e9492308fc7e79982d6775d40d783c4a37505"
+    },
+    {
+      "path": "runtime/sprites/bud-open.png",
+      "bytes": 160129,
+      "sha256": "3efc33cfdfeb45bca6d5d078e5cbbef4ef4f09d953674da9ad564add86f0e2fc"
+    },
+    {
+      "path": "runtime/sprites/cell-win-frame.png",
+      "bytes": 89687,
+      "sha256": "af5af42ed575f78d5d9951b666738b846112064e3b221d2be66a402a4e8e92d5"
+    },
+    {
+      "path": "runtime/sprites/club.png",
+      "bytes": 147248,
+      "sha256": "f2b1dd7d118909d9ea1eac0b189fc9c4b8a3ec05caab855a35a707826a089128"
+    },
+    {
+      "path": "runtime/sprites/cocoon.png",
+      "bytes": 186664,
+      "sha256": "d65d50d6283024e3ac0ec053b91bf64d3a2ca514f941765309d0525b7644783d"
+    },
+    {
+      "path": "runtime/sprites/combius.png",
+      "bytes": 178925,
+      "sha256": "4bc03a43e74e01c52221abce54ab7a52b15f1f67d284d4b8ae7aeffb58d214a3"
+    },
+    {
+      "path": "runtime/sprites/diamond.png",
+      "bytes": 111068,
+      "sha256": "7708b5894af2c6f69d0e4c5214bfba09901a2b6135b60352363c43f3ff470afc"
+    },
+    {
+      "path": "runtime/sprites/drop.png",
+      "bytes": 87622,
+      "sha256": "27d0a1b4ea03d1da17374a17424a522b6d0da7564aee553db71c3019f93bc729"
+    },
+    {
+      "path": "runtime/sprites/firefly.png",
+      "bytes": 168454,
+      "sha256": "3d56206f114039ec810d12443bd759f695f962f14399479c3ffd6831de2e9142"
+    },
+    {
+      "path": "runtime/sprites/heart.png",
+      "bytes": 144283,
+      "sha256": "d7ee13d911b1030f74be73e61bb12c7c7716e5dd591ff82341c33aed6d40cea3"
+    },
+    {
+      "path": "runtime/sprites/moth.png",
+      "bytes": 200341,
+      "sha256": "6715bf5e9d39fd6aeeeeea871bbe5c29814755c3d658aadb56e15c677ade3281"
+    },
+    {
+      "path": "runtime/sprites/multiplier-ring-blank.png",
+      "bytes": 242711,
+      "sha256": "c07ee74912165a92c81ceae49e89534d10689708d20120eb5d1e334d63b203f9"
+    },
+    {
+      "path": "runtime/sprites/orchid.png",
+      "bytes": 173220,
+      "sha256": "8e58a7b09165481753c1c6f0fb712d6e0a08f28e020d555be0693ddd2bd5b648"
+    },
+    {
+      "path": "runtime/sprites/pod.png",
+      "bytes": 204019,
+      "sha256": "f62637d4d73512922be7c8dc819fa6817d54629081c7181d34d2ab834217d822"
+    },
+    {
+      "path": "runtime/sprites/seed.png",
+      "bytes": 118724,
+      "sha256": "613143176f592969830f8c89f2c93be49a0ee13a7d78ea9d1515277ae5467df6"
+    },
+    {
+      "path": "runtime/sprites/shell.png",
+      "bytes": 145810,
+      "sha256": "0686df228055745e2fddfd92d1440245bc276502c4a7057881c61240306fe4b8"
+    },
+    {
+      "path": "runtime/sprites/spade.png",
+      "bytes": 153918,
+      "sha256": "2fd2584492ce34ece475a1ba3508d3f8a911f7037f12250c4cb2d3d7b802307f"
+    },
+    {
+      "path": "runtime/sprites/wild.png",
+      "bytes": 225934,
+      "sha256": "d9b1d73ae0a673336ddefb05302e6919b36088a5f1a01972cd2a23adf293ab5c"
+    },
+    {
+      "path": "runtime/sprites/win-panel-blank.png",
+      "bytes": 1248827,
+      "sha256": "892599ad3f067f2a3583506117a0ea3343b1dd00e707171507c3106abe08e965"
+    },
+    {
+      "path": "integration/Spine-Runtime-License.txt",
+      "bytes": 1468,
+      "sha256": "435774fb793b0f67892899fc934f98009e64fd90ad3ab964117274e279a0f50e"
+    },
+    {
+      "path": "integration/fx-motion.js",
+      "bytes": 3618,
+      "sha256": "e598a6e563cd3480c37a769a4ed7ae27fbe0b1022627e76c14119d5b4c2d2d91"
+    },
+    {
+      "path": "integration/geometry.js",
+      "bytes": 2376,
+      "sha256": "76bbe50188115be997484ff94e8a105714679203cf0cd18c305a3224caad318d"
+    },
+    {
+      "path": "integration/motion-audio.js",
+      "bytes": 901,
+      "sha256": "cfc5cee0b07d97caf43204d382ab918b27e730cce07f488878082911748dd437"
+    },
+    {
+      "path": "integration/spine-motion.js",
+      "bytes": 3525,
+      "sha256": "862e12ad570e0a98725b47eace2b95f209021c3db6f3dd8132aeeb01687c9ce8"
+    },
+    {
+      "path": "integration/stake-assets-motion.json",
+      "bytes": 2959,
+      "sha256": "548d12557f49f44cf2a337c495a872729329f635cf4f6c8bdbce560cbf4013de"
+    },
+    {
+      "path": "integration/ui-motion.js",
+      "bytes": 5179,
+      "sha256": "bbfdf147ba695c1afdb100004ace73511257ea1ed06e2ae31951a804e4ac173f"
+    },
+    {
+      "path": "integration/victory-counter.js",
+      "bytes": 2467,
+      "sha256": "c7f2ab0f7ad5e2e668138bb1e39351c76a3f7019645aa5f40680d21aecea407c"
+    },
+    {
+      "path": "metadata/layouts-reference-v1.json",
+      "bytes": 1269,
+      "sha256": "bec04a64b4f7eb0296596062436b6a145ee95d1d5f4101278e86be6f68082c8e"
+    },
+    {
+      "path": "metadata/motion-catalog.json",
+      "bytes": 7584,
+      "sha256": "761c9b706751869ecd014d7745bffe2a47560b6f28346e98f35ae53603eee100"
+    },
+    {
+      "path": "metadata/symbol-motion.json",
+      "bytes": 4766,
+      "sha256": "9bcddd4e7fd9c5d391a6c989e026de558c41992df657e8fb1371a9f2d2133ede"
+    },
+    {
+      "path": "metadata/victory-font.json",
+      "bytes": 1108,
+      "sha256": "9cb35a25f585d9fd05b113e2f1c42bddfabb17a90fe0d92b65f1baa00bbbb52e"
+    },
+    {
+      "path": "metadata/vorax-rig.json",
+      "bytes": 10201,
+      "sha256": "887342f51f26458df0394678ecc31971041809102ae4709f5e19160ce05e99e2"
+    },
+    {
+      "path": "source/generation-notes.md",
+      "bytes": 927,
+      "sha256": "794baf60593416b091c1e88d5282abdf59908488c050583dd74bb4185005ea11"
+    },
+    {
+      "path": "source/generation-prompts.json",
+      "bytes": 5977,
+      "sha256": "b20af71bb805f1f7abeb85eca715c28e48e42edec50477dcd01272adadf8e496"
+    },
+    {
+      "path": "source/original-symbols/symbol-map.json",
+      "bytes": 518,
+      "sha256": "58cc6011d78f9dbda9c2010ec12ed5124bb83fb02c811f939ed2cd32af5f91dd"
+    },
+    {
+      "path": "source/original-symbols/symbols.atlas",
+      "bytes": 1751,
+      "sha256": "283eedab5e622f31832531d1317a7d3f19f57e2fc63231127a56f7aed170c5b2"
+    },
+    {
+      "path": "source/original-symbols/symbols.png",
+      "bytes": 2841708,
+      "sha256": "c3d5cac5d3d3780bb61e4cd6383d6ad1c23645509db3055c7a4d9c6cc7367a03"
+    },
+    {
+      "path": "source/vorax-face-sheet.png",
+      "bytes": 1034786,
+      "sha256": "6bcb52a360052ddafc501aa4117c75d54fd873af77f90b5d59c8a1259ca8eff4"
+    },
+    {
+      "path": "source/vorax-mouth-correction-sheet.png",
+      "bytes": 1850686,
+      "sha256": "1116cfe0ccde12952f7a7e5a0dd2cd481402ce39a19ba17a5b599c7fdd936141"
+    },
+    {
+      "path": "source/vorax-original-reference.png",
+      "bytes": 1855783,
+      "sha256": "a34ef21d3a9e348abacab42db9b2d1a772f00077eed0614be99de4929e2923de"
+    },
+    {
+      "path": "source/vorax-structure-sheet.png",
+      "bytes": 1652999,
+      "sha256": "bd8229a7e1499f15b0e669195638cc882bf73e48c2b02fc5883c283b9c652a82"
+    }
+  ]
+}

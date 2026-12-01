@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "recipes": 13,
+  "layoutRuns": 26,
+  "instantRuns": 13,
+  "skip": true,
+  "cancel": true,
+  "liveValues": [
+    "23 free spins",
+    "+7 retrigger",
+    "98765.43 amount",
+    "39.18 cost"
+  ],
+  "scope": "Actual controller with display doubles. Does not validate GPU rendering, browser interaction or visual appearance."
+}

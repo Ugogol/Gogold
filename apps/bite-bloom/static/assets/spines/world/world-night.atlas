@@ -1,0 +1,226 @@
+world-night.webp
+size: 3664, 1426
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+peristaltic_body
+  bounds: 2516, 889, 675, 198
+  rotate: false
+  index: -1
+left_horizontal_teal
+  bounds: 3092, 1359, 112, 63
+  rotate: false
+  index: -1
+floating_pollen_6
+  bounds: 3614, 1306, 21, 21
+  rotate: false
+  index: -1
+star_glint_4
+  bounds: 3614, 754, 42, 42
+  rotate: false
+  index: -1
+floating_pollen_5
+  bounds: 3639, 1306, 21, 21
+  rotate: false
+  index: -1
+watch_head_front
+  bounds: 3216, 596, 177, 292
+  rotate: false
+  index: -1
+watch_head_front_blink
+  bounds: 3397, 596, 177, 292
+  rotate: false
+  index: -1
+lower_left_pink
+  bounds: 3502, 1084, 108, 126
+  rotate: false
+  index: -1
+star_glint_8
+  bounds: 3614, 800, 42, 42
+  rotate: false
+  index: -1
+star_glint_1
+  bounds: 3614, 846, 42, 42
+  rotate: false
+  index: -1
+watch_head_left
+  bounds: 2914, 353, 298, 292
+  rotate: false
+  index: -1
+right_upright_teal_fixed_root
+  bounds: 3614, 470, 42, 68
+  rotate: false
+  index: -1
+watch_crow_body
+  bounds: 2516, 4, 394, 585
+  rotate: false
+  index: -1
+floating_pollen_0
+  bounds: 3614, 1331, 21, 21
+  rotate: false
+  index: -1
+star_glint_6
+  bounds: 3614, 892, 42, 42
+  rotate: false
+  index: -1
+left_hero_pink
+  bounds: 3321, 892, 124, 188
+  rotate: false
+  index: -1
+left_vertical_pink
+  bounds: 3582, 4, 45, 129
+  rotate: false
+  index: -1
+pink_corkscrew_fixed_root
+  bounds: 3614, 270, 46, 96
+  rotate: false
+  index: -1
+floating_pollen_2
+  bounds: 3639, 1331, 21, 21
+  rotate: false
+  index: -1
+star_glint_2
+  bounds: 3614, 938, 42, 42
+  rotate: false
+  index: -1
+crawl_face
+  bounds: 2914, 4, 339, 345
+  rotate: false
+  index: -1
+crawl_eye1
+  bounds: 3195, 892, 122, 192
+  rotate: false
+  index: -1
+landscape
+  bounds: 4, 4, 2508, 1412
+  rotate: false
+  index: -1
+lower_right_pink
+  bounds: 3438, 1344, 70, 68
+  rotate: false
+  index: -1
+left_hero_pink_fixed_root
+  bounds: 3449, 892, 124, 188
+  rotate: false
+  index: -1
+crawl_eye0
+  bounds: 2818, 649, 250, 232
+  rotate: false
+  index: -1
+lower_right_pink_fixed_root
+  bounds: 3512, 1344, 70, 68
+  rotate: false
+  index: -1
+floating_pollen_1
+  bounds: 3586, 1344, 21, 21
+  rotate: false
+  index: -1
+star_glint_5
+  bounds: 3614, 984, 42, 42
+  rotate: false
+  index: -1
+watch_head_right
+  bounds: 3257, 4, 321, 292
+  rotate: false
+  index: -1
+right_upright_teal
+  bounds: 3614, 542, 42, 68
+  rotate: false
+  index: -1
+left_orange_blade
+  bounds: 3234, 1267, 98, 88
+  rotate: false
+  index: -1
+left_horizontal_teal_fixed_root
+  bounds: 3208, 1359, 112, 63
+  rotate: false
+  index: -1
+right_teal_blade_fixed_root
+  bounds: 2940, 1267, 72, 90
+  rotate: false
+  index: -1
+right_orange_blade
+  bounds: 3614, 614, 34, 66
+  rotate: false
+  index: -1
+crawl_exit_leaf
+  bounds: 3092, 1267, 138, 88
+  rotate: false
+  index: -1
+star_glint_7
+  bounds: 3614, 1030, 42, 42
+  rotate: false
+  index: -1
+right_teal_blade
+  bounds: 3016, 1267, 72, 90
+  rotate: false
+  index: -1
+floating_pollen_3
+  bounds: 3611, 1356, 21, 21
+  rotate: false
+  index: -1
+cloud_high
+  bounds: 2516, 1091, 982, 172
+  rotate: false
+  index: -1
+pink_corkscrew
+  bounds: 3614, 370, 46, 96
+  rotate: false
+  index: -1
+star_glint_0
+  bounds: 3614, 1076, 42, 42
+  rotate: false
+  index: -1
+floating_pollen_4
+  bounds: 3636, 1356, 21, 21
+  rotate: false
+  index: -1
+watch_head_right_blink
+  bounds: 3257, 300, 321, 292
+  rotate: false
+  index: -1
+watch_head_left_blink
+  bounds: 2516, 593, 298, 292
+  rotate: false
+  index: -1
+floating_pollen_7
+  bounds: 3324, 1359, 21, 21
+  rotate: false
+  index: -1
+right_orange_blade_fixed_root
+  bounds: 3614, 684, 34, 66
+  rotate: false
+  index: -1
+lower_left_pink_fixed_root
+  bounds: 3502, 1214, 108, 126
+  rotate: false
+  index: -1
+star_glint_9
+  bounds: 3614, 1122, 42, 42
+  rotate: false
+  index: -1
+left_orange_blade_fixed_root
+  bounds: 3336, 1267, 98, 88
+  rotate: false
+  index: -1
+star_glint_10
+  bounds: 3614, 1168, 42, 42
+  rotate: false
+  index: -1
+star_glint_11
+  bounds: 3614, 1214, 42, 42
+  rotate: false
+  index: -1
+crawl_near_slab
+  bounds: 2516, 1267, 420, 152
+  rotate: false
+  index: -1
+star_glint_3
+  bounds: 3614, 1260, 42, 42
+  rotate: false
+  index: -1
+left_vertical_pink_fixed_root
+  bounds: 3582, 137, 45, 129
+  rotate: false
+  index: -1

@@ -1,0 +1,103 @@
+{
+ "version": "BALANCING_V9",
+ "status": "FROZEN_FOR_INTEGRATION",
+ "mode": "base",
+ "population": 100000,
+ "sources": {
+  "game_config.py": "4b3b381c2f69622e102d51a5148ff7ca4577a8afa7b2881572c0fe6b4ce09bec",
+  "game_optimization.py": "6ec7755d5d07fd53f422ea746b0dd6aa5bb442458cb060a7c9503e0542515f9d",
+  "game_override.py": "eccaaef71f80a08439a83892b665549b6caf80ff861ff23a6e26b3f5b1868186",
+  "game_executables.py": "43c0a5a19a7e42614570a569125ae964087c25d09b667a97ac1e49fd46136812",
+  "game_calculations.py": "92bd7b6f2a3379cd3775f98bc3026b7451698f0542876a94ea53181b01d5b7cb",
+  "game_events.py": "04661936319e315af4cd226a365ebab078c64b971a80c46ea7ad4630936414c8",
+  "gamestate.py": "c9baa3aa76ccbef6b66b40de60758f466651b11055e63ba59eb27b446791dd14",
+  "reels/BR0.csv": "749bb9c4711221ca08eb3991f5b1cb2e89ec6f7c4395ae2f9b8a4403b4203fa1",
+  "reels/BR1.csv": "e774f9853c2ab3a751392a9a4e913bf144ba8744c6d89098eff3545e4070e9eb",
+  "reels/FR0.csv": "c671eaf2c8f0b0dcad98274b6a4c537f2a5531736a0546a98e4132595e299eea",
+  "reels/FR1.csv": "b66bd37d626df3e6891f287452a6875c0a287c6181c949fc3db48994ad7320a0"
+ },
+ "artefacts": {
+  "lookUpTable_base_0.csv": "84e0b1f303fe715bcd062b17c5ced00b4025f5c232912ba3e48b287627cf5103",
+  "books_base.jsonl.zst": "75ca411508882a7a4d0c859fcac720bd55240653e6da1eb4da3f480654652d34",
+  "force_record_base.json": "45e9293e275945f4e5265270ca7b57d908b046a75a039a0b4ce88cb87f79c1a2"
+ },
+ "books": [
+  {
+   "name": "v9-super-maxwin",
+   "criteria": "SUPER_MAXWIN",
+   "simId": 11463,
+   "events": 27,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "v9-wincap",
+   "criteria": "WINCAP",
+   "simId": 95662,
+   "events": 137,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "v9-super-bonus",
+   "criteria": "SUPER_BONUS",
+   "simId": 14494,
+   "events": 68,
+   "payoutMultiplier": 570
+  },
+  {
+   "name": "v9-super-basic",
+   "criteria": "SUPER_BASIC",
+   "simId": 604,
+   "events": 68,
+   "payoutMultiplier": 350
+  },
+  {
+   "name": "v9-freegame-mega",
+   "criteria": "FREEGAME_MEGA",
+   "simId": 53024,
+   "events": 107,
+   "payoutMultiplier": 50010
+  },
+  {
+   "name": "v9-freegame-high",
+   "criteria": "FREEGAME_HIGH",
+   "simId": 73053,
+   "events": 82,
+   "payoutMultiplier": 10070
+  },
+  {
+   "name": "v9-freegame-medium-long",
+   "criteria": "FREEGAME_MEDIUM_LONG",
+   "simId": 61475,
+   "events": 93,
+   "payoutMultiplier": 2110
+  },
+  {
+   "name": "v9-freegame-medium",
+   "criteria": "FREEGAME_MEDIUM",
+   "simId": 11232,
+   "events": 68,
+   "payoutMultiplier": 2580
+  },
+  {
+   "name": "v9-freegame-low",
+   "criteria": "FREEGAME_LOW",
+   "simId": 254,
+   "events": 51,
+   "payoutMultiplier": 160
+  },
+  {
+   "name": "v9-zero",
+   "criteria": "ZERO",
+   "simId": 0,
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "v9-basegame",
+   "criteria": "BASEGAME",
+   "simId": 327,
+   "events": 9,
+   "payoutMultiplier": 80
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "family": "BiteBloomVictory",
+  "sourceTypeface": "Lilita One",
+  "bitmap": "runtime/fonts/BiteBloomVictory.fnt",
+  "bitmapMetrics": "runtime/fonts/BiteBloomVictory.metrics.json",
+  "texture": "runtime/fonts/BiteBloomVictory.png",
+  "vectorFallback": "runtime/fonts/LilitaOne-Regular.woff2",
+  "license": "runtime/fonts/OFL-LilitaOne.txt",
+  "glyphCount": 226,
+  "supportedCharacters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬­®°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿıŁłŒœŠšŸŽžƒˆˇ˚˜ –—‘’‚“”„†‡•… ‰‹›⁄€™−",
+  "tabularBitmapDigits": true,
+  "purpose": "Animated amounts, multipliers, free-spin counters and victory titles. Amounts are supplied by the game.",
+  "note": "The bitmap includes the painted cream/coral/burgundy treatment. The unchanged vector font provides the same letter shapes, with colors/outlines applied by the renderer."
+}

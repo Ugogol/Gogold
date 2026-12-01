@@ -1,0 +1,61 @@
+{
+ "version": "BONUS_BUY_V2",
+ "status": "FROZEN_FOR_INTEGRATION",
+ "mode": "bonus",
+ "population": 200000,
+ "sources": {
+  "game_config.py": "8e045ecbf01bc9e8914111511540bb20e933adec5080418ba0860bab319380f0",
+  "game_optimization.py": "c46a6c7860ff88a3e2487b41d4b34656b1a22951b5195d7d774cdb7c9238c77a",
+  "game_override.py": "4480ea171da3395b277073db6dc8fe1dda419aa5e96e9c351e7f6ec7bccb497b",
+  "game_executables.py": "43c0a5a19a7e42614570a569125ae964087c25d09b667a97ac1e49fd46136812",
+  "game_calculations.py": "92bd7b6f2a3379cd3775f98bc3026b7451698f0542876a94ea53181b01d5b7cb",
+  "game_events.py": "4e50d4f29e4c29fc902bcb71c0e85c569d79029cc26c9eb092e02782bea3659f",
+  "gamestate.py": "c9baa3aa76ccbef6b66b40de60758f466651b11055e63ba59eb27b446791dd14",
+  "reels/BR0.csv": "db1d38e9fe9b9d8ac76db6f583bfd7382e80c2a3859ee92554dde86c5ac2f93e",
+  "reels/BR1.csv": "52a8437188fc8bc12d4b30fc6edffa15f830e6c4f4841246c34cee7f1d72d95e",
+  "reels/FR0.csv": "c671eaf2c8f0b0dcad98274b6a4c537f2a5531736a0546a98e4132595e299eea",
+  "reels/FR1.csv": "b66bd37d626df3e6891f287452a6875c0a287c6181c949fc3db48994ad7320a0"
+ },
+ "artefacts": {
+  "lookUpTable_bonus_0.csv": "48d0d274dccba42a5a6351c67521a1375cc411eebfefc1e324dcb819d26e8acc",
+  "books_bonus.jsonl.zst": "365b67ca77df22954a287e3a74879cd0c4f238c8fdafac5c2881f3ea8cbd670a",
+  "force_record_bonus.json": "a2cbad28272a73fd69bbb90ee6e10a10eeb17417b085cf34cc94ef76344725bf"
+ },
+ "books": [
+  {
+   "name": "buy-wincap",
+   "criteria": "WINCAP",
+   "simId": 6612,
+   "events": 143,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "buy-mega",
+   "criteria": "MEGA",
+   "simId": 121383,
+   "events": 102,
+   "payoutMultiplier": 63400
+  },
+  {
+   "name": "buy-high",
+   "criteria": "HIGH",
+   "simId": 88970,
+   "events": 81,
+   "payoutMultiplier": 10950
+  },
+  {
+   "name": "buy-medium",
+   "criteria": "MEDIUM",
+   "simId": 135902,
+   "events": 64,
+   "payoutMultiplier": 2270
+  },
+  {
+   "name": "buy-low",
+   "criteria": "LOW",
+   "simId": 216,
+   "events": 51,
+   "payoutMultiplier": 40
+  }
+ ]
+}

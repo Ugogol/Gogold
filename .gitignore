@@ -13,6 +13,7 @@ build/
 # Caches
 .turbo/
 *.tsbuildinfo
+__pycache__/
 
 # Tests
 coverage/

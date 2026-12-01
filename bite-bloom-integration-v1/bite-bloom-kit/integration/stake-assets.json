@@ -1,0 +1,160 @@
+{
+  "frame": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/frame.png",
+    "preload": true
+  },
+  "cell": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/cell.png",
+    "preload": true
+  },
+  "bitten-cell": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/bitten-cell.png",
+    "preload": false
+  },
+  "wild-hop": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/wild-hop.png",
+    "preload": false
+  },
+  "plant-idle": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/plant-idle.png",
+    "preload": true
+  },
+  "plant-restless": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/plant-restless.png",
+    "preload": false
+  },
+  "plant-awake": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/plant-awake.png",
+    "preload": false
+  },
+  "plant": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/plant.png",
+    "preload": false
+  },
+  "bite": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/bite.png",
+    "preload": false
+  },
+  "rage-start": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/rage-start.png",
+    "preload": false
+  },
+  "snake-start": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/snake-start.png",
+    "preload": false
+  },
+  "split-start": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/split-start.png",
+    "preload": false
+  },
+  "icon": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/icon.png",
+    "preload": false
+  },
+  "cell-win-frame": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/cell-win-frame.png",
+    "preload": false
+  },
+  "win-panel-blank": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/win-panel-blank.png",
+    "preload": false
+  },
+  "bonus-panel-blank": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/bonus-panel-blank.png",
+    "preload": false
+  },
+  "multiplier-ring-blank": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/multiplier-ring-blank.png",
+    "preload": false
+  },
+  "bud-closed": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/bud-closed.png",
+    "preload": true
+  },
+  "bud-open": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/bud-open.png",
+    "preload": true
+  },
+  "world": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/backgrounds/world.jpg",
+    "preload": true
+  },
+  "bonus-world": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/backgrounds/bonus-world.jpg",
+    "preload": false
+  },
+  "symbolSpine": {
+    "type": "spine",
+    "preload": true,
+    "src": {
+      "skeleton": "/bite-bloom/runtime/spine/symbols/symbols.json",
+      "atlas": "/bite-bloom/runtime/spine/symbols/symbols.atlas"
+    }
+  },
+  "voraxSpine": {
+    "type": "spine",
+    "src": {
+      "skeleton": "/bite-bloom/runtime/spine/vorax/vorax.json",
+      "atlas": "/bite-bloom/runtime/spine/vorax/vorax-attack.atlas"
+    }
+  },
+  "symbolSheet": {
+    "type": "spriteSheet",
+    "src": "/bite-bloom/runtime/atlases/symbols.json"
+  },
+  "controlSheet": {
+    "type": "spriteSheet",
+    "src": "/bite-bloom/runtime/atlases/controls.json"
+  },
+  "logo": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/logo.png",
+    "preload": false
+  },
+  "buy": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/buy.png",
+    "preload": false
+  },
+  "paytable": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/paytable.png",
+    "preload": false
+  },
+  "rules": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/rules.png",
+    "preload": false
+  },
+  "loading": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/sprites/loading.png",
+    "preload": false
+  },
+  "cover": {
+    "type": "sprite",
+    "src": "/bite-bloom/runtime/backgrounds/cover.jpg",
+    "preload": false
+  }
+}

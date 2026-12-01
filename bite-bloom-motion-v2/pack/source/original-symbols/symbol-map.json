@@ -1,0 +1,31 @@
+{
+  "rows": 5,
+  "columns": 5,
+  "visualIds": [
+    "diamond",
+    "club",
+    "heart",
+    "spade",
+    "seed",
+    "drop",
+    "berry",
+    "shell",
+    "orchid",
+    "moth",
+    "combius",
+    "beetle",
+    "pod",
+    "cocoon",
+    "bloom",
+    "firefly",
+    "wild"
+  ],
+  "backendIds": "À mapper explicitement aux symboles du jeu Claude. Aucun identifiant RGS supposé.",
+  "logicalCoordinates": {
+    "origin": "top-left",
+    "row": "0..4",
+    "col": "0..4"
+  },
+  "symbolCanvas": 384,
+  "visibleFit": 0.86
+}

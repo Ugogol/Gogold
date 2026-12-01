@@ -1,0 +1,1042 @@
+{
+  "sprite": {
+    "ui_hover_01": [
+      0.0,
+      340.0,
+      false
+    ],
+    "ui_hover_02": [
+      460.0,
+      340.0,
+      false
+    ],
+    "ui_click_01": [
+      920.0,
+      400.0,
+      false
+    ],
+    "ui_click_02": [
+      1440.0,
+      400.0,
+      false
+    ],
+    "ui_click_03": [
+      1960.0,
+      400.0,
+      false
+    ],
+    "ui_toggle": [
+      2480.0,
+      400.0,
+      false
+    ],
+    "ui_open": [
+      3000.0,
+      600.0,
+      false
+    ],
+    "ui_close": [
+      3720.0,
+      600.0,
+      false
+    ],
+    "ui_confirm": [
+      4440.0,
+      640.0,
+      false
+    ],
+    "ui_cancel": [
+      5200.0,
+      475.0,
+      false
+    ],
+    "ui_error": [
+      5795.0,
+      510.0,
+      false
+    ],
+    "ui_bet_step_01": [
+      6425.0,
+      400.0,
+      false
+    ],
+    "ui_bet_step_02": [
+      6945.0,
+      400.0,
+      false
+    ],
+    "ui_autoplay": [
+      7465.0,
+      400.0,
+      false
+    ],
+    "ui_replay": [
+      7985.0,
+      600.0,
+      false
+    ],
+    "spin_start_01": [
+      8705.0,
+      630.0,
+      false
+    ],
+    "spin_start_02": [
+      9455.0,
+      630.0,
+      false
+    ],
+    "spin_start_03": [
+      10205.0,
+      630.0,
+      false
+    ],
+    "spin_stop_01": [
+      10955.0,
+      470.0,
+      false
+    ],
+    "spin_stop_02": [
+      11545.0,
+      470.0,
+      false
+    ],
+    "spin_stop_03": [
+      12135.0,
+      470.0,
+      false
+    ],
+    "spin_finish": [
+      12725.0,
+      560.0,
+      false
+    ],
+    "no_win": [
+      13405.0,
+      360.0,
+      false
+    ],
+    "symbol_fall_01": [
+      13885.0,
+      520.0,
+      false
+    ],
+    "symbol_fall_02": [
+      14525.0,
+      520.0,
+      false
+    ],
+    "symbol_fall_03": [
+      15165.0,
+      520.0,
+      false
+    ],
+    "land_seed_01": [
+      15805.0,
+      470.0,
+      false
+    ],
+    "land_seed_02": [
+      16395.0,
+      470.0,
+      false
+    ],
+    "land_seed_03": [
+      16985.0,
+      470.0,
+      false
+    ],
+    "land_petal_01": [
+      17575.0,
+      500.0,
+      false
+    ],
+    "land_petal_02": [
+      18195.0,
+      500.0,
+      false
+    ],
+    "land_petal_03": [
+      18815.0,
+      500.0,
+      false
+    ],
+    "land_sap_01": [
+      19435.0,
+      400.0,
+      false
+    ],
+    "land_sap_02": [
+      19955.0,
+      400.0,
+      false
+    ],
+    "land_sap_03": [
+      20475.0,
+      400.0,
+      false
+    ],
+    "land_insect_01": [
+      20995.0,
+      440.0,
+      false
+    ],
+    "land_insect_02": [
+      21555.0,
+      440.0,
+      false
+    ],
+    "land_insect_03": [
+      22115.0,
+      440.0,
+      false
+    ],
+    "land_premium_01": [
+      22675.0,
+      650.0,
+      false
+    ],
+    "land_premium_02": [
+      23445.0,
+      650.0,
+      false
+    ],
+    "land_premium_03": [
+      24215.0,
+      650.0,
+      false
+    ],
+    "land_combius_01": [
+      24985.0,
+      460.0,
+      false
+    ],
+    "land_combius_02": [
+      25565.0,
+      460.0,
+      false
+    ],
+    "land_combius_03": [
+      26145.0,
+      460.0,
+      false
+    ],
+    "cluster_win_01": [
+      26725.0,
+      770.0,
+      false
+    ],
+    "cluster_win_02": [
+      27615.0,
+      770.0,
+      false
+    ],
+    "cluster_win_03": [
+      28505.0,
+      770.0,
+      false
+    ],
+    "symbol_clear_01": [
+      29395.0,
+      580.0,
+      false
+    ],
+    "symbol_clear_02": [
+      30095.0,
+      580.0,
+      false
+    ],
+    "symbol_clear_03": [
+      30795.0,
+      580.0,
+      false
+    ],
+    "cascade_swoosh_01": [
+      31495.0,
+      780.0,
+      false
+    ],
+    "cascade_swoosh_02": [
+      32395.0,
+      780.0,
+      false
+    ],
+    "cascade_swoosh_03": [
+      33295.0,
+      780.0,
+      false
+    ],
+    "cascade_settle_01": [
+      34195.0,
+      560.0,
+      false
+    ],
+    "cascade_settle_02": [
+      34875.0,
+      560.0,
+      false
+    ],
+    "wild_appear_01": [
+      35555.0,
+      855.0,
+      false
+    ],
+    "wild_appear_02": [
+      36530.0,
+      855.0,
+      false
+    ],
+    "wild_appear_03": [
+      37505.0,
+      855.0,
+      false
+    ],
+    "wild_hop_01": [
+      38480.0,
+      480.0,
+      false
+    ],
+    "wild_hop_02": [
+      39080.0,
+      480.0,
+      false
+    ],
+    "wild_hop_03": [
+      39680.0,
+      480.0,
+      false
+    ],
+    "multiplier_place_01": [
+      40280.0,
+      400.0,
+      false
+    ],
+    "multiplier_place_02": [
+      40800.0,
+      400.0,
+      false
+    ],
+    "multiplier_up_01": [
+      41320.0,
+      790.0,
+      false
+    ],
+    "multiplier_up_02": [
+      42230.0,
+      790.0,
+      false
+    ],
+    "multiplier_up_03": [
+      43140.0,
+      790.0,
+      false
+    ],
+    "multiplier_reset": [
+      44050.0,
+      470.0,
+      false
+    ],
+    "bud_open_01": [
+      44640.0,
+      610.0,
+      false
+    ],
+    "bud_open_02": [
+      45370.0,
+      610.0,
+      false
+    ],
+    "bud_open_03": [
+      46100.0,
+      610.0,
+      false
+    ],
+    "charge_1": [
+      46830.0,
+      700.0,
+      false
+    ],
+    "charge_2": [
+      47650.0,
+      700.0,
+      false
+    ],
+    "charge_3": [
+      48470.0,
+      700.0,
+      false
+    ],
+    "charge_4": [
+      49290.0,
+      700.0,
+      false
+    ],
+    "charge_reset": [
+      50110.0,
+      470.0,
+      false
+    ],
+    "bloom_ready": [
+      50700.0,
+      1135.0,
+      false
+    ],
+    "bonus_entry": [
+      51955.0,
+      2230.0,
+      false
+    ],
+    "bonus_spin": [
+      54305.0,
+      560.0,
+      false
+    ],
+    "bonus_retrigger": [
+      54985.0,
+      1680.0,
+      false
+    ],
+    "bonus_exit": [
+      56785.0,
+      1630.0,
+      false
+    ],
+    "bonus_total": [
+      58535.0,
+      2180.0,
+      false
+    ],
+    "win_small": [
+      60835.0,
+      760.0,
+      false
+    ],
+    "win_medium": [
+      61715.0,
+      1130.0,
+      false
+    ],
+    "win_big": [
+      62965.0,
+      2200.0,
+      false
+    ],
+    "win_epic": [
+      65285.0,
+      3410.0,
+      false
+    ],
+    "win_max": [
+      68815.0,
+      5130.0,
+      false
+    ],
+    "win_count_finish": [
+      74065.0,
+      665.0,
+      false
+    ],
+    "rage_start": [
+      74850.0,
+      630.0,
+      false
+    ],
+    "rage_voice_01": [
+      75600.0,
+      880.0,
+      false
+    ],
+    "rage_voice_02": [
+      76600.0,
+      880.0,
+      false
+    ],
+    "rage_impact_01": [
+      77600.0,
+      680.0,
+      false
+    ],
+    "rage_impact_02": [
+      78400.0,
+      680.0,
+      false
+    ],
+    "rage_impact_03": [
+      79200.0,
+      680.0,
+      false
+    ],
+    "root_grow_01": [
+      80000.0,
+      1130.0,
+      false
+    ],
+    "root_grow_02": [
+      81250.0,
+      1130.0,
+      false
+    ],
+    "root_grow_03": [
+      82500.0,
+      1130.0,
+      false
+    ],
+    "root_convert_01": [
+      83750.0,
+      530.0,
+      false
+    ],
+    "root_convert_02": [
+      84400.0,
+      530.0,
+      false
+    ],
+    "root_convert_03": [
+      85050.0,
+      530.0,
+      false
+    ],
+    "root_end": [
+      85700.0,
+      670.0,
+      false
+    ],
+    "split_start": [
+      86490.0,
+      630.0,
+      false
+    ],
+    "split_pop_01": [
+      87240.0,
+      480.0,
+      false
+    ],
+    "split_pop_02": [
+      87840.0,
+      480.0,
+      false
+    ],
+    "split_pop_03": [
+      88440.0,
+      480.0,
+      false
+    ],
+    "split_end": [
+      89040.0,
+      750.0,
+      false
+    ],
+    "combius_idle_01": [
+      89910.0,
+      1130.0,
+      false
+    ],
+    "combius_idle_02": [
+      91160.0,
+      1130.0,
+      false
+    ],
+    "vorax_idle_01": [
+      92410.0,
+      1130.0,
+      false
+    ],
+    "vorax_idle_02": [
+      93660.0,
+      1130.0,
+      false
+    ],
+    "vorax_wake_01": [
+      94910.0,
+      930.0,
+      false
+    ],
+    "vorax_wake_02": [
+      95960.0,
+      930.0,
+      false
+    ],
+    "vorax_inhale": [
+      97010.0,
+      750.0,
+      false
+    ],
+    "vorax_lunge_01": [
+      97880.0,
+      650.0,
+      false
+    ],
+    "vorax_lunge_02": [
+      98650.0,
+      650.0,
+      false
+    ],
+    "vorax_lunge_03": [
+      99420.0,
+      650.0,
+      false
+    ],
+    "vorax_bite_01": [
+      100190.0,
+      510.0,
+      false
+    ],
+    "vorax_bite_02": [
+      100820.0,
+      510.0,
+      false
+    ],
+    "vorax_bite_03": [
+      101450.0,
+      510.0,
+      false
+    ],
+    "vorax_gulp_01": [
+      102080.0,
+      680.0,
+      false
+    ],
+    "vorax_gulp_02": [
+      102880.0,
+      680.0,
+      false
+    ],
+    "vorax_settle": [
+      103680.0,
+      830.0,
+      false
+    ],
+    "vorax_multiplier": [
+      104630.0,
+      790.0,
+      false
+    ],
+    "music_base": [
+      105540.0,
+      41739.125,
+      true
+    ],
+    "music_bonus": [
+      147399.125,
+      34909.083333333336,
+      true
+    ],
+    "music_anticipation": [
+      182428.20833333334,
+      8727.270833333334,
+      true
+    ],
+    "ambience_base": [
+      191275.47916666666,
+      24000.0,
+      true
+    ],
+    "ambience_bonus": [
+      215395.47916666666,
+      24000.0,
+      true
+    ],
+    "spin_loop": [
+      239515.47916666666,
+      1600.0,
+      true
+    ],
+    "win_count_loop": [
+      241235.47916666666,
+      960.0,
+      true
+    ]
+  },
+  "src": [
+    "./assets/bite-bloom-audio/runtime/sprite/sounds.ogg",
+    "./assets/bite-bloom-audio/runtime/sprite/sounds.mp3"
+  ],
+  "config": {
+    "ui_hover_01": {
+      "volume": 0.4
+    },
+    "ui_hover_02": {
+      "volume": 0.4
+    },
+    "ui_click_01": {
+      "volume": 0.57
+    },
+    "ui_click_02": {
+      "volume": 0.57
+    },
+    "ui_click_03": {
+      "volume": 0.57
+    },
+    "ui_toggle": {
+      "volume": 0.45
+    },
+    "ui_open": {
+      "volume": 0.52
+    },
+    "ui_close": {
+      "volume": 0.45
+    },
+    "ui_confirm": {
+      "volume": 0.59
+    },
+    "ui_cancel": {
+      "volume": 0.42
+    },
+    "ui_error": {
+      "volume": 0.42
+    },
+    "ui_bet_step_01": {
+      "volume": 0.45
+    },
+    "ui_bet_step_02": {
+      "volume": 0.45
+    },
+    "ui_autoplay": {
+      "volume": 0.43
+    },
+    "ui_replay": {
+      "volume": 0.42
+    },
+    "spin_start_01": {
+      "volume": 0.62
+    },
+    "spin_start_02": {
+      "volume": 0.62
+    },
+    "spin_start_03": {
+      "volume": 0.62
+    },
+    "spin_stop_01": {
+      "volume": 0.52
+    },
+    "spin_stop_02": {
+      "volume": 0.52
+    },
+    "spin_stop_03": {
+      "volume": 0.52
+    },
+    "spin_finish": {
+      "volume": 0.45
+    },
+    "no_win": {
+      "volume": 0.26
+    },
+    "symbol_fall_01": {
+      "volume": 0.35
+    },
+    "symbol_fall_02": {
+      "volume": 0.35
+    },
+    "symbol_fall_03": {
+      "volume": 0.35
+    },
+    "land_seed_01": {
+      "volume": 0.48
+    },
+    "land_seed_02": {
+      "volume": 0.48
+    },
+    "land_seed_03": {
+      "volume": 0.48
+    },
+    "land_petal_01": {
+      "volume": 0.45
+    },
+    "land_petal_02": {
+      "volume": 0.45
+    },
+    "land_petal_03": {
+      "volume": 0.45
+    },
+    "land_sap_01": {
+      "volume": 0.46
+    },
+    "land_sap_02": {
+      "volume": 0.46
+    },
+    "land_sap_03": {
+      "volume": 0.46
+    },
+    "land_insect_01": {
+      "volume": 0.43
+    },
+    "land_insect_02": {
+      "volume": 0.43
+    },
+    "land_insect_03": {
+      "volume": 0.43
+    },
+    "land_premium_01": {
+      "volume": 0.49
+    },
+    "land_premium_02": {
+      "volume": 0.49
+    },
+    "land_premium_03": {
+      "volume": 0.49
+    },
+    "land_combius_01": {
+      "volume": 0.48
+    },
+    "land_combius_02": {
+      "volume": 0.48
+    },
+    "land_combius_03": {
+      "volume": 0.48
+    },
+    "cluster_win_01": {
+      "volume": 0.59
+    },
+    "cluster_win_02": {
+      "volume": 0.59
+    },
+    "cluster_win_03": {
+      "volume": 0.59
+    },
+    "symbol_clear_01": {
+      "volume": 0.48
+    },
+    "symbol_clear_02": {
+      "volume": 0.48
+    },
+    "symbol_clear_03": {
+      "volume": 0.48
+    },
+    "cascade_swoosh_01": {
+      "volume": 0.46
+    },
+    "cascade_swoosh_02": {
+      "volume": 0.46
+    },
+    "cascade_swoosh_03": {
+      "volume": 0.46
+    },
+    "cascade_settle_01": {
+      "volume": 0.47
+    },
+    "cascade_settle_02": {
+      "volume": 0.47
+    },
+    "wild_appear_01": {
+      "volume": 0.59
+    },
+    "wild_appear_02": {
+      "volume": 0.59
+    },
+    "wild_appear_03": {
+      "volume": 0.59
+    },
+    "wild_hop_01": {
+      "volume": 0.43
+    },
+    "wild_hop_02": {
+      "volume": 0.43
+    },
+    "wild_hop_03": {
+      "volume": 0.43
+    },
+    "multiplier_place_01": {
+      "volume": 0.52
+    },
+    "multiplier_place_02": {
+      "volume": 0.52
+    },
+    "multiplier_up_01": {
+      "volume": 0.58
+    },
+    "multiplier_up_02": {
+      "volume": 0.58
+    },
+    "multiplier_up_03": {
+      "volume": 0.58
+    },
+    "multiplier_reset": {
+      "volume": 0.37
+    },
+    "bud_open_01": {
+      "volume": 0.47
+    },
+    "bud_open_02": {
+      "volume": 0.47
+    },
+    "bud_open_03": {
+      "volume": 0.47
+    },
+    "charge_1": {
+      "volume": 0.47
+    },
+    "charge_2": {
+      "volume": 0.48
+    },
+    "charge_3": {
+      "volume": 0.49
+    },
+    "charge_4": {
+      "volume": 0.56
+    },
+    "charge_reset": {
+      "volume": 0.35
+    },
+    "bloom_ready": {
+      "volume": 0.58
+    },
+    "bonus_entry": {
+      "volume": 0.7
+    },
+    "bonus_spin": {
+      "volume": 0.51
+    },
+    "bonus_retrigger": {
+      "volume": 0.67
+    },
+    "bonus_exit": {
+      "volume": 0.51
+    },
+    "bonus_total": {
+      "volume": 0.69
+    },
+    "win_small": {
+      "volume": 0.56
+    },
+    "win_medium": {
+      "volume": 0.61
+    },
+    "win_big": {
+      "volume": 0.72
+    },
+    "win_epic": {
+      "volume": 0.74
+    },
+    "win_max": {
+      "volume": 0.76
+    },
+    "win_count_finish": {
+      "volume": 0.48
+    },
+    "rage_start": {
+      "volume": 0.51
+    },
+    "rage_voice_01": {
+      "volume": 0.49
+    },
+    "rage_voice_02": {
+      "volume": 0.49
+    },
+    "rage_impact_01": {
+      "volume": 0.66
+    },
+    "rage_impact_02": {
+      "volume": 0.66
+    },
+    "rage_impact_03": {
+      "volume": 0.66
+    },
+    "root_grow_01": {
+      "volume": 0.51
+    },
+    "root_grow_02": {
+      "volume": 0.51
+    },
+    "root_grow_03": {
+      "volume": 0.51
+    },
+    "root_convert_01": {
+      "volume": 0.54
+    },
+    "root_convert_02": {
+      "volume": 0.54
+    },
+    "root_convert_03": {
+      "volume": 0.54
+    },
+    "root_end": {
+      "volume": 0.46
+    },
+    "split_start": {
+      "volume": 0.54
+    },
+    "split_pop_01": {
+      "volume": 0.47
+    },
+    "split_pop_02": {
+      "volume": 0.47
+    },
+    "split_pop_03": {
+      "volume": 0.47
+    },
+    "split_end": {
+      "volume": 0.48
+    },
+    "combius_idle_01": {
+      "volume": 0.25
+    },
+    "combius_idle_02": {
+      "volume": 0.25
+    },
+    "vorax_idle_01": {
+      "volume": 0.24
+    },
+    "vorax_idle_02": {
+      "volume": 0.24
+    },
+    "vorax_wake_01": {
+      "volume": 0.45
+    },
+    "vorax_wake_02": {
+      "volume": 0.45
+    },
+    "vorax_inhale": {
+      "volume": 0.43
+    },
+    "vorax_lunge_01": {
+      "volume": 0.53
+    },
+    "vorax_lunge_02": {
+      "volume": 0.53
+    },
+    "vorax_lunge_03": {
+      "volume": 0.53
+    },
+    "vorax_bite_01": {
+      "volume": 0.63
+    },
+    "vorax_bite_02": {
+      "volume": 0.63
+    },
+    "vorax_bite_03": {
+      "volume": 0.63
+    },
+    "vorax_gulp_01": {
+      "volume": 0.42
+    },
+    "vorax_gulp_02": {
+      "volume": 0.42
+    },
+    "vorax_settle": {
+      "volume": 0.32
+    },
+    "vorax_multiplier": {
+      "volume": 0.56
+    },
+    "music_base": {
+      "volume": 0.48
+    },
+    "music_bonus": {
+      "volume": 0.46
+    },
+    "music_anticipation": {
+      "volume": 0.42
+    },
+    "ambience_base": {
+      "volume": 0.23
+    },
+    "ambience_bonus": {
+      "volume": 0.23
+    },
+    "spin_loop": {
+      "volume": 0.3
+    },
+    "win_count_loop": {
+      "volume": 0.33
+    }
+  }
+}

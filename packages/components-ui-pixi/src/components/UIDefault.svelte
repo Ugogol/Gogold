@@ -4,6 +4,8 @@
 	import { getContextLayout } from 'utils-layout';
 	import { EnableSpaceHold } from 'components-shared';
 
+	import { getContextUiSkin } from '../skin';
+
 	import UiFadeContainer from './UiFadeContainer.svelte';
 	import LayoutDesktop from './LayoutDesktop.svelte';
 	import LayoutPortrait from './LayoutPortrait.svelte';
@@ -41,7 +43,12 @@
 		tablet: LayoutTablet,
 	};
 
-	const LayoutComponent = $derived(LAYOUT_COMPONENT_MAP[stateLayoutDerived.layoutType()]);
+	// [DIVERGENCE GOGOLD] voir `skin.ts` : le jeu peut fournir sa propre disposition.
+	const uiSkin = getContextUiSkin();
+	const LayoutComponent = $derived(
+		uiSkin?.layouts?.[stateLayoutDerived.layoutType()] ??
+			LAYOUT_COMPONENT_MAP[stateLayoutDerived.layoutType()],
+	);
 </script>
 
 <EnableSpaceHold />

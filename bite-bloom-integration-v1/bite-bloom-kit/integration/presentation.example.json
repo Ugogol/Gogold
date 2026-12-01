@@ -1,0 +1,276 @@
+{
+  "notice": "Local visual adapter format; not an official Stake BookEvent.",
+  "split": {
+    "board": [
+      [
+        "diamond",
+        "club",
+        "heart",
+        "spade",
+        "seed"
+      ],
+      [
+        "drop",
+        "berry",
+        "shell",
+        "orchid",
+        "moth"
+      ],
+      [
+        "combius",
+        "beetle",
+        "pod",
+        "cocoon",
+        "bloom"
+      ],
+      [
+        "firefly",
+        "diamond",
+        "club",
+        "heart",
+        "spade"
+      ],
+      [
+        "seed",
+        "drop",
+        "berry",
+        "shell",
+        "orchid"
+      ]
+    ],
+    "finalBoard": [
+      [
+        "diamond",
+        "club",
+        "heart",
+        "spade",
+        "seed"
+      ],
+      [
+        "drop",
+        "wild",
+        "shell",
+        "orchid",
+        "moth"
+      ],
+      [
+        "combius",
+        "wild",
+        "pod",
+        "cocoon",
+        "bloom"
+      ],
+      [
+        "firefly",
+        "wild",
+        "wild",
+        "wild",
+        "spade"
+      ],
+      [
+        "seed",
+        "drop",
+        "berry",
+        "shell",
+        "orchid"
+      ]
+    ],
+    "source": {
+      "row": 2,
+      "col": 2
+    },
+    "targets": [
+      {
+        "row": 1,
+        "col": 1
+      },
+      {
+        "row": 2,
+        "col": 1
+      },
+      {
+        "row": 3,
+        "col": 1
+      },
+      {
+        "row": 3,
+        "col": 2
+      },
+      {
+        "row": 3,
+        "col": 3
+      }
+    ],
+    "charge": 3,
+    "amount": "24.00",
+    "bonus": true,
+    "freeSpins": 15,
+    "retrigger": 5,
+    "cost": "39.18",
+    "multipliers": [
+      {
+        "row": 4,
+        "col": 4,
+        "value": 4
+      }
+    ]
+  },
+  "cascade": {
+    "board": [
+      [
+        "diamond",
+        "club",
+        "heart",
+        "spade",
+        "seed"
+      ],
+      [
+        "drop",
+        "berry",
+        "shell",
+        "orchid",
+        "moth"
+      ],
+      [
+        "combius",
+        "beetle",
+        "pod",
+        "cocoon",
+        "bloom"
+      ],
+      [
+        "firefly",
+        "diamond",
+        "club",
+        "heart",
+        "spade"
+      ],
+      [
+        "seed",
+        "drop",
+        "berry",
+        "shell",
+        "orchid"
+      ]
+    ],
+    "finalBoard": [
+      [
+        "diamond",
+        "club",
+        "heart",
+        "spade",
+        "seed"
+      ],
+      [
+        "drop",
+        "wild",
+        "shell",
+        "orchid",
+        "moth"
+      ],
+      [
+        "combius",
+        "wild",
+        "pod",
+        "cocoon",
+        "bloom"
+      ],
+      [
+        "firefly",
+        "wild",
+        "wild",
+        "wild",
+        "spade"
+      ],
+      [
+        "seed",
+        "drop",
+        "berry",
+        "shell",
+        "orchid"
+      ]
+    ],
+    "targets": [
+      {
+        "row": 1,
+        "col": 1
+      },
+      {
+        "row": 2,
+        "col": 1
+      },
+      {
+        "row": 3,
+        "col": 1
+      },
+      {
+        "row": 3,
+        "col": 2
+      },
+      {
+        "row": 3,
+        "col": 3
+      }
+    ],
+    "moves": [
+      {
+        "from": {
+          "row": -1,
+          "col": 1
+        },
+        "to": {
+          "row": 1,
+          "col": 1
+        },
+        "symbol": "wild"
+      },
+      {
+        "from": {
+          "row": -1,
+          "col": 1
+        },
+        "to": {
+          "row": 2,
+          "col": 1
+        },
+        "symbol": "wild"
+      },
+      {
+        "from": {
+          "row": -1,
+          "col": 1
+        },
+        "to": {
+          "row": 3,
+          "col": 1
+        },
+        "symbol": "wild"
+      },
+      {
+        "from": {
+          "row": -1,
+          "col": 2
+        },
+        "to": {
+          "row": 3,
+          "col": 2
+        },
+        "symbol": "wild"
+      },
+      {
+        "from": {
+          "row": -1,
+          "col": 3
+        },
+        "to": {
+          "row": 3,
+          "col": 3
+        },
+        "symbol": "wild"
+      }
+    ],
+    "amount": "24.00",
+    "charge": 4,
+    "bonus": false
+  }
+}

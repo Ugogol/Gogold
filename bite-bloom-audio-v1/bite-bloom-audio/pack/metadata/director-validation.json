@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "nonrepeating variants",
+    "cooldown",
+    "grid voice cap",
+    "idempotent loops",
+    "scene switch after fade duration",
+    "cancelled mode change restores current scene",
+    "cancelled scheduled cues never fire",
+    "attack_peak mapping",
+    "instant mode avoids cue pileup",
+    "cleanup including pending mode fade"
+  ],
+  "scope": "Injected documented SDK playback API. Target repository and browser audio playback are not exercised."
+}

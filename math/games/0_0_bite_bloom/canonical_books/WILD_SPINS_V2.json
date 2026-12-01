@@ -1,0 +1,82 @@
+{
+ "version": "WILD_SPINS_V2",
+ "status": "FROZEN_FOR_INTEGRATION",
+ "mode": "wild_spins",
+ "population": 100000,
+ "sources": {
+  "game_config.py": "69bcf1986271e0f40973580333ced0d78d2c8d30e81f284145842d0c11a137be",
+  "game_optimization.py": "2631c4b3065eb637aa868242fc871b5d2825929c00910646df5a456993a6b015",
+  "game_override.py": "71c4496f8caa83cabfa021cef12216b748aebda4c592233bb5973893eb2b8847",
+  "game_executables.py": "2c475b20f4af37274da528ae69956389fc2473ae1364061cd187d3abeeaff05c",
+  "game_calculations.py": "4c4f98da00c8dade262f770c3e5d90230a11f77f41c8c32caca826b54e3506d7",
+  "game_events.py": "18a35236b0eab50e5ff35f5b1e4e7883f4fb9f19f6e0e77f1f176cef7a1da5b4",
+  "gamestate.py": "d95ad73dfc323277373c29dad0bcb095a73187f55f234f56203ebcc03109eff7",
+  "reels/BR0.csv": "03ea77d7573a1a4ecadef91980050af597b9fd1a0a4a983f24a1806b973f7ecd",
+  "reels/BR1.csv": "b4499c91d2c168d945731199fb3e944d0e8f801a1bd4a81ebbdf1c3e5f3db61e",
+  "reels/FR0.csv": "c671eaf2c8f0b0dcad98274b6a4c537f2a5531736a0546a98e4132595e299eea",
+  "reels/FR1.csv": "b66bd37d626df3e6891f287452a6875c0a287c6181c949fc3db48994ad7320a0"
+ },
+ "artefacts": {
+  "lookUpTable_wild_spins_0.csv": "32fd46a99deacdc0e022622bfce9ef4ee1423d1eb61f0c3505c9686d049322ef",
+  "books_wild_spins.jsonl.zst": "de18d99d6e0cd2d7c50885f96fee2f2b513fcc2da8186313369451270c1bb757",
+  "force_record_wild_spins.json": "2a1b0d4b695c0b8206f26033d81bc1bbfbe4e8e1a164cf82da642f0534041a26"
+ },
+ "books": [
+  {
+   "name": "wild-wincap",
+   "criteria": "WINCAP",
+   "simId": 93482,
+   "events": 73,
+   "payoutMultiplier": 1000000
+  },
+  {
+   "name": "wild-freegame-mega",
+   "criteria": "FREEGAME_MEGA",
+   "simId": 45404,
+   "events": 97,
+   "payoutMultiplier": 67520
+  },
+  {
+   "name": "wild-freegame-high",
+   "criteria": "FREEGAME_HIGH",
+   "simId": 56295,
+   "events": 79,
+   "payoutMultiplier": 11610
+  },
+  {
+   "name": "wild-freegame-medium-long",
+   "criteria": "FREEGAME_MEDIUM_LONG",
+   "simId": 3325,
+   "events": 109,
+   "payoutMultiplier": 2650
+  },
+  {
+   "name": "wild-freegame-medium",
+   "criteria": "FREEGAME_MEDIUM",
+   "simId": 8436,
+   "events": 67,
+   "payoutMultiplier": 2370
+  },
+  {
+   "name": "wild-freegame-low",
+   "criteria": "FREEGAME_LOW",
+   "simId": 1,
+   "events": 67,
+   "payoutMultiplier": 780
+  },
+  {
+   "name": "wild-zero",
+   "criteria": "ZERO",
+   "simId": 0,
+   "events": 4,
+   "payoutMultiplier": 0
+  },
+  {
+   "name": "wild-basegame",
+   "criteria": "BASEGAME",
+   "simId": 63,
+   "events": 9,
+   "payoutMultiplier": 40
+  }
+ ]
+}

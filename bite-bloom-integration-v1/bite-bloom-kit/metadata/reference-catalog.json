@@ -1,0 +1,560 @@
+[
+  {
+    "id": "logo",
+    "label": "Title",
+    "group": "Univers",
+    "path": "reference/logo.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/logo.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "icon",
+    "label": "Game icon",
+    "group": "Univers",
+    "path": "reference/icon.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/icon.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "cover",
+    "label": "Cover",
+    "group": "Univers",
+    "path": "reference/cover.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/cover.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "world",
+    "label": "Base background",
+    "group": "Univers",
+    "path": "reference/world.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/world.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "bonus-world",
+    "label": "Bonus background",
+    "group": "Univers",
+    "path": "reference/bonus-world.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/bonus-world.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "frame",
+    "label": "Reel frame",
+    "group": "Univers",
+    "path": "reference/frame.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/frame.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "cell",
+    "label": "Cell background",
+    "group": "Univers",
+    "path": "reference/cell.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/cell.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "diamond",
+    "label": "Diamond",
+    "group": "Base · 8",
+    "path": "reference/diamond.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/diamond.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "club",
+    "label": "Club",
+    "group": "Base · 8",
+    "path": "reference/club.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/club.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "heart",
+    "label": "Heart",
+    "group": "Base · 8",
+    "path": "reference/heart.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/heart.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "spade",
+    "label": "Spade",
+    "group": "Base · 8",
+    "path": "reference/spade.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/spade.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "seed",
+    "label": "Seed",
+    "group": "Base · 8",
+    "path": "reference/seed.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/seed.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "drop",
+    "label": "Sap drop",
+    "group": "Base · 8",
+    "path": "reference/drop.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/drop.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "berry",
+    "label": "Berries",
+    "group": "Base · 8",
+    "path": "reference/berry.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/berry.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "shell",
+    "label": "Seed shell",
+    "group": "Base · 8",
+    "path": "reference/shell.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/shell.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "orchid",
+    "label": "Orchid",
+    "group": "Premium · 8",
+    "path": "reference/orchid.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/orchid.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "moth",
+    "label": "Moon moth",
+    "group": "Premium · 8",
+    "path": "reference/moth.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/moth.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "combius",
+    "label": "Combius",
+    "group": "Premium · 8",
+    "path": "reference/combius.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/combius.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "beetle",
+    "label": "Sap beetle",
+    "group": "Premium · 8",
+    "path": "reference/beetle.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/beetle.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "pod",
+    "label": "Venus pod",
+    "group": "Premium · 8",
+    "path": "reference/pod.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/pod.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "cocoon",
+    "label": "Cocoon",
+    "group": "Premium · 8",
+    "path": "reference/cocoon.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/cocoon.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "bloom",
+    "label": "Glass bloom",
+    "group": "Premium · 8",
+    "path": "reference/bloom.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/bloom.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "firefly",
+    "label": "Firefly",
+    "group": "Premium · 8",
+    "path": "reference/firefly.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/firefly.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "wild",
+    "label": "Wild",
+    "group": "Wild & cascades",
+    "path": "reference/wild.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/wild.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "meter",
+    "label": "Charge meter",
+    "group": "Wild & cascades",
+    "path": "reference/meter.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/meter.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "wild-hop",
+    "label": "Wild hop",
+    "group": "Wild & cascades",
+    "path": "reference/wild-hop.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/wild-hop.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "cluster",
+    "label": "Winning cluster",
+    "group": "Wild & cascades",
+    "path": "reference/cluster.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/cluster.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "cell-x",
+    "label": "Cell multiplier",
+    "group": "Wild & cascades",
+    "path": "reference/cell-x.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/cell-x.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "clear",
+    "label": "Symbol clearing",
+    "group": "Wild & cascades",
+    "path": "reference/clear.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/clear.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "fall",
+    "label": "Symbol falling",
+    "group": "Wild & cascades",
+    "path": "reference/fall.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/fall.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "arrival",
+    "label": "Symbol landing",
+    "group": "Wild & cascades",
+    "path": "reference/arrival.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/arrival.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "win",
+    "label": "Win amount",
+    "group": "Wild & cascades",
+    "path": "reference/win.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/win.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "bonus-trigger",
+    "label": "Bonus trigger",
+    "group": "Wild & cascades",
+    "path": "reference/bonus-trigger.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/bonus-trigger.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "rage-start",
+    "label": "Rage start",
+    "group": "Pouvoirs",
+    "path": "reference/rage-start.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/rage-start.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "rage-result",
+    "label": "Rage result",
+    "group": "Pouvoirs",
+    "path": "reference/rage-result.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/rage-result.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "snake-start",
+    "label": "Root trail start",
+    "group": "Pouvoirs",
+    "path": "reference/snake-start.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/snake-start.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "snake-result",
+    "label": "Root conversion",
+    "group": "Pouvoirs",
+    "path": "reference/snake-result.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/snake-result.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "split-start",
+    "label": "Split start",
+    "group": "Pouvoirs",
+    "path": "reference/split-start.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/split-start.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "split-result",
+    "label": "Split result",
+    "group": "Pouvoirs",
+    "path": "reference/split-result.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/split-result.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "bonus-entry",
+    "label": "Bonus entry",
+    "group": "Bonus & plante",
+    "path": "reference/bonus-entry.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/bonus-entry.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "free-spins",
+    "label": "Free spins counter",
+    "group": "Bonus & plante",
+    "path": "reference/free-spins.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/free-spins.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "guaranteed-wild",
+    "label": "Guaranteed Wild",
+    "group": "Bonus & plante",
+    "path": "reference/guaranteed-wild.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/guaranteed-wild.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "retrigger",
+    "label": "Bonus retrigger",
+    "group": "Bonus & plante",
+    "path": "reference/retrigger.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/retrigger.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "plant-idle",
+    "label": "Vorax idle",
+    "group": "Bonus & plante",
+    "path": "reference/plant-idle.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/plant-idle.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "plant-restless",
+    "label": "Vorax waking",
+    "group": "Bonus & plante",
+    "path": "reference/plant-restless.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/plant-restless.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "plant-awake",
+    "label": "Vorax awake",
+    "group": "Bonus & plante",
+    "path": "reference/plant-awake.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/plant-awake.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "plant",
+    "label": "Vorax active",
+    "group": "Bonus & plante",
+    "path": "reference/plant.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/plant.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "bite",
+    "label": "Vorax bite",
+    "group": "Bonus & plante",
+    "path": "reference/bite.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/bite.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "bitten-cell",
+    "label": "Bitten cell",
+    "group": "Bonus & plante",
+    "path": "reference/bitten-cell.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/bitten-cell.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "plant-x",
+    "label": "Plant multiplier",
+    "group": "Bonus & plante",
+    "path": "reference/plant-x.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/plant-x.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "bonus-total",
+    "label": "Bonus total",
+    "group": "Bonus & plante",
+    "path": "reference/bonus-total.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/bonus-total.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "spin",
+    "label": "Spin button",
+    "group": "Interface",
+    "path": "reference/spin.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/spin.png",
+    "runtimeStatus": "reused",
+    "note": ""
+  },
+  {
+    "id": "button-states",
+    "label": "Button states",
+    "group": "Interface",
+    "path": "reference/button-states.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/button-states.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "hud",
+    "label": "HUD",
+    "group": "Interface",
+    "path": "reference/hud.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/hud.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "buy",
+    "label": "Bonus purchase",
+    "group": "Interface",
+    "path": "reference/buy.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/buy.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "confirm",
+    "label": "Purchase confirmation",
+    "group": "Interface",
+    "path": "reference/confirm.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/confirm.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "paytable",
+    "label": "Paytable template",
+    "group": "Interface",
+    "path": "reference/paytable.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/paytable.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "rules",
+    "label": "Rules template",
+    "group": "Interface",
+    "path": "reference/rules.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/rules.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "big-win",
+    "label": "Big win",
+    "group": "Interface",
+    "path": "reference/big-win.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/big-win.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "max-win",
+    "label": "Max win",
+    "group": "Interface",
+    "path": "reference/max-win.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/max-win.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "loading",
+    "label": "Loading",
+    "group": "Interface",
+    "path": "reference/loading.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/loading.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  },
+  {
+    "id": "replay",
+    "label": "Replay controls",
+    "group": "Interface",
+    "path": "reference/replay.png",
+    "sourceUrl": "https://bite-bloom.tdos-8631.chatgpt.site/assets/replay.png",
+    "runtimeStatus": "reference-only",
+    "note": "Image de référence composée ou texte figé. Ne pas utiliser pour afficher un résultat."
+  }
+]

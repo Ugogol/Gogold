@@ -155,6 +155,7 @@ Lire seulement ce que la tâche concerne.
 
 ```text
 Architecture générale   docs/ARCHITECTURE.md
+Nouvelle machine        docs/NEW_GAME.md
 Frontend                docs/FRONTEND.md · docs/CONFIGURATION.md
 Math                    docs/MATH.md · docs/MECHANICS.md · docs/CONFIGURATION.md
 Assets / animation      docs/ASSETS.md · docs/ASSET_PIPELINE.md
@@ -177,8 +178,16 @@ concept validé
 → choisir les plus proches
 → créer apps/<game> et math/games/<game>
 → réutiliser les packages Stake
+→ monter la barre et les menus GoGold (packages/gogold-ui) — obligatoire
+→ PDF de la méca → skill gogold-da-prompt → prompt de DA pour ChatGPT
+→ contrôler les livraisons avant intégration
 → n'ajouter que le spécifique au jeu
 ```
+
+Procédure complète et leçons de BITE BLOOM : `docs/NEW_GAME.md`.
+
+La barre GoGold identifie le studio : jamais de barre propre à un jeu.
+Montage (barre, menus, intro vidéo) : `packages/gogold-ui/README.md`.
 
 Aucun template Gogold n'existe encore : ne pas en inventer un. Ne pas
 transformer un sample Stake de référence en jeu de production.

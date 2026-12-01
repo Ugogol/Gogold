@@ -1,0 +1,114 @@
+{
+	"clips": {
+		"hit": {
+			"frames": [
+				"wildhit-hit-000",
+				"wildhit-hit-001",
+				"wildhit-hit-002",
+				"wildhit-hit-003",
+				"wildhit-hit-004",
+				"wildhit-hit-005",
+				"wildhit-hit-006",
+				"wildhit-hit-007",
+				"wildhit-hit-008",
+				"wildhit-hit-009",
+				"wildhit-hit-010",
+				"wildhit-hit-011",
+				"wildhit-hit-012",
+				"wildhit-hit-013",
+				"wildhit-hit-014",
+				"wildhit-hit-015",
+				"wildhit-hit-016",
+				"wildhit-hit-017",
+				"wildhit-hit-018",
+				"wildhit-hit-019",
+				"wildhit-hit-020",
+				"wildhit-hit-021",
+				"wildhit-hit-022",
+				"wildhit-hit-023",
+				"wildhit-hit-024",
+				"wildhit-hit-025",
+				"wildhit-hit-026",
+				"wildhit-hit-027",
+				"wildhit-hit-028",
+				"wildhit-hit-029",
+				"wildhit-hit-030",
+				"wildhit-hit-031",
+				"wildhit-hit-032",
+				"wildhit-hit-033",
+				"wildhit-hit-034",
+				"wildhit-hit-035",
+				"wildhit-hit-036",
+				"wildhit-hit-037",
+				"wildhit-hit-038",
+				"wildhit-hit-039",
+				"wildhit-hit-040",
+				"wildhit-hit-041",
+				"wildhit-hit-042",
+				"wildhit-hit-043",
+				"wildhit-hit-044",
+				"wildhit-hit-045",
+				"wildhit-hit-046",
+				"wildhit-hit-047",
+				"wildhit-hit-048",
+				"wildhit-hit-049",
+				"wildhit-hit-050",
+				"wildhit-hit-051",
+				"wildhit-hit-052",
+				"wildhit-hit-053",
+				"wildhit-hit-054",
+				"wildhit-hit-055",
+				"wildhit-hit-056",
+				"wildhit-hit-057",
+				"wildhit-hit-058",
+				"wildhit-hit-059",
+				"wildhit-hit-060",
+				"wildhit-hit-061",
+				"wildhit-hit-062",
+				"wildhit-hit-063",
+				"wildhit-hit-064",
+				"wildhit-hit-065",
+				"wildhit-hit-066",
+				"wildhit-hit-067",
+				"wildhit-hit-068",
+				"wildhit-hit-069",
+				"wildhit-hit-070",
+				"wildhit-hit-071",
+				"wildhit-hit-072"
+			],
+			"fps": 60.0,
+			"loop": false,
+			"anchor": {
+				"x": 0.49841,
+				"y": 0.52994
+			},
+			"size": {
+				"w": 315,
+				"h": 334
+			}
+		}
+	},
+	"pages": [
+		{
+			"json": "wildhit-0.json",
+			"size": [
+				1904,
+				2016
+			]
+		},
+		{
+			"json": "wildhit-1.json",
+			"size": [
+				1904,
+				2016
+			]
+		},
+		{
+			"json": "wildhit-2.json",
+			"size": [
+				320,
+				336
+			]
+		}
+	]
+}

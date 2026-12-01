@@ -1,0 +1,125 @@
+../../atlases/symbols.png
+size: 2048, 2048
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+diamond
+  rotate: false
+  xy: 4, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+club
+  rotate: false
+  xy: 396, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+heart
+  rotate: false
+  xy: 788, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+spade
+  rotate: false
+  xy: 1180, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+seed
+  rotate: false
+  xy: 1572, 4
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+drop
+  rotate: false
+  xy: 4, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+berry
+  rotate: false
+  xy: 396, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+shell
+  rotate: false
+  xy: 788, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+orchid
+  rotate: false
+  xy: 1180, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+moth
+  rotate: false
+  xy: 1572, 396
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+combius
+  rotate: false
+  xy: 4, 788
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+beetle
+  rotate: false
+  xy: 396, 788
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+pod
+  rotate: false
+  xy: 788, 788
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+cocoon
+  rotate: false
+  xy: 1180, 788
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+bloom
+  rotate: false
+  xy: 1572, 788
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+firefly
+  rotate: false
+  xy: 4, 1180
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1
+wild
+  rotate: false
+  xy: 396, 1180
+  size: 384, 384
+  orig: 384, 384
+  offset: 0, 0
+  index: -1

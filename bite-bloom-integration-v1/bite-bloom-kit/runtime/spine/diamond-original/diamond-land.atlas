@@ -1,0 +1,10 @@
+diamond-land.png
+size: 520, 520
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+diamond
+  bounds: 4, 4, 512, 512
+  rotate: false
+  index: -1

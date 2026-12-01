@@ -10,6 +10,8 @@
 
 	type Props = {
 		children: Snippet;
+		/** [DIVERGENCE GOGOLD] Contenu fourni par le jeu ; à défaut, le texte du SDK. */
+		content?: Snippet;
 	};
 
 	const props: Props = $props();
@@ -19,7 +21,11 @@
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<BaseContent maxWidth="100%">
 			<BaseScrollable type="column">
-				<span>ADD YOUR GAME RULES</span>
+				{#if props.content}
+					{@render props.content()}
+				{:else}
+					<span>ADD YOUR GAME RULES</span>
+				{/if}
 				{@render props.children()}
 			</BaseScrollable>
 		</BaseContent>

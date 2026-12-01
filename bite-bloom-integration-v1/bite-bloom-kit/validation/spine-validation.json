@@ -1,0 +1,181 @@
+[
+  {
+    "id": "symbols",
+    "exportedVersion": "4.2.120",
+    "loaded": true,
+    "bones": 2,
+    "skins": [
+      "default",
+      "diamond",
+      "club",
+      "heart",
+      "spade",
+      "seed",
+      "drop",
+      "berry",
+      "shell",
+      "orchid",
+      "moth",
+      "combius",
+      "beetle",
+      "pod",
+      "cocoon",
+      "bloom",
+      "firefly",
+      "wild"
+    ],
+    "animations": [
+      {
+        "name": "idle",
+        "duration": 2.4000000953674316,
+        "animatedBounds": {
+          "minX": -200.070629409654,
+          "minY": -192.52583231131675,
+          "maxX": 200.070629409654,
+          "maxY": 192.52583231131675
+        },
+        "events": [],
+        "maxFirstLastDelta": 0
+      },
+      {
+        "name": "land",
+        "duration": 0.3400000035762787,
+        "animatedBounds": {
+          "minX": -222.4145468232637,
+          "minY": -191.99999999999991,
+          "maxX": 222.41454658584112,
+          "maxY": 214.23434802841308
+        },
+        "events": [
+          {
+            "name": "contact",
+            "time": 0
+          },
+          {
+            "name": "settled",
+            "time": 0.3400000035762787
+          }
+        ],
+        "maxFirstLastDelta": 0
+      },
+      {
+        "name": "win",
+        "duration": 0.41999998688697815,
+        "animatedBounds": {
+          "minX": -216.99917578547507,
+          "minY": -216.99916619893392,
+          "maxX": 216.99917578547507,
+          "maxY": 216.99916619893392
+        },
+        "events": [
+          {
+            "name": "win_peak",
+            "time": 0.1599999964237213
+          }
+        ],
+        "maxFirstLastDelta": 0
+      },
+      {
+        "name": "clear",
+        "duration": 0.30000001192092896,
+        "animatedBounds": {
+          "minX": -210.66668015248368,
+          "minY": -210.6666703753999,
+          "maxX": 210.66668015248368,
+          "maxY": 210.6666703753999
+        },
+        "events": [
+          {
+            "name": "cleared",
+            "time": 0.30000001192092896
+          }
+        ],
+        "maxFirstLastDelta": 163.2000064297365
+      },
+      {
+        "name": "appear",
+        "duration": 0.41999998688697815,
+        "animatedBounds": {
+          "minX": -218.76800725103698,
+          "minY": -218.76799709796893,
+          "maxX": 218.76800725103698,
+          "maxY": 218.76799709796893
+        },
+        "events": [
+          {
+            "name": "settled",
+            "time": 0.41999998688697815
+          }
+        ],
+        "maxFirstLastDelta": 153.60000655640312
+      }
+    ]
+  },
+  {
+    "id": "vorax",
+    "exportedVersion": "4.2.120",
+    "loaded": true,
+    "bones": 6,
+    "skins": [
+      "default"
+    ],
+    "animations": [
+      {
+        "name": "vorax_attack",
+        "duration": 1.7999999523162842,
+        "animatedBounds": {
+          "minX": -767.3936154773382,
+          "minY": -40.95999908447265,
+          "maxX": 545.378879576892,
+          "maxY": 1070.750390865031
+        },
+        "events": [
+          {
+            "name": "attack_peak",
+            "time": 0.7200000286102295
+          },
+          {
+            "name": "return_to_idle",
+            "time": 1.5499999523162842
+          }
+        ],
+        "maxFirstLastDelta": 0
+      },
+      {
+        "name": "vorax_idle",
+        "duration": 3,
+        "animatedBounds": {
+          "minX": -540.6849490808798,
+          "minY": -40.95999908447265,
+          "maxX": 491.5200145832313,
+          "maxY": 986.6901551943429
+        },
+        "events": [],
+        "maxFirstLastDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "diamond-original",
+    "exportedVersion": "4.2.120",
+    "loaded": true,
+    "bones": 2,
+    "skins": [
+      "default"
+    ],
+    "animations": [
+      {
+        "name": "diamond_land",
+        "duration": 1,
+        "animatedBounds": {
+          "minX": -169.2344203355701,
+          "minY": -148.59359717391445,
+          "maxX": 169.2344203355701,
+          "maxY": 374.0419615184354
+        },
+        "events": [],
+        "maxFirstLastDelta": 229.03637370742456
+      }
+    ]
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "units": "design pixels, top-left origin; scale=contain on viewport; background=cover",
+  "landscape": {
+    "width": 1600,
+    "height": 1000,
+    "board": {
+      "x": 425,
+      "y": 180,
+      "size": 750,
+      "inset": 0.112
+    },
+    "charge": {
+      "x": 245,
+      "y": 75,
+      "budSize": 110,
+      "spacing": 86
+    },
+    "vorax": {
+      "x": 1330,
+      "y": 840,
+      "width": 390
+    },
+    "hud": {
+      "x": 600,
+      "y": 963
+    },
+    "counter": {
+      "x": 215,
+      "y": 430
+    },
+    "spin": {
+      "x": 1490,
+      "y": 920
+    }
+  },
+  "portrait": {
+    "width": 720,
+    "height": 1200,
+    "board": {
+      "x": 20,
+      "y": 310,
+      "size": 680,
+      "inset": 0.112
+    },
+    "charge": {
+      "x": 365,
+      "y": 135,
+      "budSize": 104,
+      "spacing": 82
+    },
+    "vorax": {
+      "x": 570,
+      "y": 305,
+      "width": 225
+    },
+    "hud": {
+      "x": 300,
+      "y": 1100
+    },
+    "counter": {
+      "x": 190,
+      "y": 206
+    },
+    "spin": {
+      "x": 620,
+      "y": 1095
+    }
+  },
+  "safeArea": "Apply CSS env(safe-area-inset-*) outside the stage; preserve the board square.",
+  "portraitBackground": "Same cleaned landscape art with cover crop. Separate portrait master is optional polish."
+}

@@ -95,16 +95,17 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 			newGame: async () => undefined,
 			endGame: async () => undefined,
 		},
+		// [DIVERGENCE GOGOLD] Un gain de jeu de base ne ferme plus son round AVANT
+		// sa présentation mais APRÈS, comme un Bonus : rechargée en plein gain,
+		// la page retrouve le round ouvert et le rejoue (retour Engine
+		// 2026-11-28 ; voir `ResumeBet` du jeu). Le solde affiché change au même
+		// moment qu'avant (fin de présentation).
 		singleRoundWin: {
-			newGame: async () => {
-				const endRoundData = await handleRequestEndRound();
-				if (endRoundData?.balance) {
-					balanceAmountFromApiHolder = endRoundData.balance.amount;
-				}
-			},
+			newGame: async () => undefined,
 			endGame: async () => {
-				if (balanceAmountFromApiHolder !== null) {
-					handleUpdateBalance({ balanceAmountFromApi: balanceAmountFromApiHolder });
+				const data = await handleRequestEndRound();
+				if (data?.balance) {
+					handleUpdateBalance({ balanceAmountFromApi: data.balance.amount });
 					balanceAmountFromApiHolder = null;
 				}
 			},

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';
+import {Container} from 'pixi.js';import {Skeleton,AnimationState,AnimationStateData,Physics} from '@esotericsoftware/spine-core';
+import {loadRig} from './poses.mjs';import {createPlantAnimator,plantContactFromPixi} from '../pack/integration/spine-motion.js';
+import {createFxMotion} from '../pack/integration/fx-motion.js';import {createMotionAudio} from '../pack/integration/motion-audio.js';import {victoryLayout} from '../pack/integration/ui-motion.js';
+const callbacks=new Set(),ticker={add:f=>callbacks.add(f),remove:f=>callbacks.delete(f)},tick=ms=>{for(const f of callbacks)f({deltaMS:ms})};
+const fx=createFxMotion(ticker),node=new Container();node.position.set(10,20);node.scale.set(2,3);node.alpha=.8;
+const pulse=fx.pulse(node);tick(1200);assert.ok(node.scale.x>2);pulse.cancel();assert.equal(node.scale.x,2);
+fx.move(node,{x:100,y:150});tick(420);assert.equal(node.x,100);assert.equal(node.y,150);fx.fade(node,0,{durationMs:0});assert.equal(node.alpha,0);
+fx.move(node,{x:200,y:300});tick(100);fx.clear();assert.equal(node.x,100);assert.equal(node.y,150);
+const buds=Array.from({length:4},()=>({open:new Container(),closed:new Container()}));for(const b of buds)b.open.alpha=0;
+fx.charge(buds,3);tick(440);assert.deepEqual(buds.map(b=>b.open.alpha),[1,1,1,0]);fx.destroy();assert.equal(callbacks.size,0);assert.equal(fx.active,0);
+for(const width of [320,720,1600])for(const aspect of [.5,2/3]){const g=victoryLayout(width,900,aspect);assert.ok(g.titleY<g.amountY);assert.ok(g.maxTextWidth<g.panelWidth);assert.ok(g.titleSize>0&&g.amountSize>0);}
+const meta=JSON.parse(fs.readFileSync('pack/metadata/vorax-rig.json')),rig=loadRig('vorax');Skeleton.yDown=true;
+const sk=new Skeleton(rig.data),state=new AnimationState(new AnimationStateData(rig.data)),ctl=createPlantAnimator({skeleton:sk,state},meta);sk.updateWorldTransform(Physics.none);
+const host={skeleton:sk,pixiWorldCoordinatesToBone(point,bone){point.x=(point.x-500)/.5;point.y=(point.y-400)/.5;bone.parent.worldToLocal(point);}};
+const contact=plantContactFromPixi(host,{x:500-285*.5,y:400-600*.5});assert.ok(Math.abs(contact.y-600)<.001);ctl.play('attack',{contact});state.update(.72);state.apply(sk);sk.updateWorldTransform(Physics.none);
+const socket=sk.findBone('mouth_contact');assert.ok(Math.hypot(socket.worldX+285,socket.worldY+600)<.05);ctl.destroy();Skeleton.yDown=false;
+const events=[],audio=createMotionAudio({play:e=>events.push('play:'+e),stop:e=>events.push('stop:'+e),land:e=>events.push('land:'+e),stopPresentation:()=>events.push('stopAll')});
+for(const e of ['attack_start','attack_peak','gulp','return_to_idle'])audio.onPlantEvent(e);audio.onSymbolEvent('moth','contact');audio.onWinEvent('win_count_finish');assert.ok(events.includes('play:vorax_gulp'));assert.ok(events.indexOf('stop:win_count_loop')<events.indexOf('play:win_count_finish'));
+const report={passed:true,checks:['FX cancellation restores transforms','Instant fades resolve immediately','Charge renders exact supplied state','FX ticker is removed on destroy','Victory layouts fit responsive widths','Target conversion supports Pixi y-down and host transforms','Motion/audio events do not leave the count loop running']};
+fs.writeFileSync('pack/validation/presentation-validation.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

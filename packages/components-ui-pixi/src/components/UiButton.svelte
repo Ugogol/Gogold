@@ -3,6 +3,7 @@
 	import { Button, type ButtonProps } from 'components-pixi';
 
 	import UiSprite from './UiSprite.svelte';
+	import { getContextUiSkin } from '../skin';
 	import type { ButtonIcon } from '../types';
 	import type { Snippet } from 'svelte';
 	import { i18nDerived } from '../i18n/i18nDerived';
@@ -23,12 +24,23 @@
 		children: childrenFromParent,
 		...buttonProps
 	}: Props = $props();
+
+	// [DIVERGENCE GOGOLD] voir `skin.ts` : un art qui porte son icône remplace le libellé.
+	const uiSkin = getContextUiSkin();
+	const showLabel = $derived(!uiSkin?.hidesLabel?.(icon));
 </script>
 
 <Button {...buttonProps}>
 	{#snippet children({ center, hovered, pressed })}
 		<UiSprite
 			{...center}
+			skin={{
+				key: icon,
+				disabled: Boolean(buttonProps.disabled),
+				active: Boolean(active),
+				hovered,
+				pressed,
+			}}
 			anchor={0.5}
 			width={buttonProps.sizes.width}
 			height={buttonProps.sizes.height}
@@ -46,7 +58,7 @@
 				: {}}
 		/>
 
-		<Text
+		{#if showLabel}<Text
 			{...center}
 			anchor={0.5}
 			text={i18nDerived[icon]()}
@@ -59,7 +71,7 @@
 				fontSize: UI_BASE_FONT_SIZE * 0.9,
 				fill: variant === 'dark' ? 0xffffff : 0x000000,
 			}}
-		/>
+		/>{/if}
 
 		{@render childrenFromParent?.()}
 	{/snippet}

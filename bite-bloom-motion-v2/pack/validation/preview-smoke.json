@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Bundled JS initialized with a DOM/Canvas API mock; actual runtime poses and control handlers exercised. This is not browser/GPU pixel validation.",
+  "checks": [
+    "Embedded PNG resources decode dimensions",
+    "All 17 skin selections initialize",
+    "Victory amount controls initialize",
+    "Plant click targeting and skip initialize",
+    "No initialization exceptions"
+  ]
+}

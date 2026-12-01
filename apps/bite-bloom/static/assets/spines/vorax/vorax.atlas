@@ -1,0 +1,55 @@
+vorax.webp
+size: 2048, 2048
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma:false
+continuous_body
+  rotate: false
+  xy: 4, 1264
+  size: 1195, 737
+  orig: 1195, 737
+  offset: 0, 0
+  index: -1
+neck_bridge
+  rotate: false
+  xy: 1544, 637
+  size: 305, 385
+  orig: 305, 385
+  offset: 0, 0
+  index: -1
+left_hand
+  rotate: false
+  xy: 1207, 1040
+  size: 314, 347
+  orig: 314, 347
+  offset: 0, 0
+  index: -1
+right_hand
+  rotate: false
+  xy: 1198, 637
+  size: 338, 395
+  orig: 338, 395
+  offset: 0, 0
+  index: -1
+closed_head
+  rotate: false
+  xy: 1207, 4
+  size: 771, 625
+  orig: 771, 625
+  offset: 0, 0
+  index: -1
+open_head
+  rotate: false
+  xy: 4, 4
+  size: 1186, 1252
+  orig: 1186, 1252
+  offset: 0, 0
+  index: -1
+tendril
+  rotate: false
+  xy: 1544, 1030
+  size: 327, 340
+  orig: 327, 340
+  offset: 0, 0
+  index: -1

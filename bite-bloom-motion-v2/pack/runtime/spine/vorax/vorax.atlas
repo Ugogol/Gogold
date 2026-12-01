@@ -1,0 +1,153 @@
+vorax-parts.png
+size: 2048, 2048
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+stem
+  rotate: false
+  xy: 4, 4
+  size: 276, 505
+  orig: 276, 505
+  offset: 0, 0
+  index: -1
+mouth_back
+  rotate: false
+  xy: 288, 4
+  size: 953, 383
+  orig: 953, 383
+  offset: 0, 0
+  index: -1
+jaw_lower
+  rotate: false
+  xy: 1249, 4
+  size: 458, 380
+  orig: 458, 380
+  offset: 0, 0
+  index: -1
+leaf_right
+  rotate: false
+  xy: 4, 517
+  size: 407, 370
+  orig: 407, 370
+  offset: 0, 0
+  index: -1
+tendril
+  rotate: false
+  xy: 419, 517
+  size: 312, 351
+  orig: 312, 351
+  offset: 0, 0
+  index: -1
+saliva_big
+  rotate: false
+  xy: 739, 517
+  size: 231, 351
+  orig: 231, 351
+  offset: 0, 0
+  index: -1
+leaf_left
+  rotate: false
+  xy: 978, 517
+  size: 418, 344
+  orig: 418, 344
+  offset: 0, 0
+  index: -1
+teeth_lower
+  rotate: false
+  xy: 4, 895
+  size: 953, 278
+  orig: 953, 278
+  offset: 0, 0
+  index: -1
+teeth_upper
+  rotate: false
+  xy: 965, 895
+  size: 968, 273
+  orig: 968, 273
+  offset: 0, 0
+  index: -1
+jaw_upper
+  rotate: false
+  xy: 4, 1181
+  size: 554, 265
+  orig: 554, 265
+  offset: 0, 0
+  index: -1
+tongue
+  rotate: false
+  xy: 566, 1181
+  size: 347, 253
+  orig: 347, 253
+  offset: 0, 0
+  index: -1
+roots
+  rotate: false
+  xy: 921, 1181
+  size: 593, 234
+  orig: 593, 234
+  offset: 0, 0
+  index: -1
+lid_right
+  rotate: false
+  xy: 1522, 1181
+  size: 405, 224
+  orig: 405, 224
+  offset: 0, 0
+  index: -1
+lid_left
+  rotate: false
+  xy: 4, 1454
+  size: 374, 219
+  orig: 374, 219
+  offset: 0, 0
+  index: -1
+saliva_small
+  rotate: false
+  xy: 386, 1454
+  size: 87, 214
+  orig: 87, 214
+  offset: 0, 0
+  index: -1
+brow_right
+  rotate: false
+  xy: 481, 1454
+  size: 411, 181
+  orig: 411, 181
+  offset: 0, 0
+  index: -1
+eye_left
+  rotate: false
+  xy: 900, 1454
+  size: 367, 179
+  orig: 367, 179
+  offset: 0, 0
+  index: -1
+iris_left
+  rotate: false
+  xy: 1275, 1454
+  size: 120, 174
+  orig: 120, 174
+  offset: 0, 0
+  index: -1
+eye_right
+  rotate: false
+  xy: 1403, 1454
+  size: 396, 171
+  orig: 396, 171
+  offset: 0, 0
+  index: -1
+brow_left
+  rotate: false
+  xy: 4, 1681
+  size: 407, 171
+  orig: 407, 171
+  offset: 0, 0
+  index: -1
+iris_right
+  rotate: false
+  xy: 419, 1681
+  size: 112, 166
+  orig: 112, 166
+  offset: 0, 0
+  index: -1

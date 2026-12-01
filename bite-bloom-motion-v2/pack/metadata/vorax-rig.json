@@ -1,0 +1,558 @@
+{
+  "version": 2,
+  "spine": "4.2",
+  "bones": 30,
+  "parts": {
+    "jaw_upper": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        10,
+        60,
+        564,
+        325
+      ],
+      "width": 554,
+      "height": 265,
+      "alpha": "straight"
+    },
+    "jaw_lower": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        430,
+        29,
+        888,
+        409
+      ],
+      "width": 458,
+      "height": 380,
+      "alpha": "straight"
+    },
+    "mouth_back": {
+      "sourceSheet": "source/vorax-mouth-correction-sheet.png",
+      "sourceRect": [
+        36,
+        998,
+        989,
+        1381
+      ],
+      "width": 953,
+      "height": 383,
+      "alpha": "straight"
+    },
+    "stem": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        113,
+        385,
+        389,
+        890
+      ],
+      "width": 276,
+      "height": 505,
+      "alpha": "straight"
+    },
+    "leaf_left": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        410,
+        479,
+        828,
+        823
+      ],
+      "width": 418,
+      "height": 344,
+      "alpha": "straight"
+    },
+    "leaf_right": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        847,
+        477,
+        1254,
+        847
+      ],
+      "width": 407,
+      "height": 370,
+      "alpha": "straight"
+    },
+    "roots": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        0,
+        978,
+        593,
+        1212
+      ],
+      "width": 593,
+      "height": 234,
+      "alpha": "straight"
+    },
+    "tendril": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        559,
+        863,
+        871,
+        1214
+      ],
+      "width": 312,
+      "height": 351,
+      "alpha": "straight"
+    },
+    "tongue": {
+      "sourceSheet": "source/vorax-structure-sheet.png",
+      "sourceRect": [
+        890,
+        942,
+        1237,
+        1195
+      ],
+      "width": 347,
+      "height": 253,
+      "alpha": "straight"
+    },
+    "teeth_upper": {
+      "sourceSheet": "source/vorax-mouth-correction-sheet.png",
+      "sourceRect": [
+        27,
+        193,
+        995,
+        466
+      ],
+      "width": 968,
+      "height": 273,
+      "alpha": "straight"
+    },
+    "teeth_lower": {
+      "sourceSheet": "source/vorax-mouth-correction-sheet.png",
+      "sourceRect": [
+        39,
+        606,
+        992,
+        884
+      ],
+      "width": 953,
+      "height": 278,
+      "alpha": "straight"
+    },
+    "eye_left": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        865,
+        115,
+        1232,
+        294
+      ],
+      "width": 367,
+      "height": 179,
+      "alpha": "straight"
+    },
+    "eye_right": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        30,
+        430,
+        426,
+        601
+      ],
+      "width": 396,
+      "height": 171,
+      "alpha": "straight"
+    },
+    "iris_left": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        577,
+        437,
+        697,
+        611
+      ],
+      "width": 120,
+      "height": 174,
+      "alpha": "straight"
+    },
+    "iris_right": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        989,
+        438,
+        1101,
+        604
+      ],
+      "width": 112,
+      "height": 166,
+      "alpha": "straight"
+    },
+    "brow_left": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        15,
+        687,
+        422,
+        858
+      ],
+      "width": 407,
+      "height": 171,
+      "alpha": "straight"
+    },
+    "brow_right": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        428,
+        687,
+        839,
+        868
+      ],
+      "width": 411,
+      "height": 181,
+      "alpha": "straight"
+    },
+    "lid_left": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        853,
+        680,
+        1227,
+        899
+      ],
+      "width": 374,
+      "height": 219,
+      "alpha": "straight"
+    },
+    "lid_right": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        31,
+        968,
+        436,
+        1192
+      ],
+      "width": 405,
+      "height": 224,
+      "alpha": "straight"
+    },
+    "saliva_big": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        529,
+        888,
+        760,
+        1239
+      ],
+      "width": 231,
+      "height": 351,
+      "alpha": "straight"
+    },
+    "saliva_small": {
+      "sourceSheet": "source/vorax-face-sheet.png",
+      "sourceRect": [
+        997,
+        969,
+        1084,
+        1183
+      ],
+      "width": 87,
+      "height": 214,
+      "alpha": "straight"
+    }
+  },
+  "placements": {
+    "stem": {
+      "bone": "root",
+      "rect": [
+        -92,
+        50,
+        282,
+        540
+      ],
+      "mesh": true,
+      "weightedChain": [
+        "stem_lower",
+        "stem_upper"
+      ]
+    },
+    "leaf_left": {
+      "bone": "root",
+      "rect": [
+        -310,
+        207,
+        290,
+        234
+      ],
+      "mesh": true,
+      "weightedChain": [
+        "leaf_left_root",
+        "leaf_left_mid",
+        "leaf_left_tip"
+      ]
+    },
+    "leaf_right": {
+      "bone": "root",
+      "rect": [
+        50,
+        220,
+        300,
+        274
+      ],
+      "mesh": true,
+      "weightedChain": [
+        "leaf_right_root",
+        "leaf_right_mid",
+        "leaf_right_tip"
+      ]
+    },
+    "tendril": {
+      "bone": "root",
+      "rect": [
+        140,
+        695,
+        220,
+        245
+      ],
+      "mesh": true,
+      "weightedChain": [
+        "tendril_root",
+        "tendril_mid",
+        "tendril_tip"
+      ]
+    },
+    "mouth_back": {
+      "bone": "head",
+      "rect": [
+        -245,
+        505,
+        420,
+        232
+      ],
+      "mesh": false
+    },
+    "tongue": {
+      "bone": "root",
+      "rect": [
+        -230,
+        395,
+        290,
+        203
+      ],
+      "mesh": true,
+      "weightedChain": [
+        "tongue_base",
+        "tongue_tip",
+        "tongue_tip"
+      ]
+    },
+    "eye_left": {
+      "bone": "eye_left",
+      "rect": [
+        -150,
+        610,
+        105,
+        52
+      ],
+      "mesh": false
+    },
+    "eye_right": {
+      "bone": "eye_right",
+      "rect": [
+        -38,
+        610,
+        105,
+        50
+      ],
+      "mesh": false
+    },
+    "iris_left": {
+      "bone": "iris_left",
+      "rect": [
+        -102,
+        617,
+        12,
+        18
+      ],
+      "mesh": false
+    },
+    "iris_right": {
+      "bone": "iris_right",
+      "rect": [
+        7,
+        616,
+        12,
+        18
+      ],
+      "mesh": false
+    },
+    "brow_left": {
+      "bone": "brow_left",
+      "rect": [
+        -147,
+        632,
+        110,
+        45
+      ],
+      "mesh": false
+    },
+    "brow_right": {
+      "bone": "brow_right",
+      "rect": [
+        -36,
+        632,
+        112,
+        45
+      ],
+      "mesh": false
+    },
+    "lid_left": {
+      "bone": "eye_left",
+      "rect": [
+        -153,
+        607,
+        111,
+        64
+      ],
+      "mesh": false
+    },
+    "lid_right": {
+      "bone": "eye_right",
+      "rect": [
+        -41,
+        606,
+        111,
+        65
+      ],
+      "mesh": false
+    },
+    "teeth_upper": {
+      "bone": "jaw_upper",
+      "rect": [
+        -295,
+        630,
+        455,
+        142
+      ],
+      "mesh": false
+    },
+    "teeth_lower": {
+      "bone": "jaw_lower",
+      "rect": [
+        -230,
+        485,
+        415,
+        119
+      ],
+      "mesh": false
+    },
+    "jaw_lower": {
+      "bone": "jaw_lower",
+      "rect": [
+        -250,
+        440,
+        430,
+        358
+      ],
+      "mesh": false
+    },
+    "jaw_upper": {
+      "bone": "jaw_upper",
+      "rect": [
+        -305,
+        680,
+        525,
+        235
+      ],
+      "mesh": false
+    },
+    "saliva_big": {
+      "bone": "root",
+      "rect": [
+        -192,
+        308,
+        110,
+        171
+      ],
+      "mesh": true,
+      "weightedChain": [
+        "saliva_big_root",
+        "saliva_big_tip",
+        "saliva_big_tip"
+      ]
+    },
+    "saliva_small": {
+      "bone": "root",
+      "rect": [
+        -14,
+        395,
+        25,
+        67
+      ],
+      "mesh": true,
+      "weightedChain": [
+        "saliva_small_root",
+        "saliva_small_tip",
+        "saliva_small_tip"
+      ]
+    },
+    "roots": {
+      "bone": "roots",
+      "rect": [
+        -235,
+        -20,
+        470,
+        180
+      ],
+      "mesh": false
+    }
+  },
+  "groundOrigin": [
+    0,
+    0
+  ],
+  "headHingeSetup": [
+    140,
+    600
+  ],
+  "mouthContactLocal": [
+    -398,
+    20
+  ],
+  "mouthContactAtPeak": [
+    -258,
+    620
+  ],
+  "contactBone": "mouth_contact",
+  "aim": {
+    "bone": "aim",
+    "ik": "head_aim",
+    "stemOrigin": [
+      0,
+      100
+    ],
+    "maxReach": 524.1796,
+    "contactHeadRotation": 0,
+    "clampScale": 1,
+    "note": "Convert the supplied cell to skeleton-local y-up coordinates. Hinge = contact - mouthContactLocal. The helper clamps reach and returns the actual reachable contact; outside reach, reposition the host or use target feedback."
+  },
+  "loops": {
+    "idle": 6,
+    "blink_loop": 6,
+    "look_loop": 6,
+    "restless_loop": 3.6,
+    "sleep_loop": 6,
+    "anticipation_loop": 2.4,
+    "celebrate_loop": 3
+  },
+  "oneShots": {
+    "attack": 1.8,
+    "wake": 0.75,
+    "blink": 0.28,
+    "gulp": 0.65,
+    "settle": 0.6
+  },
+  "events": {
+    "attack_start": 0.3,
+    "attack_peak": 0.72,
+    "gulp": 0.95,
+    "return_to_idle": 1.55
+  },
+  "artProvenance": "Hidden surfaces reconstructed with built-in image generation; exported parts are unpainted crops. The design is a faithful reconstruction, not pixel-identical to the original.",
+  "scope": "Independent jaws, teeth, sclera, pupils, brows, closed lids, tongue, two arm leaves, top tendril and two saliva strands. Weighted articulated stem with two-bone IK, mouth contact socket and weighted mouth-interior clipping."
+}

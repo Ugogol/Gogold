@@ -31,21 +31,26 @@
 
 	propsSyncEffect({ props, target: emitter, ignore: ['emit'] });
 
+	// [DIVERGENCE GOGOLD] `emit={false}` arrête l'émission (les particules en
+	// vol finissent leur vie) ; auparavant, une fois lancé, l'émetteur ne
+	// s'arrêtait qu'au démontage.
 	$effect(() => {
 		if (props.emit) emitter.init(updatedConfig);
+		else emitter.emit = false;
 	});
 
-	if (context.stateApp.pixiApplication) {
-		context.stateApp.pixiApplication.ticker.add(() => {
-			if (context.stateApp.pixiApplication) {
-				const deltaUpdate =
-					context.stateApp.pixiApplication.ticker.deltaMS * (props.emitSpeed || 0.00234);
-				emitter.update(deltaUpdate);
-			}
-		});
-	}
+	// [DIVERGENCE GOGOLD] La mise à jour est RETIRÉE du ticker au démontage.
+	// Sans cela, chaque émetteur détruit restait appelé à chaque image : les
+	// rappels s'accumulaient au fil de la partie (un par bait, par bandeau…) et
+	// le framerate baissait progressivement.
+	const ticker = context.stateApp.pixiApplication?.ticker;
+	const update = () => {
+		if (ticker) emitter.update(ticker.deltaMS * (props.emitSpeed || 0.00234));
+	};
+	ticker?.add(update);
 
 	onDestroy(() => {
+		ticker?.remove(update);
 		emitter.emit = false;
 		emitter.destroy();
 	});

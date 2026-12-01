@@ -1,0 +1,79 @@
+[
+  {
+    "id": "spin-idle",
+    "source": "button-states.png",
+    "sourceRect": [
+      0,
+      0,
+      543,
+      724
+    ],
+    "stateIndex": 0
+  },
+  {
+    "id": "spin-hover",
+    "source": "button-states.png",
+    "sourceRect": [
+      543,
+      0,
+      1086,
+      724
+    ],
+    "stateIndex": 1
+  },
+  {
+    "id": "spin-pressed",
+    "source": "button-states.png",
+    "sourceRect": [
+      1086,
+      0,
+      1629,
+      724
+    ],
+    "stateIndex": 2
+  },
+  {
+    "id": "spin-disabled",
+    "source": "button-states.png",
+    "sourceRect": [
+      1629,
+      0,
+      2172,
+      724
+    ],
+    "stateIndex": 3
+  },
+  {
+    "id": "control-replay",
+    "source": "replay.png",
+    "sourceRect": [
+      0,
+      0,
+      591,
+      887
+    ],
+    "stateIndex": 0
+  },
+  {
+    "id": "control-history",
+    "source": "replay.png",
+    "sourceRect": [
+      591,
+      0,
+      1183,
+      887
+    ],
+    "stateIndex": 1
+  },
+  {
+    "id": "control-menu",
+    "source": "replay.png",
+    "sourceRect": [
+      1183,
+      0,
+      1774,
+      887
+    ],
+    "stateIndex": 2
+  }
+]

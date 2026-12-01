@@ -1,0 +1,29 @@
+{
+	"books": {
+		"math-base-no-win": "c98af62e9c5720ecbeec06f17b012d64b85b823a54a3ef8b6a8a75dd450b2135",
+		"math-simple-cluster": "408519690c30c34af8fa79587ba76f5312b634b8e099d820c54eab58533a9ee5",
+		"math-multi-cascade": "1bf8a760c2cc274f9135eb6ff4f5188b1139a8ce1eaa61d230f0470df43aed0e",
+		"math-wild-connection": "5dc1af32890923081b8dee2eb88b42f91f38677644ff87873bdcb75e119ed322",
+		"math-multipliers": "c46d4ba98ee4d698f4438e4b59ac58b95c18c8c239c440d3549eaa292e803de9",
+		"math-bonus-trigger": "61ecae8e5cabb40f2ae44563b3776f3b06d9f3091e25823e4a3162bf1300713f",
+		"math-super-bonus": "28a3f87e4a415b57c76bbfd3ae0a8c558ab8db3b522e365b405b88a2d0efc596",
+		"math-free-spins": "49f83415cf849eef167ee5b3f7c41dd2c6a9a09aabc505782f181d61ca0622d4",
+		"math-retrigger": "80a82974ada721d380fbba0045d7cef40355c76457ace8577185091b84859f19",
+		"math-rage": "ef3bc31ef6e81a5d7b23109d5cc14e3ddd20e9c19dd43a57fa9eb4ebe1fb3dee",
+		"math-snake": "33bd4a7e7cf94dbebbd284c4c395fcfdaee36cdaf02fad628db846fafc03a258",
+		"math-split": "d608332c0fce330eb8e218fd4e102812229b263ae2b908cfe67de1e6a3504f66",
+		"v14-zero": "be77bd3715b56b6c9b74973a4410fcb5b389d2c7f9ebbc4abaaed552c4f54325",
+		"v14-basegame": "9122f8ce79a7aa841964a26cef75e5af4baa8fcdf8af4627ef4c8760e1755fa9",
+		"v14-freegame-low": "b25e230e29c837870c65c80bf41816faef3ec142a6abe544207d0d3ecc510af3",
+		"v14-freegame-medium": "b1611a719f86a4b384502bf1f050fd494f9e311c433202c103c8a08abb32674c",
+		"v14-freegame-medium-long": "92360a37cd80e101d37f25edb01a2a8084fd4c26a5f59b2118da68efb631f3d1",
+		"v14-freegame-high": "0a4a03cdeb3b6de63a9c9a4c6a3f7cad50d47137d62b4d4fb951f422c984ebb0",
+		"v14-freegame-mega": "b973d387509026d75a6a2afb9c1345af2dd5299921183d088b6b03cf4b33f0b7",
+		"v14-wincap": "b3e2dcf1c32f830e01fede22580105536bb03cb0b86c3b0911a6766670cc3ae5",
+		"buy-low": "f53e3f0622d37f716f5feda10427e1a5c1a2776f3258d737ba9833837052eaec",
+		"buy-medium": "8d4d852ee645a62067260b58bcb44a0adb19185c7a07a0e538231c686ff96fbd",
+		"buy-high": "0aba6a193007e62e3893d3b4eed7bc298e176af56ae98da4a6aaa68317d60f58",
+		"buy-mega": "7c5414cd4050b14ab645b7df4a1f379a4d158132fa8bc3d8d8e86e6c562d5689",
+		"buy-wincap": "e08fba4a1bf77099a6630504761ad763fb2b3764e34cd0db16a4761204aa2e00"
+	}
+}
