@@ -197,6 +197,10 @@ Réglages de la session fictive, pour vérifier l'affichage :
 ?book=true&balance=50       solde de départ
 ```
 
+EYE SEE YOU reprend ce pilote, sans le panneau de scénarios :
+`pnpm --filter=eye-see-you run sync:real-books`, puis `?book=true`. Ses
+réserves suivent les modes Math (`base`, `eveil`, `convergence`, `eclipse`).
+
 Les scripts de capture (Playwright) ouvrent les fenêtres du SDK par
 `window.__gogoldDev.stateModal.modal = { name: 'betAmountMenu' }` — exposé par
 le pilote, donc en DEV uniquement.

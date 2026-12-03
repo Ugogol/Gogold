@@ -1,0 +1,14 @@
+{
+	"_comment": [
+		"Stock du pilote de pari local (?book=true) — DEV uniquement.",
+		"VRAIS books des fichiers de publication Math, tirés par tooling/debug/pick-real-books.py.",
+		"Régénérer après chaque simulation : pnpm --filter=eye-see-you run sync:real-books"
+	],
+	"scenarios": [],
+	"pools": [
+		{ "name": "base", "mode": "base", "sample": 80, "seed": 1 },
+		{ "name": "eveil", "mode": "eveil", "sample": 12, "seed": 2 },
+		{ "name": "convergence", "mode": "convergence", "sample": 12, "seed": 3 },
+		{ "name": "eclipse", "mode": "eclipse", "sample": 12, "seed": 4 }
+	]
+}

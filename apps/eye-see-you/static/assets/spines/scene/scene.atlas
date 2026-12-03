@@ -1,0 +1,110 @@
+yeux-follets.webp
+size: 1280,1690
+filter: Linear,Linear
+pma: false
+droit_blanc
+bounds: 2,2,313,220
+gauche_blanc
+bounds: 318,2,313,220
+halo_bleu_or
+bounds: 634,2,351,196
+halo_corail
+bounds: 632,202,351,196
+halo_menthe
+bounds: 2,226,351,196
+follet_droit_haut_bleu_or
+bounds: 988,2,163,170
+follet_droit_haut_corail
+bounds: 986,176,163,170
+follet_droit_haut_menthe
+bounds: 356,226,163,170
+follet_droit_haut_violet
+bounds: 984,350,163,170
+droit_iris
+bounds: 354,400,150,167
+gauche_iris
+bounds: 507,402,150,167
+halo_follet_droit_haut
+bounds: 660,402,159,164
+droit_paupiere_haute
+bounds: 2,426,313,157
+droit_paupiere_haute_bleu_or
+bounds: 822,524,313,157
+droit_paupiere_haute_corail
+bounds: 318,573,313,157
+droit_paupiere_haute_menthe
+bounds: 634,685,313,157
+gauche_paupiere_haute
+bounds: 950,685,313,152
+gauche_paupiere_haute_bleu_or
+bounds: 2,734,313,152
+gauche_paupiere_haute_corail
+bounds: 948,841,313,152
+gauche_paupiere_haute_menthe
+bounds: 318,846,313,152
+gauche_paupiere_basse
+bounds: 634,997,313,137
+gauche_paupiere_basse_bleu_or
+bounds: 950,997,313,137
+gauche_paupiere_basse_corail
+bounds: 2,1002,313,137
+gauche_paupiere_basse_menthe
+bounds: 318,1138,313,137
+droit_paupiere_basse
+bounds: 634,1138,313,135
+droit_paupiere_basse_bleu_or
+bounds: 950,1138,313,135
+droit_paupiere_basse_corail
+bounds: 632,1277,313,135
+droit_paupiere_basse_menthe
+bounds: 948,1277,313,135
+halo_follet_droit_bas
+bounds: 2,1143,149,129
+follet_droit_bas_bleu_or
+bounds: 154,1143,151,126
+follet_droit_bas_corail
+bounds: 152,1273,151,126
+follet_droit_bas_menthe
+bounds: 306,1279,151,126
+follet_droit_bas_violet
+bounds: 460,1279,151,126
+halo_follet_gauche_bas
+bounds: 2,1276,131,107
+follet_lueur
+bounds: 2,1387,102,102
+follet_onde
+bounds: 107,1403,102,102
+follet_gauche_bas_bleu_or
+bounds: 212,1409,130,99
+follet_gauche_bas_corail
+bounds: 345,1409,130,99
+follet_gauche_bas_menthe
+bounds: 478,1409,130,99
+follet_gauche_bas_violet
+bounds: 611,1416,130,99
+halo_follet_gauche_haut
+bounds: 744,1416,185,96
+droit_pupille
+bounds: 932,1416,57,92
+gauche_pupille
+bounds: 992,1416,57,92
+feu_bleu_or
+bounds: 1052,1416,169,89
+feu_corail
+bounds: 2,1509,169,89
+feu_menthe
+bounds: 1050,1509,169,89
+follet_gauche_haut_bleu_or
+bounds: 174,1512,196,86
+follet_gauche_haut_corail
+bounds: 373,1512,196,86
+follet_gauche_haut_menthe
+bounds: 742,1516,196,86
+follet_gauche_haut_violet
+bounds: 2,1602,196,86
+follet_etoile
+bounds: 941,1512,63,76
+droit_reflet
+bounds: 1224,1416,41,41
+gauche_reflet
+bounds: 1222,1461,41,41

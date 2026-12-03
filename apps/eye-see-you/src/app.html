@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
+		<!-- Zoom désactivé : un double-tap sur mobile ne doit jamais agrandir le jeu (règle Engine #223). -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		%sveltekit.head%
+		<!--
+			Aucun défilement, à aucune taille (règle Engine #227) : html et body tiennent
+			l'écran, et le canvas est un bloc — en ligne, il laissait 4 px sous lui, de
+			quoi faire défiler la page.
+		-->
+		<style>
+			html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+			canvas { display: block; }
+		</style>
+	</head>
+	<body style="margin: 0; padding: 0; overflow: hidden; background-color: black">
+		<div>%sveltekit.body%</div>
+	</body>
+</html>

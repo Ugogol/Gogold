@@ -1,0 +1,137 @@
+{
+  "states": [
+    "violet",
+    "menthe",
+    "corail",
+    "bleu_or"
+  ],
+  "palettes": [
+    [
+      "fond_violet",
+      "fond_menthe",
+      "fond_corail",
+      "fond_bleu_or"
+    ],
+    [
+      "gauche_paupiere_haute",
+      "gauche_paupiere_haute_menthe",
+      "gauche_paupiere_haute_corail",
+      "gauche_paupiere_haute_bleu_or"
+    ],
+    [
+      "gauche_paupiere_basse",
+      "gauche_paupiere_basse_menthe",
+      "gauche_paupiere_basse_corail",
+      "gauche_paupiere_basse_bleu_or"
+    ],
+    [
+      "droit_paupiere_haute",
+      "droit_paupiere_haute_menthe",
+      "droit_paupiere_haute_corail",
+      "droit_paupiere_haute_bleu_or"
+    ],
+    [
+      "droit_paupiere_basse",
+      "droit_paupiere_basse_menthe",
+      "droit_paupiere_basse_corail",
+      "droit_paupiere_basse_bleu_or"
+    ]
+  ],
+  "eyes": {
+    "gauche": {
+      "aim": "gauche_iris",
+      "origin": [
+        271,
+        466
+      ]
+    },
+    "droit": {
+      "aim": "droit_iris",
+      "origin": [
+        1402,
+        464
+      ]
+    }
+  },
+  "timings": {
+    "menthe": {
+      "enter": 0.34,
+      "release": 0.4
+    },
+    "corail": {
+      "enter": 0.24,
+      "release": 0.37
+    },
+    "bleu_or": {
+      "enter": 0.27,
+      "release": 0.47
+    }
+  },
+  "halos": [
+    "halo_menthe",
+    "halo_corail",
+    "halo_bleu_or"
+  ],
+  "wisps": [
+    {
+      "id": "gauche_haut",
+      "eye": "gauche",
+      "home": [
+        354,
+        172
+      ],
+      "bounds": [
+        169,
+        105,
+        414,
+        213
+      ],
+      "heading": 0
+    },
+    {
+      "id": "gauche_bas",
+      "eye": "gauche",
+      "home": [
+        326,
+        791
+      ],
+      "bounds": [
+        289,
+        734,
+        451,
+        858
+      ],
+      "heading": -159
+    },
+    {
+      "id": "droit_haut",
+      "eye": "droit",
+      "home": [
+        1443,
+        151
+      ],
+      "bounds": [
+        1289,
+        42,
+        1493,
+        254
+      ],
+      "heading": -35
+    },
+    {
+      "id": "droit_bas",
+      "eye": "droit",
+      "home": [
+        1351,
+        783
+      ],
+      "bounds": [
+        1221,
+        697,
+        1410,
+        855
+      ],
+      "heading": -34
+    }
+  ]
+}
