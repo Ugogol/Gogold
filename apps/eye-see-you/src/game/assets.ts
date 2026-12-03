@@ -6,8 +6,8 @@ import { gogoldUiAssets } from 'gogold-ui';
  * SQUELETTE : seule la scène des pouvoirs est livrée (fond, yeux, follets —
  * `src/game/scene/README.md`). Les symboles sont dessinés en attendant la DA.
  *
- * Les deux squelettes partagent `scene.atlas` ; Pixi ne charge l'atlas et sa
- * page `yeux-follets.webp` qu'une fois. Le fond est une image CODÉE : le shader
+ * Les deux squelettes partagent `scene.atlas` ; Pixi ne charge l'atlas et ses
+ * quatre pages `yeux-follets-0N.webp` qu'une fois. Le fond est une image CODÉE : le shader
  * de la scène la restitue en violet, vert, rouge ou bleu. Ne jamais la
  * recompresser ni lui appliquer de profil sRGB.
  */

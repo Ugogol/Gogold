@@ -3,6 +3,16 @@
 Fichiers repris TELS QUELS de la livraison du 2026-12-02 (dossier
 `STARE_BACK_Runtime`, `src/scene/` et `assets/scene/`) :
 
+Le 2026-12-03, la livraison `EYE_SEE_YOU_Runtime_HD` a remplacé les images
+seules (modules et JSON identiques à l'octet) : fond en 3340×1864 (2× le cadre
+1670×932) et atlas à 4 pages, yeux et follets à 2× leurs attachements. Coût
+GPU annoncé : ~63 Mio en RGBA8. Sources archivées dans
+`source-assets/eye-see-you/animations/EYE_SEE_YOU_Runtime_HD` (non versionné).
+
+Une version 4K (fond seul, 3840×2160 sans perte, 4,2 Mo) a été écartée :
++4 Mo à télécharger pour un gain visible uniquement en 4K plein écran.
+Archivée dans `source-assets/eye-see-you/animations/EYE_SEE_YOU_Runtime_4K`.
+
 | Fichier | Rôle |
 | --- | --- |
 | `follets.mjs` | contrôleur : poses des yeux, vols des quatre follets, impacts |
