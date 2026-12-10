@@ -36,6 +36,7 @@ C'est un **habillage** de l'UI du Web SDK Stake (`components-ui-pixi`,
 | `geometry.ts` | | mesures du kit en u (`KIT`) et placement des trois dispositions (`placeBar`) |
 | `parts.ts`, `stateBar` | | forme de chaque bouton, transmise de la disposition au dessin |
 | `gogoldBarBand` | `src/band.ts` | hauteur occupée par la barre, pour placer le plateau au-dessus (0 en petite scène couchée) |
+| `gogoldSideBand` | `src/band.ts` | largeur occupée de chaque côté en petite scène couchée, pour que le plateau ne passe pas sous les montants (0 sinon) |
 | `gogoldUiAssets` | `src/assets.ts` | point de montage des textures du kit — vide aujourd'hui, la barre est dessinée |
 
 Comment une pièce rectangulaire tient dans un bouton Stake carré : la
@@ -89,7 +90,8 @@ jeu (pas d'import Vite : le build l'intégrerait en `data:`). Format :
 `docs/ASSETS.md` § 2.
 
 Plateau : réserver `gogoldBarBand(stateLayoutDerived)` (unités standard) au
-bas de l'écran. Exemple complet : `apps/bite-bloom` (`Game.svelte`,
+bas de l'écran, et `gogoldSideBand(stateLayoutDerived)` de chaque côté en petite
+scène couchée (exemple : `apps/eye-see-you`). Exemple complet : `apps/bite-bloom` (`Game.svelte`,
 `game/betModes.ts` → `BUY_OFFERS`, `game/stateGame.svelte.ts` → `gameBarBand`).
 
 Divergences Stake utilisées : `docs/FRONTEND.md` § « Habiller l'UI Stake ».
