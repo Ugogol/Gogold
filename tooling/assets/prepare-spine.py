@@ -19,7 +19,9 @@ Deux options pour les Spines livrés en basse définition ou « par poses » :
       puis s'efface (slot fantôme `<slot>__prev`, juste derrière). Un
       changement sec de pose se lisait comme une saccade.
 
-Le dossier livré contient `<nom>.json`, `<nom>.atlas` et sa page. Pour les
+Le dossier livré contient `<nom>.json`, `<nom>.atlas` et sa ou ses pages (sans
+`--upscale`, toutes les pages de l'atlas sont réduites, chacune sous son nom
+livré en `.webp`). Pour les
 premiums, qui demandent en plus `idle` / `land` / `clear`, voir `premium-spine.py`.
 """
 
@@ -248,19 +250,26 @@ def main():
     json.dump(data, open(os.path.join(args.out, f"{name}.json"), "w", encoding="utf-8"), separators=(",", ":"))
 
     atlas = open(os.path.join(args.src, f"{name}.atlas"), encoding="utf-8").read().replace("\r\n", "\n")
-    page = atlas.strip().split("\n")[0].strip()
-    webp = page.rsplit(".", 1)[0] + ".webp"
+    # Pages : la première ligne, puis toute ligne qui suit une ligne vide (format 4.x).
+    pages = [block.split("\n")[0].strip() for block in atlas.strip().split("\n\n")]
     if args.upscale:
+        if len(pages) > 1:
+            raise SystemExit(f"{name} : --upscale ne gère qu'une page ({len(pages)} livrées)")
+        page, webp = pages[0], pages[0].rsplit(".", 1)[0] + ".webp"
         atlas, size = upscale_page(args.src, page, atlas, args.upscale, args.esrgan, args.out, webp)
         before = Image.open(os.path.join(args.src, page)).size
+        print(f"{name}: texture {before} -> {size}, {os.path.getsize(os.path.join(args.out, webp)) // 1024} Ko")
     else:
-        image = Image.open(os.path.join(args.src, page)).convert("RGBA")
-        before = image.size
-        size = (round(image.width * args.scale), round(image.height * args.scale))
-        image.resize(size, Image.LANCZOS).save(os.path.join(args.out, webp), "WEBP", quality=90, method=6, alpha_quality=100)
-        atlas = scale_atlas(atlas.replace(page, webp, 1), args.scale)
+        # Chaque page garde son nom livré, en .webp : l'atlas les nomme toutes.
+        for page in pages:
+            webp = page.rsplit(".", 1)[0] + ".webp"
+            image = Image.open(os.path.join(args.src, page)).convert("RGBA")
+            size = (round(image.width * args.scale), round(image.height * args.scale))
+            image.resize(size, Image.LANCZOS).save(os.path.join(args.out, webp), "WEBP", quality=90, method=6, alpha_quality=100)
+            atlas = re.sub(rf"^{re.escape(page)}$", webp, atlas, count=1, flags=re.M)
+            print(f"{name}: texture {page} {image.size} -> {size}, {os.path.getsize(os.path.join(args.out, webp)) // 1024} Ko")
+        atlas = scale_atlas(atlas, args.scale)
     open(os.path.join(args.out, f"{name}.atlas"), "w", encoding="utf-8", newline="\n").write(atlas)
-    print(f"{name}: texture {before} -> {size}, {os.path.getsize(os.path.join(args.out, webp)) // 1024} Ko")
 
 
 if __name__ == "__main__":

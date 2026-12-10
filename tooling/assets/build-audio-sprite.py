@@ -78,6 +78,11 @@ def main() -> None:
     parser.add_argument("--ffmpeg", required=True, help="exécutable ffmpeg (libvorbis + libmp3lame)")
     parser.add_argument("--ogg-quality", default="3", help="qualité Vorbis -q:a (0-10) — 3 ≈ 112 kb/s, choisi pour le poids mobile")
     parser.add_argument("--mp3-bitrate", default="96k")  # Safari/iPhone charge le MP3 : poids mobile
+    # Pour un ffmpeg sans libvorbis ni libmp3lame (ex. build Windows minimal) :
+    # encodeur Vorbis natif (`vorbis`, expérimental) et repli AAC `.m4a`, que
+    # Safari lit aussi. Les défauts restent libvorbis + MP3.
+    parser.add_argument("--ogg-codec", default="libvorbis", choices=["libvorbis", "vorbis"])
+    parser.add_argument("--fallback", default="mp3", choices=["mp3", "m4a"])
     args = parser.parse_args()
 
     with open(args.spec, encoding="utf-8") as handle:
@@ -108,9 +113,13 @@ def main() -> None:
             target.setframerate(SAMPLE_RATE)
             target.writeframes(bytes(pcm))
 
+        ogg = ["-c:a", args.ogg_codec, "-q:a", args.ogg_quality]
+        if args.ogg_codec == "vorbis":
+            ogg += ["-strict", "-2"]
+        fallback = ["-c:a", "libmp3lame"] if args.fallback == "mp3" else ["-c:a", "aac"]
         encodes = [
-            ("sounds.ogg", ["-c:a", "libvorbis", "-q:a", args.ogg_quality]),
-            ("sounds.mp3", ["-c:a", "libmp3lame", "-b:a", args.mp3_bitrate]),
+            ("sounds.ogg", ogg),
+            (f"sounds.{args.fallback}", [*fallback, "-b:a", args.mp3_bitrate]),
         ]
         for name, codec in encodes:
             subprocess.run(
@@ -120,7 +129,7 @@ def main() -> None:
             )
 
     manifest = {
-        "src": ["./assets/audio/sounds.ogg", "./assets/audio/sounds.mp3"],
+        "src": [f"./assets/audio/{name}" for name, _ in encodes],
         "sprite": sprite,
         "config": config,
     }

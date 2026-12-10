@@ -232,7 +232,9 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		// Q: When to skip the slideDown?
 		// A: When it's preSpinning(isSpinning) and stop button is clicked(isTurbo) and is noStop is false
 		if (noStop) {
-			await slideDown();
+			// [DIVERGENCE GOGOLD] Le bouton stop écourte aussi l'anticipation : le joueur
+			// garde la main sur la durée du tour. Hors clic, rien ne change (pas de saut).
+			await interruptible.add(slideDown);
 		} else if (stateBet.isTurbo && isSpinning) {
 			// skip
 		} else {

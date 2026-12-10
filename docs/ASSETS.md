@@ -642,6 +642,197 @@ tooling/assets/build-audio-sprite.py                 WAV → sounds.ogg + sounds
 passé à l'outil par `--ffmpeg`. Les volumes reprennent ceux du lecteur du site
 (musique 0,45, effets 0,35 à 0,65) ; le site n'en fournit pas par fichier.
 
+### Banque audio — EYE SEE YOU
+
+Sons générés sur ElevenLabs (Sound Effects et Music) d'après les briefs
+`source-assets/eye-see-you/audio-brief-v1.md` (bruitages) et
+`audio-brief-music-v1.md` (musique : ré mineur, 96 BPM, boucles en mesures
+entières). Chaîne :
+
+```text
+source-assets/eye-see-you/audio-v1/{sfx,music}/<nom>_1.mp3   prises livrées
+apps/eye-see-you/scripts/process-audio.py                    → audio-v1/processed/<cue>.wav
+apps/eye-see-you/audio-sprite.json                           description de la banque
+tooling/assets/build-audio-sprite.py                         → static/assets/audio/sounds.{json,ogg,mp3}
+```
+
+Piège ElevenLabs : une prise générée avec l'option de boucle commence au
+milieu du son (queue au début, attaque au milieu) ; sa fin raccorde exactement
+à son début. Le signe : enveloppe qui décroît dès le premier échantillon, creux,
+puis attaque. `process-audio.py` la remet en ordre par rotation, sans perte
+(`rotate`). Pour un son ponctuel, générer sans l'option de boucle.
+
+`process-audio.py` rogne les silences, égalise les niveaux (RMS de la fenêtre
+de 100 ms la plus forte, crête plafonnée à −1 dBFS par un limiteur), dérive
+des variantes par transposition (4 rangs d'allumage des follets, 4 paliers de
+gros gain, d'une prise chacun), raccorde les boucles, et coupe les musiques au
+nombre exact de mesures. Les niveaux de la banque sont donc déjà égalisés :
+dans `audio-sprite.json`, `volume` ne règle que l'équilibre musique / effets.
+Le mixage par situation (bait, gros gain) est dans `AUDIO_MIX`
+(`src/game/constants.ts`).
+
+Construite avec un ffmpeg complet (libvorbis + libmp3lame), installé par
+`scoop install ffmpeg` sur le poste de travail.
+
+### Symboles et plateau — EYE SEE YOU
+
+Livraisons Spine 4.2 (`pma: false`, sans contrainte) archivées dans
+`source-assets/eye-see-you/symbols/` et `board/`. Tout le runtime est **GÉNÉRÉ**
+par `apps/eye-see-you/scripts/prepare-symbols.py`, qui renomme chaque pack
+d'après son identifiant Math puis appelle `tooling/assets/prepare-spine.py`.
+
+| Runtime | Source | Traitement |
+| --- | --- | --- |
+| `spines/symbols/{h1..h4,l1..l4}/<id>.{json,atlas,webp}` (`w` et `s` : voir « DA v2, lot 1 » ci-dessous) | « Alchimie nocturne » Highs et Lows (un geste par symbole, 2,4 à 2,7 s) | Symboles peints dans une case de 1024 unités affichée sur 120 : pages ×0,3125 (2048 × 1024 → 640 × 320, ~2,7 px par unité du jeu), WebP q90, 22 à 44 Ko chacune. Sommets des déformations arrondis au dixième d'unité (invisible : 0,03 px) : JSON 4,6 → 3,1 Mo, 581 Ko compressés |
+| `sprites/symbols/<id>.webp` | master statique 1024 de chaque livraison | 320 px : pose fixe pendant le défilement et l'arrêt (pattern d'`apps/lines`) |
+| `sprites/symbols/<id>-glow.webp` | même master | lueur de gain : silhouette élargie et floutée, dans la couleur dominante du symbole éclaircie ; 384 px pour 1,5 case, ~7 Ko |
+| `sprites/paytable/<ID>.webp` | même master | 128 px, vignettes de la table de gains |
+| `spines/board/plateau.{json,atlas,webp}` | `EYE_SEE_YOU_Plateau` (cadre laiton, `idle` 10 s, toile 680 × 648, ouverture 600 × 600) | page gardée à l'échelle 1 (déjà 2 px par unité), WebP ; fond de grille (slot `grille`, livré opaque) à 84 % par le jeu |
+
+Repos `idle` **AJOUTÉ** par le script à chaque Spine (le pack ne livre que le
+geste) : respiration lente (3,2 à 4,5 s selon le symbole) vers la pose la plus
+marquée du geste, à 30 % de son amplitude — os ET déformations de maillage —,
+lueurs à 40 %, gonflement de 3 % de tout le symbole ; le Grimoire, livré sans
+mouvement, s'incline aussi de 1,5°. Aucun changement d'image. Le repos de chaque
+canal est la PREMIÈRE IMAGE DU GESTE, pas la pose de base du squelette : le
+chaudron a son couvercle levé dans sa pose de base (c'est le geste qui le tient
+fermé). Les lueurs partent de la pose de base, éteintes. À t = 0, `idle`
+raccorde ainsi à l'image fixe des rouleaux pour les dix symboles.
+
+Côté jeu : `SYMBOL_ART` (`src/game/constants.ts`) relie identifiant, Spine,
+geste, échelle et nom. Au repos, `idle` est calé sur l'instant où la case s'est
+posée (`symbolIdle.ts`, `SymbolIdleSync.svelte`), recalé à chaque image :
+l'instance recréée au gain reprend la même pose. Au gain, le geste livré joue
+UNE fois sur la piste 1, monté en 120 ms par-dessus le repos, accéléré en turbo
+(`stateBetDerived.timeScale`, comme `apps/lines`) ; le plateau attend sa fin
+(2,4 à 2,7 s). Mise en avant du gain, à la demande : zoom ×1,22 avec léger
+dépassement, lueur de la silhouette derrière le symbole (fusion additive),
+symboles non gagnants assombris à 40 % le temps des gains (`Board.svelte`).
+Les lows sont affichés à 55 % (`LOW_SYMBOL_SCALE` ; 88 puis 72 % jugés encore trop gros)
+pour que la hiérarchie lows / highs se lise d'un coup d'œil.
+
+### DA v2, lot 1 — EYE SEE YOU (Wild, Scatter, cellFx, polices)
+
+Source : `source-assets/eye-see-you/delivery-v2/` (LECTURE SEULE ; `07`,
+`parts/`, `masters/`, `images/` ne partent jamais au runtime). Runtime
+reproductible : `prepare-symbols.py` (Spines) et `prepare-fonts.py` (polices),
+dans `apps/eye-see-you/scripts/`. Déclarés dans `src/game/assets.ts`
+(`runtimeUrl`).
+
+| Runtime | Source delivery-v2 | Traitement | Joué par |
+| --- | --- | --- | --- |
+| `spines/symbols/w/w.{json,atlas}` + 3 pages `.webp` | `03 - Symboles/WILD - Médaillon (spawn et incrust)` (`Wild_Medaillon`) | pages ×0,3125 (≈ 2,7 px / unité du jeu), WebP ; atlas MULTI-PAGES (noms livrés gardés) ; slot `multiplierSlot` AJOUTÉ par le script sur l'os livré du même nom ; `idle` dérivé de `loop` | `Symbol.svelte` via `SpineSequence` : `spawn` (0,7 s, impact Braise) → `idle` ; `incrust` (0,8 s, mix 0,08) → `idleIncrust` (2,4 s, horloge commune) ; `revive` (0,9 s, mix 0,06) ; `release` (0,6 s, mix 0,08, case vide après `releaseDone`). Events lus : `wildSeated`, `reviveBadge`, `releaseBadge`, `releaseDone` |
+| `spines/symbols/s/s.{json,atlas}` + 2 pages | `FS - Grimoire Scatter (repos fixe)` (`Scatter_FS_Grimoire`) | idem | `Symbol.svelte` : `land` (0,4 s) à l'arrêt, `anticipation` en boucle tant que le book anticipe (`reelState.anticipating`), `trigger` (1,2 s) au gain Scatter / `freeSpinTrigger`. Slot `triggerLight` : RVB seul (`SpineSlotTint`), d'après `irisNotchOn` de `palette/eyeAndHaloTones.json` (`SCATTER_TRIGGER_LIGHT`) |
+| `spines/cellFx/cellFx.{json,atlas,webp}` | `05 - Gains, pouvoirs et VFX/Cases - Multiplicateurs et pouvoirs` | page ×0,3125, 640 × 320 | `CellFx.svelte` : skins `scission` (`cut` 0,4 s → `idle`, entre les deux copies), `seal` (`land` → `idle`, case marquée), `chevron` (`lightOn` → `idle`, rouleaux 4 et 3 de la ligne marquée), `multiplierBadge` (`land` → `idle<Chaleur>`) sur le slot `multiplierSlot` du Wild |
+| `fonts/winFont.{fnt,webp}` | `06 - Polices et chiffres/winFont` (glyphes 256 px) | BMFont texte, glyphes ×0,5 (page 1024 × 1231), avances et espace de la notice | `WinAmount.svelte` (`GlyphText`, `BitmapText` Pixi) |
+| `fonts/badgeDigits{Ember,Flame,Incandescent}.fnt` + `fonts/badgeDigits.webp` | `06 - Polices et chiffres/badgeDigits/{ember,flame,incandescent}` | glyphes ×0,25, une page partagée 512 × 183 | chiffres `×N` du badge (`Symbol.svelte`) |
+
+Décisions :
+
+- **Densité des polices** : la notice prévoit des glyphes 256 px filtrés
+  linéairement ; réduits ×10 par le GPU sans mipmaps, ils crénelaient. Ils sont
+  pré-réduits (Lanczos) à leur taille d'affichage ×2 environ.
+- **Chaleur du badge** (`BADGE_HEAT_MIN`, `constants.ts`) : Flame dès ×8,
+  Incandescent dès ×20 — ordre de la DA (×2–5 braise, ×8–15 flamme, ×20–50
+  incandescent) et `heatForMultiplier` de `playCellFx.mjs` livré.
+- **Glyphes manquants** (`! · → / :`, minuscules, certaines devises) :
+  `fontCovers` bascule le texte entier sur le rendu `Text` existant.
+- **Wilds incrustés fixes** pendant la rotation des free spins :
+  `stateGame.pinnedWilds` + `PinnedWilds.svelte` (pattern `PinnedWild` de
+  BITE BLOOM, en liste) ; les Wilds incrustés des rouleaux sont masqués
+  pendant ce temps (`ReelSymbol.svelte`).
+- **Scission** : le symbole est rendu DEUX fois (`SPLIT_SCALE` 0,62,
+  `SPLIT_OFFSET` 0,24), les copies s'écartent pendant `cut`. Un Wild coupé
+  porte deux badges : la Math compte la case deux fois, même multiplicateur.
+- `IncrustFx.svelte` et la lueur corail de `Symbol.svelte` sont retirés,
+  remplacés par les clips livrés.
+- `tooling/assets/prepare-spine.py` accepte désormais un atlas multi-pages
+  (hors `--upscale`, qui refuse plus d'une page).
+
+### DA v2, lot 4 — EYE SEE YOU (yeux P1–P3)
+
+Source : `delivery-v2/01 - Scène et yeux/` (LECTURE SEULE) et le rig local
+archivé `source-assets/eye-see-you/animations/EYE_SEE_YOU_Impact_V2_Runtime/assets/scene/`.
+Runtime **GÉNÉRÉ** par `apps/eye-see-you/scripts/prepare-eyes.mjs` (Node) :
+noyau P1 vérifié identique au rig local, clips P1 ajoutés, puis
+`mergeEyeRig` / `mergeEyeAtlas` / `mergeStareClips` de la livraison, importés
+tels quels. Le rig obtenu est identique au rig complet livré (os, slots, skins,
+clips).
+
+| Runtime | Traitement | Joué par |
+| --- | --- | --- |
+| `spines/scene/yeux.json` (2,1 Mo, ~220 Ko gzip) | rig local + `blink`, `widen`, `dilate`, `stareCamera`, `eclipse`, `lookColumn3..5` (P1), `irisNotch1..3`, `irisReset`, `ascend` (P2), `stareOpen/Hold/CloseSlow/CloseSnap` (P3) ; slot de contrôle `fond_bonus` (sans attachement) AJOUTÉ avant `fond_eclipse` : son alpha est le poids de la palette Graphite | contrôleurs livrés `src/game/scene/controller/folletsPhase{One,Two,Three}.mjs`, qui enveloppent le contrôleur existant (`SceneDirector.svelte`) |
+| `spines/scene/irisNotches.webp`, `eclipseEyes.webp` + leurs blocs dans `scene.atlas` | pages livrées gardées à l'échelle 1 (`prepare-spine.py --scale 1`) : peintes au double du repère de la scène, comme `yeux-follets-0N` | idem |
+
+Côté jeu (`bookEventHandlerMap.ts`, `SceneDirector.svelte`, `BaitDirector.svelte`) :
+`notch(n)` sur `eyeMeter`, `notch(n, {instant:true})` à la reprise et au
+déclenchement, `react('ascend')` sur `tierUp`, `setEclipse` au palier Éclipse,
+Graphite (`fond_bonus`, fondu 0,6 s) pendant les free spins, `stare('open')`
+puis `closeSlow` / `closeSnap` puis `clear` pour FACE-À-FACE, `widen` sur un
+gros gain, `blink` déjà porté par l'`idle` livré. Bait d'anticipation :
+`widen` → `dilate` → `lookColumn<n>` (voir `docs/FRONTEND.md`).
+
+Décisions :
+
+- **`dilate` appliqué en ADDITIF par le jeu** (MixBlend add, temps et poids
+  pilotés) : `react('dilate')` remplacerait le `look` sur la même piste P1.
+- **`look` n'existe que pour les colonnes 3 à 5** : c'est ce que livre la P1, et
+  l'anticipation Math ne commence jamais avant la colonne 3.
+- **Deux correctifs GOGOLD dans les modules livrés de la scène**
+  (`src/game/scene/README.md`) : `fond-pixi.mjs` accepte un lecteur de palette
+  en 4e paramètre (celui de la P2, Graphite comprise) ; `follets.mjs` expose
+  `still(amount)` (follets figés pendant le bait). Les modules `controller/` et
+  `palette/` sont copiés sans modification.
+- `tsconfig.json` exclut `src/game/scene/**/*.mjs` (modules livrés, JS non typé) ;
+  leurs types sont déclarés dans les `.d.mts` voisins.
+
+### DA v2, lot 5 — EYE SEE YOU (panneaux, logo)
+
+Source : `delivery-v2/04 - Bonus et fumée/` et `05 - Gains, pouvoirs et VFX/`
+(LECTURE SEULE). Runtime **GÉNÉRÉ** par `apps/eye-see-you/scripts/prepare-panels.py`
+(`python -I scripts/prepare-panels.py [pack…]`), dans
+`static/assets/spines/<pack>/`. Les panneaux sont livrés VIERGES : tout texte
+est composé par le jeu en `winFont` (`GlyphText`, repli `Text` via
+`fontCovers`), sur les slots vides prévus par chaque notice
+(`*Layout.json`, `INTEGRATION.md`), réduit à la boîte de la notice.
+
+| Runtime | Traitement | Joué par |
+| --- | --- | --- |
+| `winTiers` (1,9 Mo) | pages livrées trop peu définies (~0,36 px / unité) : `body` recoupé dans le master de chaque skin (1 px / unité), `materialLight` agrandi | `WinTierOverlay` |
+| `equationCartouche` (125 Ko) | idem (0,43 px / unité) | `WinEquation` |
+| `powerEmblem` (720 Ko), `bonusIntroPanel`, `bonusOutroPanel`, `tierBanner`, `modeBanner` (17 à 172 Ko) | pages livrées, réduites ×0,5 à ×1 selon l'affichage | `PowerAnnounce`, `BonusIntro`, `BonusOutro`, `TierBanner`, `FaceAFaceBanner` et `FreeSpinsCounter` (`modeBanner`) |
+| `sprites/transition/smoke{Wide,Tall}.{json,webp}` (~660 Ko chacune, 14 Mio décodés) | fumée de `04/Transition - Fumée fixe et Grimoire animé` repackée en une page par format (`scripts/prepare-transition.py`, preset TexturePacker) ; couleur ramenée à un gris lissé sans perte (la page livrée montrait ses blocs de compression à l'écran), opacité livrée intacte | `BonusTransition` |
+| `sprites/logo/logo.webp` (120 Ko) | `source-assets/eye-see-you/logo/`, rogné à l'encre, 720 px de large (`scripts/prepare-logo.py`) | `LoadingScreen` ; `Background` en portrait, entre les yeux |
+
+Décisions :
+
+- **Chargement** : les panneaux sont `preload: false`, chargés pendant l'écran
+  de chargement (barre de progression) ; le logo et la scène sont chargés
+  avant lui.
+- **Fondu des textes** : spine-pixi donne à l'objet d'un slot l'opacité de CE
+  slot, que les clips livrés ne clé pas. `SpineSlotFollowAlpha` recopie celle
+  du corps du panneau sur les slots de texte.
+- **`tierBanner`** : à l'événement livré `tierSwitch`, skin du palier suivant
+  sans remise en pose de setup (notice) ; `SpineSequence` passe le squelette à
+  `onevent`.
+- **HUD des free spins livré (`freeSpinsHud`) : retiré.** Il répétait la
+  barre (gain du bonus), la scène (palier, crans des iris) et la grille (Wilds
+  incrustés), et imposait une bande qui réduisait le plateau. Seule info
+  permanente gardée : les spins restants (`FreeSpinsCounter`), sur la plaque
+  `modeBanner` du FACE-À-FACE, au même endroit (jamais en même temps). Source
+  conservée dans `source-assets/eye-see-you/delivery-v2/`, hors runtime.
+- **Textes du grimoire et de la bannière de palier** : lignes courtes
+  MAJUSCULES en `winFont` (`BONUS_TIERS.powers`, `incrustRule`), pas de texte
+  système sur une page peinte.
+- **Fumée de transition** : teintée par le jeu, violette en base et gris chaud
+  de la palette Graphite en bonus ; couverture 0,85 s, dissipation 0,95 s
+  (livrée à 2,7 s et 1,8 s, jugé trop lent), en turbo ×2. Hors de la liste du SDK
+  (`smokeSheets`, `assets.ts`) : seule la planche de l'orientation est chargée,
+  une fois le jeu affiché, et n'occupe la carte graphique que pendant l'effet.
+- **Non intégrés** : le grimoire animé du même dossier (il double
+  `bonusIntroPanel`, sans ses slots de texte ni ses trois paliers) ; images des
+  offres du menu d'achat (non livrées).
+
 ## 15. Dimensions d'export — **[CONVENTION GOGOLD]**
 
 **Aucune dimension d'export n'est fixée à ce stade.** Cette décision dépendra du
