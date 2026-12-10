@@ -21,6 +21,8 @@ if __name__ == "__main__":
         "eveil": int(1e3),
         "convergence": int(1e3),
         "eclipse": int(1e3),
+        "chance": int(1e3),
+        "faceaface": int(1e3),
     }
 
     run_conditions = {
@@ -31,7 +33,7 @@ if __name__ == "__main__":
         "run_analysis": False,
         "run_format_checks": False,
     }
-    target_modes = ["base", "eveil", "convergence", "eclipse"]
+    target_modes = ["base", "chance", "eveil", "convergence", "eclipse", "faceaface"]
 
     config = GameConfig()
     gamestate = GameState(config)
