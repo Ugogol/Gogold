@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { stateBet, stateBetDerived, stateConfig, stateModal } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfig, stateMeta, stateModal } from 'state-shared';
 	import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 
 	import { getContext } from '../game/context';
@@ -18,7 +18,9 @@
 	 *
 	 *   solde et niveaux de mise    une session fictive, posée au montage
 	 *   spin                        un VRAI book Base du Math, tiré du stock
-	 *   achat (Éveil…Éclipse)       un VRAI book du mode acheté
+	 *   achat (Éveil…Éclipse,       un VRAI book du mode acheté
+	 *   FACE-À-FACE)
+	 *   mode activé (ŒIL OUVERT)    un VRAI book `chance`, au coût du mode
 	 *   gain                        `payoutMultiplier` du book × la mise
 	 *
 	 * Il ne décide d'aucun résultat. ⚠️ Écart aux règles du panneau de debug,
@@ -47,7 +49,17 @@
 
 	onMount(() => {
 		// Accès des scripts de capture (Playwright) aux fenêtres du SDK — DEV.
-		(window as unknown as { __gogoldDev: unknown }).__gogoldDev = { stateModal, stateBet };
+		// `play('eclipse' | 'chance' | 'faceaface' | …)` rejoue un vrai book d'un
+		// mode donné, sans débit (`playMode`).
+		(window as unknown as { __gogoldDev: unknown }).__gogoldDev = {
+			stateModal,
+			stateBet,
+			play: playMode,
+			// Un moment isolé (`emit({ type: 'winTierShow', … })`), sans jouer un round.
+			emit: (event: Parameters<typeof context.eventEmitter.broadcastAsync>[0]) =>
+				context.eventEmitter.broadcastAsync(event),
+			stateGame: context.stateGame,
+		};
 		stateBet.currency = LOCAL_SESSION.currency;
 		stateBet.balanceAmount = LOCAL_SESSION.balance;
 		stateBet.betAmount = LOCAL_SESSION.betAmount;
@@ -69,9 +81,10 @@
 		return kind in realPools ? (kind as PoolKind) : 'base';
 	};
 
-	const draw = async (kind: PoolKind) => {
+	const draw = async (kind: PoolKind, index?: number) => {
 		const pool = pools[kind];
 		if (pool.books.length === 0) pool.books = (await realPools[kind]()) as unknown as RealBook[];
+		if (index !== undefined) pool.next = index;
 		const book = pool.books[pool.next % pool.books.length];
 		pool.next += 1;
 		return book;
@@ -99,6 +112,32 @@
 		context.eventEmitter.broadcast({ type: 'stopButtonEnable' });
 		return true;
 	};
+
+	/**
+	 * DEV : rejoue un book du mode `kind`, sans débit ni crédit. Le mode Stake
+	 * correspondant (`FACEAFACE`, `CHANCE`…) est actif le temps du rejeu, comme
+	 * pendant un vrai round : seuils de célébration au prix du mode
+	 * (`winPresentation`), bandeau et outro du FACE-À-FACE. Puis le mode
+	 * précédent revient. Un nom de réserve inconnu est refusé. `index` : rejoue
+	 * ce book de la réserve (sinon le suivant, dans l'ordre).
+	 */
+	async function playMode(kind: PoolKind, index?: number) {
+		if (!(kind in realPools)) throw new Error(`Réserve inconnue : ${kind} (${Object.keys(realPools).join(', ')})`);
+		if (!context.stateXstateDerived.isIdle()) return;
+		const previousKey = stateBet.activeBetModeKey;
+		const key = kind.toUpperCase();
+		context.stateXstate.value = 'bet';
+		try {
+			if (stateMeta.betModeMeta?.[key]) stateBet.activeBetModeKey = key;
+			stateBet.winBookEventAmount = 0;
+			const book = await draw(kind, index);
+			await playBookEvents(book.events);
+			return book.id;
+		} finally {
+			stateBet.activeBetModeKey = previousKey;
+			context.stateXstate.value = 'idle';
+		}
+	}
 
 	context.eventEmitter.subscribeOnMount({
 		bet: async () => {

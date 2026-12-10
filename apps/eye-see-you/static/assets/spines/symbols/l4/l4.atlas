@@ -1,0 +1,22 @@
+l4.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+verre
+  bounds: 1, 1, 253, 279
+  offsets: 0, 0, 253, 279
+  index: -1
+rebord
+  bounds: 257, 1, 240, 112
+  offsets: 0, 0, 240, 112
+  index: -1
+liquide
+  bounds: 257, 116, 192, 94
+  offsets: 0, 0, 192, 94
+  index: -1
+reflet_verre
+  bounds: 257, 212, 56, 84
+  offsets: 0, 0, 56, 84
+  index: -1

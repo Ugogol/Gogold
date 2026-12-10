@@ -77,7 +77,7 @@ export const winLevelMap = {
 		level: 9,
 		alias: 'epic',
 		type: 'big',
-		text: 'EPIC WIN!',
+		text: 'EPIC WIN',
 		presentDuration: 26 * SECOND,
 		sound: { sfx: undefined, bgm: 'bgm_winlevel_epic' },
 		animation: { intro: 'epic_win_intro', idle: 'epic_win_idle', outro: 'epic_win_exit' },

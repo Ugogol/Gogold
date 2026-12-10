@@ -1,0 +1,26 @@
+h1.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+corps
+  bounds: 1, 1, 217, 262
+  offsets: 0, 0, 217, 262
+  index: -1
+flamme
+  bounds: 221, 1, 117, 159
+  offsets: 0, 0, 117, 159
+  index: -1
+porte_ouverte
+  bounds: 221, 163, 104, 111
+  offsets: 0, 0, 104, 111
+  index: -1
+reflet_interieur
+  bounds: 341, 1, 215, 214
+  offsets: 0, 0, 215, 214
+  index: -1
+crochet
+  bounds: 341, 218, 122, 99
+  offsets: 0, 0, 122, 99
+  index: -1

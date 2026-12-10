@@ -9,6 +9,8 @@
 		{ "name": "base", "mode": "base", "sample": 80, "seed": 1 },
 		{ "name": "eveil", "mode": "eveil", "sample": 12, "seed": 2 },
 		{ "name": "convergence", "mode": "convergence", "sample": 12, "seed": 3 },
-		{ "name": "eclipse", "mode": "eclipse", "sample": 12, "seed": 4 }
+		{ "name": "eclipse", "mode": "eclipse", "sample": 12, "seed": 4 },
+		{ "name": "chance", "mode": "chance", "sample": 80, "seed": 5 },
+		{ "name": "faceaface", "mode": "faceaface", "sample": 24, "seed": 6 }
 	]
 }

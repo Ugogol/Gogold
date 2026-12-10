@@ -1,0 +1,124 @@
+bonusIntroPanel0.webp
+size: 1023, 1004
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+bookSpread
+  bounds: 2, 2, 728, 438
+  offsets: 0, 0, 728, 438
+  rotate: false
+  index: -1
+eveilPageSockets
+  bounds: 2, 443, 605, 230
+  offsets: 0, 0, 605, 230
+  rotate: false
+  index: -1
+convergencePageSockets
+  bounds: 2, 676, 605, 230
+  offsets: 0, 0, 605, 230
+  rotate: false
+  index: -1
+eclipseLeftTrim
+  bounds: 732, 2, 109, 261
+  offsets: 0, 0, 109, 261
+  rotate: false
+  index: -1
+eclipseRightTrim
+  bounds: 844, 2, 109, 261
+  offsets: 0, 0, 109, 261
+  rotate: false
+  index: -1
+convergenceLeftTrim
+  bounds: 732, 266, 95, 221
+  offsets: 0, 0, 95, 221
+  rotate: false
+  index: -1
+convergenceRightTrim
+  bounds: 610, 443, 95, 221
+  offsets: 0, 0, 95, 221
+  rotate: false
+  index: -1
+eveilTierSeal
+  bounds: 2, 909, 130, 91
+  offsets: 0, 0, 130, 91
+  rotate: false
+  index: -1
+convergenceTierSeal
+  bounds: 134, 909, 130, 91
+  offsets: 0, 0, 130, 91
+  rotate: false
+  index: -1
+eclipseTierSeal
+  bounds: 268, 909, 130, 91
+  offsets: 0, 0, 130, 91
+  rotate: false
+  index: -1
+eveilTopLight
+  bounds: 400, 909, 84, 63
+  offsets: 0, 0, 84, 63
+  rotate: false
+  index: -1
+convergenceTopLight
+  bounds: 488, 909, 84, 63
+  offsets: 0, 0, 84, 63
+  rotate: false
+  index: -1
+eclipseTopLight
+  bounds: 574, 909, 84, 63
+  offsets: 0, 0, 84, 63
+  rotate: false
+  index: -1
+eveilLeftTrim
+  bounds: 956, 2, 53, 79
+  offsets: 0, 0, 53, 79
+  rotate: false
+  index: -1
+eveilRightTrim
+  bounds: 956, 84, 53, 79
+  offsets: 0, 0, 53, 79
+  rotate: false
+  index: -1
+eclipseLeftLight
+  bounds: 956, 166, 65, 39
+  offsets: 0, 0, 65, 39
+  rotate: false
+  index: -1
+eclipseRightLight
+  bounds: 956, 208, 65, 39
+  offsets: 0, 0, 65, 39
+  rotate: false
+  index: -1
+convergenceLeftLight
+  bounds: 956, 250, 60, 28
+  offsets: 0, 0, 60, 28
+  rotate: false
+  index: -1
+convergenceRightLight
+  bounds: 400, 975, 60, 28
+  offsets: 0, 0, 60, 28
+  rotate: false
+  index: -1
+eveilLeftLight
+  bounds: 464, 975, 43, 26
+  offsets: 0, 0, 43, 26
+  rotate: false
+  index: -1
+eveilRightLight
+  bounds: 510, 975, 43, 26
+  offsets: 0, 0, 43, 26
+  rotate: false
+  index: -1
+
+bonusIntroPanel1.webp
+size: 608, 233
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+eclipsePageSockets
+  bounds: 2, 2, 605, 230
+  offsets: 0, 0, 605, 230
+  rotate: false
+  index: -1
+

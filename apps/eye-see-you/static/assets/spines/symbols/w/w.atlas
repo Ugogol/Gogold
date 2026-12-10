@@ -1,0 +1,52 @@
+Wild_Medaillon.webp
+size: 600, 275
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+cadre_et_paupieres
+  bounds: 1, 1, 276, 272
+  offsets: 0, 0, 276, 272
+  index: -1
+reflet_turquoise
+  bounds: 279, 1, 233, 242
+  offsets: 0, 0, 233, 242
+  index: -1
+oeil_d
+  bounds: 514, 1, 83, 39
+  offsets: 0, 0, 83, 39
+  index: -1
+oeil_g
+  bounds: 514, 42, 83, 38
+  offsets: 0, 0, 83, 38
+  index: -1
+
+Wild_MedaillonPhase1.webp
+size: 550, 270
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+braiseMatter
+  bounds: 1, 1, 275, 225
+  offsets: 0, 0, 275, 225
+  index: -1
+braiseChar
+  bounds: 278, 1, 268, 267
+  offsets: 0, 0, 268, 267
+  index: -1
+
+WildMedaillonPhase2.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+incrustSeatEmbers
+  bounds: 1, 1, 256, 140
+  offsets: 0, 0, 256, 140
+  index: -1
+incrustCrestEmbers
+  bounds: 260, 1, 270, 172
+  offsets: 0, 0, 270, 172
+  index: -1

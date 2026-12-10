@@ -6,7 +6,9 @@ export const realScenarios = [
 
 export const realPools = {
 	"base": () => import('./pool-base.json').then((m) => m.default),
+	"chance": () => import('./pool-chance.json').then((m) => m.default),
 	"convergence": () => import('./pool-convergence.json').then((m) => m.default),
 	"eclipse": () => import('./pool-eclipse.json').then((m) => m.default),
 	"eveil": () => import('./pool-eveil.json').then((m) => m.default),
+	"faceaface": () => import('./pool-faceaface.json').then((m) => m.default),
 } as const;

@@ -1,0 +1,64 @@
+bonusOutroPanel0.webp
+size: 1023, 1022
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+triumphLedgerBody
+  bounds: 2, 2, 760, 352
+  offsets: 0, 0, 760, 352
+  rotate: false
+  index: -1
+soberLedgerBody
+  bounds: 2, 356, 760, 352
+  offsets: 0, 0, 760, 352
+  rotate: false
+  index: -1
+triumphTopReliefLight
+  bounds: 2, 712, 561, 118
+  offsets: 0, 0, 561, 118
+  rotate: false
+  index: -1
+triumphFootReliefLight
+  bounds: 566, 712, 456, 19
+  offsets: 0, 0, 456, 19
+  rotate: false
+  index: -1
+triumphLeftEdge
+  bounds: 566, 734, 277, 287
+  offsets: 0, 0, 277, 287
+  rotate: false
+  index: -1
+triumphSeal
+  bounds: 846, 734, 157, 92
+  offsets: 0, 0, 157, 92
+  rotate: false
+  index: -1
+soberSeal
+  bounds: 846, 828, 157, 92
+  offsets: 0, 0, 157, 92
+  rotate: false
+  index: -1
+
+bonusOutroPanel1.webp
+size: 280, 870
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+triumphRightEdge
+  bounds: 2, 2, 277, 287
+  offsets: 0, 0, 277, 287
+  rotate: false
+  index: -1
+soberLeftEdge
+  bounds: 2, 292, 277, 287
+  offsets: 0, 0, 277, 287
+  rotate: false
+  index: -1
+soberRightEdge
+  bounds: 2, 582, 277, 287
+  offsets: 0, 0, 277, 287
+  rotate: false
+  index: -1
+

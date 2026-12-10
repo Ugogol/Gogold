@@ -1,0 +1,47 @@
+plateau.webp
+size: 2036, 1296
+format: RGBA8888
+filter: Linear,Linear
+pma: false
+grille
+bounds: 2, 2, 1200, 1200
+rail_haut
+bounds: 2, 1206, 1200, 42
+rail_bas
+bounds: 2, 1252, 1200, 42
+rail_gauche
+bounds: 1206, 2, 40, 1200
+rail_droit
+bounds: 1250, 2, 40, 1200
+coin_hg
+bounds: 1294, 2, 150, 110
+coin_hd
+bounds: 1448, 2, 150, 110
+coin_bg
+bounds: 1602, 2, 150, 110
+coin_bd
+bounds: 1756, 2, 150, 110
+volute_hg
+bounds: 1910, 2, 88, 50
+volute_hd
+bounds: 1910, 56, 88, 50
+volute_bg
+bounds: 1910, 110, 88, 50
+volute_bd
+bounds: 1294, 116, 88, 50
+sceau_haut
+bounds: 1386, 116, 88, 32
+sceau_bas
+bounds: 1478, 116, 88, 32
+sceau_gauche
+bounds: 2002, 2, 32, 88
+sceau_droit
+bounds: 2002, 94, 32, 88
+etoile_hg
+bounds: 1570, 116, 32, 32
+etoile_hd
+bounds: 1606, 116, 32, 32
+etoile_bg
+bounds: 1642, 116, 32, 32
+etoile_bd
+bounds: 1678, 116, 32, 32

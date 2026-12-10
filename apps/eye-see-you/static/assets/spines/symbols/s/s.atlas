@@ -1,0 +1,36 @@
+Scatter_FS_Grimoire.webp
+size: 278, 242
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+grimoire
+  bounds: 1, 1, 276, 241
+  index: -1
+
+Scatter_FS_GrimoirePhase1.webp
+size: 510, 570
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+bookCover
+  bounds: 1, 1, 234, 198
+  offsets: 0, 0, 234, 198
+  index: -1
+bookBed
+  bounds: 238, 1, 268, 241
+  offsets: 0, 0, 268, 241
+  index: -1
+bookPages
+  bounds: 1, 245, 225, 33
+  offsets: 0, 0, 225, 33
+  index: -1
+bookInterior
+  bounds: 229, 245, 221, 191
+  offsets: 0, 0, 221, 191
+  index: -1
+triggerLight
+  bounds: 1, 438, 220, 128
+  offsets: 0, 0, 220, 128
+  index: -1

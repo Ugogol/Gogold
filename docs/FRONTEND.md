@@ -114,6 +114,7 @@ le comportement d'origine est inchangé (`apps/lines` n'en utilise aucun) :
 | `utils-sound` | **correctifs** : `createPlayOnce` écoute la fin de CHAQUE son avec `howl.once(…, id)` au lieu de `on` (un écouteur jamais retiré par son joué, accumulés sur toute la session) ; `createPlayer.fade` pose le volume directement quand les deux bornes sont égales (Howler 2.2.4 ne termine jamais un tel fondu — cas de tout fondu son coupé) | `createPlayOnce`, `createPlayer` |
 | `components-ui-pixi` | `buyBonusOpensMenu` de l'habillage : le bouton d'achat ouvre toujours le panneau, même quand un mode à activer est en cours (le SDK le désactivait d'un appui) — les modes se gèrent dans le panneau | `skin.ts`, `ButtonBuyBonus` |
 | `components-ui-pixi` | `ButtonBetAutoSpinsCounter` : quand l'habillage dessine `autoSpin`, le carré noir du compteur n'est pas dessiné — le compte s'écrit dans le disque du jeu, avec sa police | `ButtonBetAutoSpinsCounter` |
+| `utils-slots` | arrêt rapide pendant l'anticipation : les rouleaux `noStop` (à partir du premier rouleau anticipé) passent eux aussi par `interruptible`, donc un clic sur Stop termine le tour même pendant un bait de Scatter. Sans clic, durée et ordre d'arrêt inchangés. Vaut pour tous les jeux à rouleaux | `createReelForSpinning.svelte.ts` |
 | `components-ui-html` | prop `buyBonus` de `<Modals>` : contenu de la modale d'achat. Il reçoit les modes achetables, les modes à activer (`activateList`, affichés par le SDK dans le même panneau) et `select(mode)`, qui fait exactement ce que fait le bouton d'une carte du SDK (`stateBonus.selectedBetModeKey` puis `buyBonusConfirm`). Popup, confirmation et pari restent ceux du SDK | `Modals`, `ModalBuyBonus`, `types.ts` |
 
 La logique de l'UI — états des boutons, raccourcis, machine de pari, layouts —
@@ -255,7 +256,9 @@ Ce qui suit n'est pas une exigence Stake.
   - replay : bandeau mise / coût réel et bouton REPLAY (`ReplayPanel`, #173/#174), Buy Bonus masqué (#171) ; une ligne compacte en popout 400×225 (#243) ;
   - solde insuffisant expliqué par un bandeau (`BalanceNotice`, #222) ; aucun pari n'est envoyé ;
   - connexion impossible : l'écran de chargement affiche « CONNECTION LOST. PLEASE RELOAD » et refuse de démarrer (#274) ;
-  - clavier (`GameHotkeys`, remplace `EnableHotkey`) : Espace ignorée quand une fenêtre ou le menu est ouvert, ou si la juridiction la désactive (#228).
+  - clavier (`GameHotkeys`, remplace `EnableHotkey`) : Espace ignorée quand une fenêtre ou le menu est ouvert, ou si la juridiction la désactive (#228). Le RELÂCHEMENT, lui, est toujours transmis : perdu, le SDK se croit en appui long et remise sans fin. Corrigé dans EYE SEE YOU (2026-12-10 : fenêtre ouverte, perte du clavier, répétition automatique ignorée) ; **à reporter dans BITE BLOOM**, qui a la version d'avant ;
+  - mise refusée (`actor.ts`, EYE SEE YOU) : `onNewGameError` repose le dernier plateau ; `settle()` sans argument, comme dans le sample, vide la grille ;
+  - reprise en plein bonus (`createBonusSnapshot`, EYE SEE YOU) : l'état atteint est posé directement ; rejouer `freeSpinTrigger` réannonçait le palier et les free spins de départ. SKIP qui échoue garde la fenêtre ouverte.
 - **Wild collant** (décision produit) : le Wild principal NE TOMBE JAMAIS
   pendant une cascade — il ne bouge qu'en se téléportant (`wildMove`). Règle
   du Math (`keep_wild_in_place`, `math/games/0_0_bite_bloom` : la colonne
@@ -599,6 +602,79 @@ Ce qui suit n'est pas une exigence Stake.
   zéro à chaque `reveal` (sinon le 1er Free Spin restait assombri). Tout est en parallèle de
   l'animation `win` du rig : la cascade n'attend rien de plus. Durées
   rythmées par le turbo du SDK.
+
+## Bait de Scatter EYE SEE YOU — **[CONVENTION GOGOLD]**
+
+Déclencheur unique : `reveal.anticipation` du BOOK (niveaux 1 à 3 par colonne,
+produits par la Math). Sans anticipation dans le book, rien ne se passe. Le
+frontend ne décide rien : il met en scène l'attente de la colonne que le SDK
+marque `reelState.anticipating`.
+
+| Brique | Rôle |
+| --- | --- |
+| `src/game/stateBait.svelte.ts` | niveaux du spin (`stateBait.levels`, posés par le handler `reveal`), réglages par niveau (`BAIT`), valeurs animées (`baitMotion`, `Tween` de Svelte), options de rotation d'une colonne anticipée (`anticipatedSpinOptions`) |
+| `src/components/BaitDirector.svelte` | seul à écrire `baitMotion` : entrée, passage de colonne, issue, coupure. Repères temporels sur le ticker Pixi (pas de `setTimeout`) |
+| lecteurs | `SceneDirector` (paupières, follets, décor, dilatation), `SceneBackdrop`, `Background`, `ReelSymbol`, `BoardFrame`, `PinnedWilds`, et `Game.svelte` (caméra) |
+
+Mise en scène, en lumière et en mouvement uniquement (aucune particule, aucun
+halo ajouté) :
+
+- **Silence** : rouleaux arrêtés et décor à 42 / 37 / 32 % selon le niveau ;
+  les Scatters posés restent pleins ; follets figés (`controller.still`).
+- **Regard** : `widen`, puis dilatation des pupilles (clip livré `dilate`,
+  appliqué en additif), puis `lookColumn<n>` ; le regard suit la colonne
+  suivante. Le repos des yeux est suspendu tant que le regard est tenu
+  (`baitMotion.held`).
+- **Tension** : la colonne anticipée tourne à la même vitesse que les autres
+  puis finit au ralenti ; elle s'arrête 2,6 / 3,0 / 3,4 s après la précédente
+  (`BAIT.window`).
+  Caméra : poussée de +3 / +4,2 / +5,5 % vers la colonne, appliquée par un
+  `Container` PAR-DESSUS `boardLayout` / `sceneTransform` (`cameraTransform()`).
+- **Escalade** : chaque Scatter qui tombe pendant le bait pulse la lumière ; le
+  niveau suivant assombrit et pousse un peu plus.
+- **Issue** : gain (Scatters du book) → lumière rendue en 0,14 s, caméra qui
+  revient avec un léger dépassement, `stareCamera`. Raté → paupières et lumière
+  qui reviennent en ~0,5 s, sans punition.
+- **Turbo** : toutes les durées sont divisées par `stateBetDerived.timeScale()`.
+
+### Arrêt rapide et juridiction
+
+- `Board.svelte` n'appelle `enhancedBoard.stop()` que si
+  `stateConfig.jurisdiction.disabledSlamstop` est faux. Le SDK charge ce drapeau
+  (session RGS) mais ne le respecte nulle part ; c'est au jeu de le faire.
+- Arrêt rapide pendant un bait : tout est coupé d'un coup (lumière, caméra,
+  regard, follets) et le bait reste coupé jusqu'au prochain `reveal`
+  (`stateBait.cut`). Le correctif `utils-slots` (tableau des divergences plus
+  haut) permet d'interrompre aussi les colonnes `noStop`.
+- ⚠️ Non corrigé, dans `packages/` : `ButtonTurbo` active le turbo (non
+  persistant) sur `stopButtonClick`, même quand `disabledSlamstop` est vrai.
+
+## Effets visuels EYE SEE YOU — **[CONVENTION GOGOLD]**
+
+Langage : des formes d'ENCRE dessinées, celles de la scène (étoile à quatre
+branches, trait effilé, croissant, anneau de pinceau brisé, chevron, braise),
+de la couleur du pouvoir vers le crème. Refusés : bloom plein écran, flares,
+particules rondes, séparation RVB, filtre par symbole.
+
+Règles : un effet suit un vrai événement du book ; jamais sur un gain inférieur
+ou égal à la mise ; un seul effet fort à la fois ; rien devant un symbole ou un
+montant au-delà de l'impact ; mouvement réduit (système) → pas de secousse.
+
+| Brique | Rôle |
+| --- | --- |
+| `game/vfx/ink*.ts`, `InkLayer` | textures d'encre calculées une fois, réserve de `Sprite` (pas de `ParticleContainer` : il exige `eval`, interdit par la CSP de Stake), préréglages |
+| `VfxBoard` (`vfxImpact`, `vfxLand`) | impact d'un pouvoir, arrivée d'un Scatter ou d'un Wild |
+| `stateImpulse` | les cases voisines s'écartent au passage de l'onde |
+| `WinPlateFx`, `SceneRays` | éclat du panneau de gros gain ; rayons du décor à partir de MEGA, jamais sur les yeux |
+| `setStageLight` (`stateBait`) | la salle s'assombrit sous un panneau, les yeux restent allumés |
+| `stateShake` | secousse légère, MEGA et plus, 300 ms |
+| `boardSheen` (`vfx/sheenFilter`) | reflet qui traverse les cases gagnantes ; seul filtre, ≤ 700 ms |
+| `BonusTransition` | fumée d'entrée et de sortie du bonus : la scène change dessous |
+| rituel du max win (`wincap`) | yeux fermés, noir, ouverture dans l'Éclipse, puis le panneau |
+
+Budget : aucun filtre au repos, un seul filtre d'effet à la fois, 96 sprites
+d'encre au plus (48 sur téléphone).
+
 ## Modèle de build
 
 `config-svelte` utilise `@sveltejs/adapter-static` avec

@@ -9,6 +9,7 @@
 	import { isLocalBookMode } from '../game/devBookMode';
 	import messagesMap from '../i18n/messagesMap';
 	import '../mobileModals.css';
+	import '../game/fonts';
 
 	/**
 	 * Montage repris d'`apps/lines` : <Authenticate> ouvre la session RGS

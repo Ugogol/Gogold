@@ -64,7 +64,8 @@
 	]);
 </script>
 
-{#if replay && stateBet.replayBet}
+<!-- Jamais sur l'écran de chargement : le round serait rejoué sans être vu. -->
+{#if replay && stateBet.replayBet && !context.stateLayout.showLoadingScreen}
 	{#if !launched}
 		<div class="veil">
 			<div class="card" role="dialog" aria-modal="true" aria-labelledby="replay-title">

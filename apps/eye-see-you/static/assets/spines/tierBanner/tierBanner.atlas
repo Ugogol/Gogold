@@ -1,0 +1,65 @@
+tierBannerPage1.webp
+size: 886, 293
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+tierLeftShell
+  bounds: 2, 2, 439, 175
+  offsets: 0, 0, 439, 175
+  rotate: false
+tierRightShell
+  bounds: 445, 2, 439, 175
+  offsets: 0, 0, 439, 175
+  rotate: false
+tierJoint
+  bounds: 2, 181, 100, 110
+  offsets: 0, 0, 100, 110
+  rotate: false
+tierTitleBridge
+  bounds: 109, 181, 303, 52
+  offsets: 0, 0, 303, 52
+  rotate: false
+
+tierBannerPage2.webp
+size: 612, 252
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+tierEnamelLeftEveil
+  bounds: 2, 2, 272, 80
+  offsets: 0, 0, 272, 80
+  rotate: false
+tierEnamelRightEveil
+  bounds: 278, 2, 272, 80
+  offsets: 0, 0, 272, 80
+  rotate: false
+tierRuneEveil
+  bounds: 554, 2, 56, 56
+  offsets: 0, 0, 56, 56
+  rotate: false
+tierEnamelLeftConvergence
+  bounds: 2, 86, 272, 80
+  offsets: 0, 0, 272, 80
+  rotate: false
+tierEnamelRightConvergence
+  bounds: 278, 86, 272, 80
+  offsets: 0, 0, 272, 80
+  rotate: false
+tierRuneConvergence
+  bounds: 554, 86, 56, 56
+  offsets: 0, 0, 56, 56
+  rotate: false
+tierEnamelLeftEclipse
+  bounds: 2, 170, 272, 80
+  offsets: 0, 0, 272, 80
+  rotate: false
+tierEnamelRightEclipse
+  bounds: 278, 170, 272, 80
+  offsets: 0, 0, 272, 80
+  rotate: false
+tierRuneEclipse
+  bounds: 554, 170, 56, 56
+  offsets: 0, 0, 56, 56
+  rotate: false

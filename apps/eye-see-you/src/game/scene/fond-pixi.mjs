@@ -2,7 +2,10 @@ import {Mesh,MeshGeometry,Shader,UniformGroup} from 'pixi.js';
 import {paletteGLSL,paletteReader} from './material.mjs';
 
 // PixiJS 8 WebGL. texture is the standalone opaque, non-sRGB fond-matiere.webp.
-export function createPowerBackdrop(texture,palettes,skeleton){
+// GOGOLD : `read` optionnel — lecteur des douze valeurs de palette. Le jeu passe
+// celui de la phase 2 (`createPhaseTwoPaletteReader`, Graphite et Éclipse en
+// plus des quatre palettes) ; absent, le lecteur livré (README.md).
+export function createPowerBackdrop(texture,palettes,skeleton,read=paletteReader(skeleton,palettes)){
   const uniforms=new UniformGroup({
     uRed:{value:new Float32Array(4),type:'vec4<f32>'},
     uGreen:{value:new Float32Array(4),type:'vec4<f32>'},
@@ -42,7 +45,6 @@ export function createPowerBackdrop(texture,palettes,skeleton){
     indices:new Uint32Array([0,1,2,0,2,3])
   });
   const mesh=new Mesh({geometry,shader,texture});
-  const read=paletteReader(skeleton,palettes);
   function update(){
     const m=read();if(!m)return;
     const u=uniforms.uniforms;

@@ -1,0 +1,110 @@
+{
+  "violet": {
+    "irisNotchOn": [
+      1,
+      0.83,
+      0.5
+    ],
+    "irisNotchOff": [
+      0.54,
+      0.41,
+      0.62
+    ],
+    "irisFlare": [
+      1,
+      0.77,
+      0.41
+    ]
+  },
+  "bonus": {
+    "irisNotchOn": [
+      1,
+      0.87,
+      0.68
+    ],
+    "irisNotchOff": [
+      0.61,
+      0.54,
+      0.43
+    ],
+    "irisFlare": [
+      1,
+      0.91,
+      0.72
+    ]
+  },
+  "eclipse": {
+    "irisNotchOn": [
+      1,
+      0.73,
+      0.3
+    ],
+    "irisNotchOff": [
+      0.56,
+      0.42,
+      0.23
+    ],
+    "irisFlare": [
+      1,
+      0.83,
+      0.43
+    ]
+  },
+  "menthe": {
+    "irisNotchOn": [
+      0.48,
+      1,
+      0.78
+    ],
+    "irisNotchOff": [
+      0.35,
+      0.59,
+      0.5
+    ],
+    "irisFlare": [
+      0.7,
+      1,
+      0.88
+    ]
+  },
+  "corail": {
+    "irisNotchOn": [
+      1,
+      0.54,
+      0.37
+    ],
+    "irisNotchOff": [
+      0.68,
+      0.37,
+      0.31
+    ],
+    "irisFlare": [
+      1,
+      0.7,
+      0.53
+    ]
+  },
+  "bleu_or": {
+    "irisNotchOn": [
+      0.63,
+      0.88,
+      1
+    ],
+    "irisNotchOff": [
+      0.44,
+      0.52,
+      0.67
+    ],
+    "irisFlare": [
+      0.81,
+      0.94,
+      1
+    ]
+  },
+  "eclipseHaloMax": 0.26,
+  "eclipseHaloPaint": [
+    1,
+    0.72,
+    0.36
+  ]
+}

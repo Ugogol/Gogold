@@ -4,5 +4,5 @@
 		"resolveJsonModule": true
 	},
 	"include": ["."],
-	"exclude": ["dist", "build", "node_modules", "src/game/scene/*.mjs"]
+	"exclude": ["dist", "build", "node_modules", "src/game/scene/**/*.mjs"]
 }

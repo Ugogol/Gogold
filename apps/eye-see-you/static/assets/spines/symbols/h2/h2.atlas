@@ -1,0 +1,30 @@
+h2.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+corps
+  bounds: 1, 1, 254, 165
+  offsets: 0, 0, 254, 165
+  index: -1
+couvercle
+  bounds: 258, 1, 240, 87
+  offsets: 0, 0, 240, 87
+  index: -1
+flamme
+  bounds: 501, 1, 115, 61
+  offsets: 0, 0, 115, 61
+  index: -1
+braise_g
+  bounds: 1, 169, 22, 26
+  offsets: 0, 0, 22, 26
+  index: -1
+braise_d
+  bounds: 26, 169, 24, 26
+  offsets: 0, 0, 24, 26
+  index: -1
+bord_avant
+  bounds: 52, 169, 187, 23
+  offsets: 0, 0, 187, 23
+  index: -1

@@ -40,6 +40,13 @@ export default {
 			"rtp": 0.96,
 			"max_win": 50000
 		},
+		"chance": {
+			"cost": 2.0,
+			"feature": true,
+			"buyBonus": false,
+			"rtp": 0.96,
+			"max_win": 50000
+		},
 		"eveil": {
 			"cost": 100.0,
 			"feature": false,
@@ -56,6 +63,13 @@ export default {
 		},
 		"eclipse": {
 			"cost": 750.0,
+			"feature": false,
+			"buyBonus": true,
+			"rtp": 0.96,
+			"max_win": 50000
+		},
+		"faceaface": {
+			"cost": 2000.0,
 			"feature": false,
 			"buyBonus": true,
 			"rtp": 0.96,

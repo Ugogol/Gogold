@@ -1,0 +1,258 @@
+{
+	"src": [
+		"./assets/audio/sounds.ogg",
+		"./assets/audio/sounds.mp3"
+	],
+	"sprite": {
+		"music_base": [
+			0.0,
+			150000.0,
+			true
+		],
+		"music_bonus_eveil": [
+			150400.0,
+			80000.0,
+			true
+		],
+		"wisp_ignite_1": [
+			230800.0,
+			575.533,
+			false
+		],
+		"wisp_ignite_2": [
+			231775.533,
+			483.968,
+			false
+		],
+		"wisp_ignite_3": [
+			232659.501,
+			431.156,
+			false
+		],
+		"wisp_ignite_4": [
+			233490.658,
+			362.562,
+			false
+		],
+		"wisp_hold": [
+			234253.22,
+			787.755,
+			false
+		],
+		"wisp_depart": [
+			235440.975,
+			479.977,
+			false
+		],
+		"impact_braise": [
+			236320.952,
+			723.379,
+			false
+		],
+		"impact_scission": [
+			237444.331,
+			675.646,
+			false
+		],
+		"impact_contrechamp": [
+			238519.977,
+			714.603,
+			false
+		],
+		"aura_on": [
+			239634.58,
+			432.426,
+			false
+		],
+		"bait_enter": [
+			240467.007,
+			1199.909,
+			false
+		],
+		"bait_eyes": [
+			242066.916,
+			992.608,
+			false
+		],
+		"bait_drone": [
+			243459.524,
+			7750.0,
+			true
+		],
+		"bait_heartbeat": [
+			251609.524,
+			3860.0,
+			true
+		],
+		"bait_riser_1": [
+			255869.524,
+			1480.0,
+			false
+		],
+		"bait_riser_2": [
+			257749.524,
+			1480.0,
+			false
+		],
+		"bait_riser_3": [
+			259629.524,
+			1480.0,
+			false
+		],
+		"bait_win": [
+			261509.524,
+			1858.594,
+			false
+		],
+		"bait_miss": [
+			263768.118,
+			952.404,
+			false
+		],
+		"win_hit_small": [
+			265120.522,
+			902.404,
+			false
+		],
+		"win_hit_mid": [
+			266422.925,
+			999.841,
+			false
+		],
+		"win_hit_big": [
+			267822.766,
+			999.977,
+			false
+		],
+		"way_ray": [
+			269222.744,
+			1000.0,
+			false
+		],
+		"rollup_tick": [
+			270622.744,
+			970.0,
+			true
+		],
+		"rollup_end": [
+			271992.744,
+			999.977,
+			false
+		],
+		"tier_up_1": [
+			273392.721,
+			999.932,
+			false
+		],
+		"tier_up_2": [
+			274792.653,
+			890.839,
+			false
+		],
+		"tier_up_3": [
+			276083.492,
+			793.651,
+			false
+		],
+		"tier_up_4": [
+			277277.143,
+			749.093,
+			false
+		]
+	},
+	"config": {
+		"music_base": {
+			"volume": 0.55
+		},
+		"music_bonus_eveil": {
+			"volume": 0.55
+		},
+		"wisp_ignite_1": {
+			"volume": 1
+		},
+		"wisp_ignite_2": {
+			"volume": 1
+		},
+		"wisp_ignite_3": {
+			"volume": 1
+		},
+		"wisp_ignite_4": {
+			"volume": 1
+		},
+		"wisp_hold": {
+			"volume": 1
+		},
+		"wisp_depart": {
+			"volume": 1
+		},
+		"impact_braise": {
+			"volume": 1
+		},
+		"impact_scission": {
+			"volume": 1
+		},
+		"impact_contrechamp": {
+			"volume": 1
+		},
+		"aura_on": {
+			"volume": 1
+		},
+		"bait_enter": {
+			"volume": 1
+		},
+		"bait_eyes": {
+			"volume": 1
+		},
+		"bait_drone": {
+			"volume": 1
+		},
+		"bait_heartbeat": {
+			"volume": 1
+		},
+		"bait_riser_1": {
+			"volume": 1
+		},
+		"bait_riser_2": {
+			"volume": 1
+		},
+		"bait_riser_3": {
+			"volume": 1
+		},
+		"bait_win": {
+			"volume": 1
+		},
+		"bait_miss": {
+			"volume": 1
+		},
+		"win_hit_small": {
+			"volume": 1
+		},
+		"win_hit_mid": {
+			"volume": 1
+		},
+		"win_hit_big": {
+			"volume": 1
+		},
+		"way_ray": {
+			"volume": 1
+		},
+		"rollup_tick": {
+			"volume": 1
+		},
+		"rollup_end": {
+			"volume": 1
+		},
+		"tier_up_1": {
+			"volume": 1
+		},
+		"tier_up_2": {
+			"volume": 1
+		},
+		"tier_up_3": {
+			"volume": 1
+		},
+		"tier_up_4": {
+			"volume": 1
+		}
+	}
+}

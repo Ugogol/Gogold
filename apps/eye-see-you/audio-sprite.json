@@ -1,0 +1,41 @@
+{
+	"_comment": "Banque audio EYE SEE YOU. Sons générés sur ElevenLabs (Sound Effects et Music, briefs source-assets/eye-see-you/audio-brief-*.md), préparés par apps/eye-see-you/scripts/process-audio.py (rognage, niveau, variantes de hauteur, raccords de boucle), puis assemblés par tooling/assets/build-audio-sprite.py (voir docs/ASSETS.md). Les niveaux sont déjà égalisés par le script : `volume` ne règle que l'équilibre musique / effets.",
+	"sourceDir": "../../source-assets/eye-see-you/audio-v1/processed",
+	"gapMs": 400,
+	"cues": [
+		{ "name": "music_base", "file": "music_base.wav", "loop": true, "volume": 0.55 },
+		{ "name": "music_bonus_eveil", "file": "music_bonus_eveil.wav", "loop": true, "volume": 0.55 },
+
+		{ "name": "wisp_ignite_1", "file": "wisp_ignite_1.wav" },
+		{ "name": "wisp_ignite_2", "file": "wisp_ignite_2.wav" },
+		{ "name": "wisp_ignite_3", "file": "wisp_ignite_3.wav" },
+		{ "name": "wisp_ignite_4", "file": "wisp_ignite_4.wav" },
+		{ "name": "wisp_hold", "file": "wisp_hold.wav" },
+		{ "name": "wisp_depart", "file": "wisp_depart.wav" },
+		{ "name": "impact_braise", "file": "impact_braise.wav" },
+		{ "name": "impact_scission", "file": "impact_scission.wav" },
+		{ "name": "impact_contrechamp", "file": "impact_contrechamp.wav" },
+		{ "name": "aura_on", "file": "aura_on.wav" },
+
+		{ "name": "bait_enter", "file": "bait_enter.wav" },
+		{ "name": "bait_eyes", "file": "bait_eyes.wav" },
+		{ "name": "bait_drone", "file": "bait_drone.wav", "loop": true },
+		{ "name": "bait_heartbeat", "file": "bait_heartbeat.wav", "loop": true },
+		{ "name": "bait_riser_1", "file": "bait_riser_1.wav" },
+		{ "name": "bait_riser_2", "file": "bait_riser_2.wav" },
+		{ "name": "bait_riser_3", "file": "bait_riser_3.wav" },
+		{ "name": "bait_win", "file": "bait_win.wav" },
+		{ "name": "bait_miss", "file": "bait_miss.wav" },
+
+		{ "name": "win_hit_small", "file": "win_hit_small.wav" },
+		{ "name": "win_hit_mid", "file": "win_hit_mid.wav" },
+		{ "name": "win_hit_big", "file": "win_hit_big.wav" },
+		{ "name": "way_ray", "file": "way_ray.wav" },
+		{ "name": "rollup_tick", "file": "rollup_tick.wav", "loop": true },
+		{ "name": "rollup_end", "file": "rollup_end.wav" },
+		{ "name": "tier_up_1", "file": "tier_up_1.wav" },
+		{ "name": "tier_up_2", "file": "tier_up_2.wav" },
+		{ "name": "tier_up_3", "file": "tier_up_3.wav" },
+		{ "name": "tier_up_4", "file": "tier_up_4.wav" }
+	]
+}

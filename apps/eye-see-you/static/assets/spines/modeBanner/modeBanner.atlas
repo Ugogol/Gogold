@@ -1,0 +1,18 @@
+modeBannerPage1.webp
+size: 984, 152
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+facePlate
+  bounds: 2, 2, 980, 96
+  offsets: 0, 0, 980, 96
+  rotate: false
+engravedEyeLeft
+  bounds: 2, 102, 144, 48
+  offsets: 0, 0, 144, 48
+  rotate: false
+engravedEyeRight
+  bounds: 150, 102, 144, 48
+  offsets: 0, 0, 144, 48
+  rotate: false

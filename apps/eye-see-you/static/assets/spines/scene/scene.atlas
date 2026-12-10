@@ -123,3 +123,436 @@ follet_gauche_haut_menthe
 bounds: 496,250,490,216
 follet_gauche_haut_violet
 bounds: 990,250,490,216
+
+follets-vfx-menthe.webp
+size: 1440,1800
+filter: Linear,Linear
+pma: false
+vfx_jet_menthe_00
+bounds: 2,2,336,160
+vfx_jet_menthe_01
+bounds: 342,2,336,160
+vfx_jet_menthe_02
+bounds: 682,2,336,160
+vfx_jet_menthe_03
+bounds: 1022,2,336,160
+vfx_jet_menthe_04
+bounds: 2,166,336,160
+vfx_jet_menthe_05
+bounds: 342,166,336,160
+vfx_jet_menthe_06
+bounds: 682,166,336,160
+vfx_jet_menthe_07
+bounds: 1022,166,336,160
+vfx_jet_menthe_08
+bounds: 2,330,336,160
+vfx_jet_menthe_09
+bounds: 342,330,336,160
+vfx_jet_menthe_10
+bounds: 682,330,336,160
+vfx_jet_menthe_11
+bounds: 1022,330,336,160
+vfx_jet_menthe_12
+bounds: 2,494,336,160
+vfx_jet_menthe_13
+bounds: 342,494,336,160
+vfx_jet_menthe_14
+bounds: 682,494,336,160
+vfx_jet_menthe_15
+bounds: 1022,494,336,160
+vfx_jet_menthe_16
+bounds: 2,658,336,160
+vfx_jet_menthe_17
+bounds: 342,658,336,160
+vfx_jet_menthe_18
+bounds: 682,658,336,160
+vfx_jet_menthe_19
+bounds: 1022,658,336,160
+vfx_charge_menthe_00
+bounds: 2,822,176,176
+vfx_charge_menthe_01
+bounds: 182,822,176,176
+vfx_charge_menthe_02
+bounds: 362,822,176,176
+vfx_charge_menthe_03
+bounds: 542,822,176,176
+vfx_charge_menthe_04
+bounds: 722,822,176,176
+vfx_charge_menthe_05
+bounds: 902,822,176,176
+vfx_charge_menthe_06
+bounds: 1082,822,176,176
+vfx_charge_menthe_07
+bounds: 1262,822,176,176
+vfx_charge_menthe_08
+bounds: 2,1002,176,176
+vfx_charge_menthe_09
+bounds: 182,1002,176,176
+vfx_charge_menthe_10
+bounds: 362,1002,176,176
+vfx_charge_menthe_11
+bounds: 542,1002,176,176
+vfx_charge_menthe_12
+bounds: 722,1002,176,176
+vfx_charge_menthe_13
+bounds: 902,1002,176,176
+vfx_charge_menthe_14
+bounds: 1082,1002,176,176
+vfx_charge_menthe_15
+bounds: 1262,1002,176,176
+vfx_impact_menthe_00
+bounds: 2,1182,192,192
+vfx_impact_menthe_01
+bounds: 198,1182,192,192
+vfx_impact_menthe_02
+bounds: 394,1182,192,192
+vfx_impact_menthe_03
+bounds: 590,1182,192,192
+vfx_impact_menthe_04
+bounds: 786,1182,192,192
+vfx_impact_menthe_05
+bounds: 982,1182,192,192
+vfx_impact_menthe_06
+bounds: 1178,1182,192,192
+vfx_impact_menthe_07
+bounds: 2,1378,192,192
+vfx_impact_menthe_08
+bounds: 198,1378,192,192
+vfx_impact_menthe_09
+bounds: 394,1378,192,192
+vfx_impact_menthe_10
+bounds: 590,1378,192,192
+vfx_impact_menthe_11
+bounds: 786,1378,192,192
+vfx_impact_menthe_12
+bounds: 982,1378,192,192
+vfx_impact_menthe_13
+bounds: 1178,1378,192,192
+vfx_impact_menthe_14
+bounds: 2,1574,192,192
+vfx_impact_menthe_15
+bounds: 198,1574,192,192
+vfx_impact_menthe_16
+bounds: 394,1574,192,192
+vfx_impact_menthe_17
+bounds: 590,1574,192,192
+vfx_braise
+bounds: 2,1770,28,24
+
+follets-vfx-corail.webp
+size: 1440,1800
+filter: Linear,Linear
+pma: false
+vfx_jet_corail_00
+bounds: 2,2,336,160
+vfx_jet_corail_01
+bounds: 342,2,336,160
+vfx_jet_corail_02
+bounds: 682,2,336,160
+vfx_jet_corail_03
+bounds: 1022,2,336,160
+vfx_jet_corail_04
+bounds: 2,166,336,160
+vfx_jet_corail_05
+bounds: 342,166,336,160
+vfx_jet_corail_06
+bounds: 682,166,336,160
+vfx_jet_corail_07
+bounds: 1022,166,336,160
+vfx_jet_corail_08
+bounds: 2,330,336,160
+vfx_jet_corail_09
+bounds: 342,330,336,160
+vfx_jet_corail_10
+bounds: 682,330,336,160
+vfx_jet_corail_11
+bounds: 1022,330,336,160
+vfx_jet_corail_12
+bounds: 2,494,336,160
+vfx_jet_corail_13
+bounds: 342,494,336,160
+vfx_jet_corail_14
+bounds: 682,494,336,160
+vfx_jet_corail_15
+bounds: 1022,494,336,160
+vfx_jet_corail_16
+bounds: 2,658,336,160
+vfx_jet_corail_17
+bounds: 342,658,336,160
+vfx_jet_corail_18
+bounds: 682,658,336,160
+vfx_jet_corail_19
+bounds: 1022,658,336,160
+vfx_charge_corail_00
+bounds: 2,822,176,176
+vfx_charge_corail_01
+bounds: 182,822,176,176
+vfx_charge_corail_02
+bounds: 362,822,176,176
+vfx_charge_corail_03
+bounds: 542,822,176,176
+vfx_charge_corail_04
+bounds: 722,822,176,176
+vfx_charge_corail_05
+bounds: 902,822,176,176
+vfx_charge_corail_06
+bounds: 1082,822,176,176
+vfx_charge_corail_07
+bounds: 1262,822,176,176
+vfx_charge_corail_08
+bounds: 2,1002,176,176
+vfx_charge_corail_09
+bounds: 182,1002,176,176
+vfx_charge_corail_10
+bounds: 362,1002,176,176
+vfx_charge_corail_11
+bounds: 542,1002,176,176
+vfx_charge_corail_12
+bounds: 722,1002,176,176
+vfx_charge_corail_13
+bounds: 902,1002,176,176
+vfx_charge_corail_14
+bounds: 1082,1002,176,176
+vfx_charge_corail_15
+bounds: 1262,1002,176,176
+vfx_impact_corail_00
+bounds: 2,1182,192,192
+vfx_impact_corail_01
+bounds: 198,1182,192,192
+vfx_impact_corail_02
+bounds: 394,1182,192,192
+vfx_impact_corail_03
+bounds: 590,1182,192,192
+vfx_impact_corail_04
+bounds: 786,1182,192,192
+vfx_impact_corail_05
+bounds: 982,1182,192,192
+vfx_impact_corail_06
+bounds: 1178,1182,192,192
+vfx_impact_corail_07
+bounds: 2,1378,192,192
+vfx_impact_corail_08
+bounds: 198,1378,192,192
+vfx_impact_corail_09
+bounds: 394,1378,192,192
+vfx_impact_corail_10
+bounds: 590,1378,192,192
+vfx_impact_corail_11
+bounds: 786,1378,192,192
+vfx_impact_corail_12
+bounds: 982,1378,192,192
+vfx_impact_corail_13
+bounds: 1178,1378,192,192
+vfx_impact_corail_14
+bounds: 2,1574,192,192
+vfx_impact_corail_15
+bounds: 198,1574,192,192
+vfx_impact_corail_16
+bounds: 394,1574,192,192
+vfx_impact_corail_17
+bounds: 590,1574,192,192
+
+follets-vfx-bleu_or.webp
+size: 1440,1800
+filter: Linear,Linear
+pma: false
+vfx_jet_bleu_or_00
+bounds: 2,2,336,160
+vfx_jet_bleu_or_01
+bounds: 342,2,336,160
+vfx_jet_bleu_or_02
+bounds: 682,2,336,160
+vfx_jet_bleu_or_03
+bounds: 1022,2,336,160
+vfx_jet_bleu_or_04
+bounds: 2,166,336,160
+vfx_jet_bleu_or_05
+bounds: 342,166,336,160
+vfx_jet_bleu_or_06
+bounds: 682,166,336,160
+vfx_jet_bleu_or_07
+bounds: 1022,166,336,160
+vfx_jet_bleu_or_08
+bounds: 2,330,336,160
+vfx_jet_bleu_or_09
+bounds: 342,330,336,160
+vfx_jet_bleu_or_10
+bounds: 682,330,336,160
+vfx_jet_bleu_or_11
+bounds: 1022,330,336,160
+vfx_jet_bleu_or_12
+bounds: 2,494,336,160
+vfx_jet_bleu_or_13
+bounds: 342,494,336,160
+vfx_jet_bleu_or_14
+bounds: 682,494,336,160
+vfx_jet_bleu_or_15
+bounds: 1022,494,336,160
+vfx_jet_bleu_or_16
+bounds: 2,658,336,160
+vfx_jet_bleu_or_17
+bounds: 342,658,336,160
+vfx_jet_bleu_or_18
+bounds: 682,658,336,160
+vfx_jet_bleu_or_19
+bounds: 1022,658,336,160
+vfx_charge_bleu_or_00
+bounds: 2,822,176,176
+vfx_charge_bleu_or_01
+bounds: 182,822,176,176
+vfx_charge_bleu_or_02
+bounds: 362,822,176,176
+vfx_charge_bleu_or_03
+bounds: 542,822,176,176
+vfx_charge_bleu_or_04
+bounds: 722,822,176,176
+vfx_charge_bleu_or_05
+bounds: 902,822,176,176
+vfx_charge_bleu_or_06
+bounds: 1082,822,176,176
+vfx_charge_bleu_or_07
+bounds: 1262,822,176,176
+vfx_charge_bleu_or_08
+bounds: 2,1002,176,176
+vfx_charge_bleu_or_09
+bounds: 182,1002,176,176
+vfx_charge_bleu_or_10
+bounds: 362,1002,176,176
+vfx_charge_bleu_or_11
+bounds: 542,1002,176,176
+vfx_charge_bleu_or_12
+bounds: 722,1002,176,176
+vfx_charge_bleu_or_13
+bounds: 902,1002,176,176
+vfx_charge_bleu_or_14
+bounds: 1082,1002,176,176
+vfx_charge_bleu_or_15
+bounds: 1262,1002,176,176
+vfx_impact_bleu_or_00
+bounds: 2,1182,192,192
+vfx_impact_bleu_or_01
+bounds: 198,1182,192,192
+vfx_impact_bleu_or_02
+bounds: 394,1182,192,192
+vfx_impact_bleu_or_03
+bounds: 590,1182,192,192
+vfx_impact_bleu_or_04
+bounds: 786,1182,192,192
+vfx_impact_bleu_or_05
+bounds: 982,1182,192,192
+vfx_impact_bleu_or_06
+bounds: 1178,1182,192,192
+vfx_impact_bleu_or_07
+bounds: 2,1378,192,192
+vfx_impact_bleu_or_08
+bounds: 198,1378,192,192
+vfx_impact_bleu_or_09
+bounds: 394,1378,192,192
+vfx_impact_bleu_or_10
+bounds: 590,1378,192,192
+vfx_impact_bleu_or_11
+bounds: 786,1378,192,192
+vfx_impact_bleu_or_12
+bounds: 982,1378,192,192
+vfx_impact_bleu_or_13
+bounds: 1178,1378,192,192
+vfx_impact_bleu_or_14
+bounds: 2,1574,192,192
+vfx_impact_bleu_or_15
+bounds: 198,1574,192,192
+vfx_impact_bleu_or_16
+bounds: 394,1574,192,192
+vfx_impact_bleu_or_17
+bounds: 590,1574,192,192
+
+irisNotches.webp
+size: 1024, 1024
+filter: Linear, Linear
+pma: false
+gauche_iris_flare
+bounds: 4, 4, 380, 424
+droit_iris_flare
+bounds: 392, 4, 380, 424
+gauche_iris_notch_1_off
+bounds: 780, 4, 144, 199
+gauche_iris_notch_1_on
+bounds: 4, 436, 144, 199
+droit_iris_notch_1_off
+bounds: 156, 436, 144, 199
+droit_iris_notch_1_on
+bounds: 308, 436, 144, 199
+gauche_iris_notch_2_off
+bounds: 460, 436, 172, 182
+gauche_iris_notch_2_on
+bounds: 640, 436, 172, 182
+droit_iris_notch_2_off
+bounds: 820, 436, 172, 182
+droit_iris_notch_2_on
+bounds: 4, 643, 172, 182
+gauche_iris_notch_3_off
+bounds: 184, 643, 263, 82
+gauche_iris_notch_3_on
+bounds: 455, 643, 263, 82
+droit_iris_notch_3_off
+bounds: 726, 643, 263, 82
+droit_iris_notch_3_on
+bounds: 4, 833, 263, 82
+
+eclipseEyes.webp
+size: 1608, 958
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+gauche_paupiere_haute_eclipse
+  bounds: 3, 3, 792, 386
+  offsets: 0, 0, 792, 386
+  rotate: false
+  index: -1
+droit_paupiere_haute_eclipse
+  bounds: 809, 3, 792, 398
+  offsets: 0, 0, 792, 398
+  rotate: false
+  index: -1
+gauche_paupiere_basse_eclipse
+  bounds: 3, 397, 792, 346
+  offsets: 0, 0, 792, 346
+  rotate: false
+  index: -1
+droit_paupiere_basse_eclipse
+  bounds: 809, 397, 792, 342
+  offsets: 0, 0, 792, 342
+  rotate: false
+  index: -1
+halo_eclipse
+  bounds: 3, 755, 351, 196
+  offsets: 0, 0, 351, 196
+  rotate: false
+  index: -1
+
+graphiteLids.webp
+size: 1593, 753
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+gauche_paupiere_haute_bonus
+  bounds: 3, 3, 792, 386
+  offsets: 0, 0, 792, 386
+  rotate: false
+  index: -1
+droit_paupiere_haute_bonus
+  bounds: 798, 3, 792, 398
+  offsets: 0, 0, 792, 398
+  rotate: false
+  index: -1
+gauche_paupiere_basse_bonus
+  bounds: 3, 404, 792, 346
+  offsets: 0, 0, 792, 346
+  rotate: false
+  index: -1
+droit_paupiere_basse_bonus
+  bounds: 798, 404, 792, 342
+  offsets: 0, 0, 792, 342
+  rotate: false
+  index: -1

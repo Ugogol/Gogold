@@ -1,0 +1,13 @@
+l2.webp
+size: 640, 320
+filter: Linear,Linear
+repeat: none
+pma: false
+cire
+  bounds: 1, 1, 278, 248
+  offsets: 0, 0, 278, 248
+  index: -1
+cire_reflet
+  bounds: 282, 1, 278, 248
+  offsets: 0, 0, 278, 248
+  index: -1

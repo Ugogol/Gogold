@@ -1,0 +1,71 @@
+cellFx.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+scissionSeam
+  bounds: 1, 1, 60, 290
+  offsets: 0, 0, 60, 290
+  rotate: false
+  index: -1
+scissionEdge
+  bounds: 63, 1, 60, 290
+  offsets: 0, 0, 60, 290
+  rotate: false
+  index: -1
+scissionVein
+  bounds: 125, 1, 60, 290
+  offsets: 0, 0, 60, 290
+  rotate: false
+  index: -1
+sealEye
+  bounds: 188, 1, 114, 62
+  offsets: 0, 0, 114, 62
+  rotate: false
+  index: -1
+sealLight
+  bounds: 188, 66, 114, 62
+  offsets: 0, 0, 114, 62
+  rotate: false
+  index: -1
+chevronLeft
+  bounds: 188, 130, 58, 62
+  offsets: 0, 0, 58, 62
+  rotate: false
+  index: -1
+chevronLight
+  bounds: 246, 130, 58, 62
+  offsets: 0, 0, 58, 62
+  rotate: false
+  index: -1
+badgeEmber
+  bounds: 306, 1, 131, 62
+  offsets: 0, 0, 131, 62
+  rotate: false
+  index: -1
+badgeEmberLight
+  bounds: 439, 1, 131, 62
+  offsets: 0, 0, 131, 62
+  rotate: false
+  index: -1
+badgeFlame
+  bounds: 306, 66, 131, 62
+  offsets: 0, 0, 131, 62
+  rotate: false
+  index: -1
+badgeFlameLight
+  bounds: 439, 66, 131, 62
+  offsets: 0, 0, 131, 62
+  rotate: false
+  index: -1
+badgeIncandescent
+  bounds: 306, 130, 131, 62
+  offsets: 0, 0, 131, 62
+  rotate: false
+  index: -1
+badgeIncandescentLight
+  bounds: 439, 130, 131, 62
+  offsets: 0, 0, 131, 62
+  rotate: false
+  index: -1

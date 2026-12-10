@@ -1,0 +1,18 @@
+l3.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+creux
+  bounds: 1, 1, 258, 261
+  offsets: 0, 0, 258, 261
+  index: -1
+pilon
+  bounds: 262, 1, 236, 167
+  offsets: 0, 0, 236, 167
+  index: -1
+levre_avant
+  bounds: 262, 171, 205, 117
+  offsets: 0, 0, 205, 117
+  index: -1

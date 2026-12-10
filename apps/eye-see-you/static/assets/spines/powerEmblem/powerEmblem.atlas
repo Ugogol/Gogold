@@ -1,0 +1,50 @@
+braiseAtlas.webp
+size: 1340, 686
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+braiseBody
+  bounds: 3, 3, 664, 678
+  offsets: 0, 0, 664, 678
+  rotate: false
+  index: -1
+braiseMaterialLight
+  bounds: 673, 3, 664, 678
+  offsets: 0, 0, 664, 678
+  rotate: false
+  index: -1
+
+scissionAtlas.webp
+size: 1168, 692
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+scissionBody
+  bounds: 3, 3, 578, 684
+  offsets: 0, 0, 578, 684
+  rotate: false
+  index: -1
+scissionMaterialLight
+  bounds: 587, 3, 578, 684
+  offsets: 0, 0, 578, 684
+  rotate: false
+  index: -1
+
+contrechampAtlas.webp
+size: 1406, 576
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+contrechampBody
+  bounds: 3, 3, 697, 568
+  offsets: 0, 0, 697, 568
+  rotate: false
+  index: -1
+contrechampMaterialLight
+  bounds: 706, 3, 697, 568
+  offsets: 0, 0, 697, 568
+  rotate: false
+  index: -1

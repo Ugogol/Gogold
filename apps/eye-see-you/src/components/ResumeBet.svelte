@@ -30,6 +30,7 @@
 
 	let pending = $state(false);
 	let busy = $state(false);
+	let failed = $state(false);
 
 	const resume = () => {
 		pending = false;
@@ -42,12 +43,19 @@
 	const skip = async () => {
 		if (busy) return;
 		busy = true;
+		failed = false;
 		const bet = stateBet.betToResume as Bet | null;
 		try {
 			const data = await requestEndRound({ sessionID: stateUrlDerived.sessionID(), rgsUrl: stateUrlDerived.rgsUrl() });
-			if (data?.balance?.amount !== undefined) stateBet.balanceAmount = data.balance.amount / API_AMOUNT_MULTIPLIER;
+			if (data?.balance?.amount === undefined) throw data;
+			stateBet.balanceAmount = data.balance.amount / API_AMOUNT_MULTIPLIER;
 		} catch (error) {
+			// Round toujours ouvert côté RGS : la fenêtre reste, sinon la mise
+			// suivante serait refusée jusqu'au rechargement de la page.
 			console.error(error);
+			failed = true;
+			busy = false;
+			return;
 		}
 		const lastReveal = bet ? _.findLast(bet.state, (bookEvent) => bookEvent?.type === 'reveal') : undefined;
 		if (lastReveal) context.stateGameDerived.enhancedBoard.settle(lastReveal.board);
@@ -72,9 +80,12 @@
 			<p>
 				{word(
 					'Your previous round was interrupted. Its result is already decided and will be paid whether you watch it or skip it.',
-					'Your previous round was interrupted. Its result is already decided and will be credited whether you watch it or skip it.',
+					'Your previous round was interrupted. Its result is already decided and will be added to your balance whether you watch it or skip it.',
 				)}
 			</p>
+			{#if failed}
+				<p class="failed" role="alert">The round could not be closed. Check your connection and try again, or watch it.</p>
+			{/if}
 			<div class="buttons">
 				<button type="button" class="watch" onclick={resume} disabled={busy}>▶ WATCH ROUND</button>
 				<button type="button" class="skip" onclick={skip} disabled={busy}>SKIP</button>
@@ -117,6 +128,10 @@
 		font-size: calc(1 * var(--u));
 		line-height: 1.45;
 		color: rgba(255, 243, 224, 0.85);
+	}
+	.failed {
+		margin-top: calc(0.8 * var(--u));
+		color: #ffb27a;
 	}
 	.buttons {
 		display: flex;

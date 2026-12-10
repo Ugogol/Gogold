@@ -1,0 +1,14 @@
+h4.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+bouteille
+  bounds: 1, 1, 200, 278
+  offsets: 0, 0, 200, 278
+  index: -1
+lueur_potion
+  bounds: 203, 1, 196, 117
+  offsets: 0, 0, 196, 117
+  index: -1

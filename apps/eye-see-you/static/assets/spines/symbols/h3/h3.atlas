@@ -1,0 +1,22 @@
+h3.webp
+size: 640, 320
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+cloche
+  bounds: 1, 1, 225, 280
+  offsets: 0, 0, 225, 280
+  index: -1
+reflet_verre
+  bounds: 229, 1, 219, 277
+  offsets: 0, 0, 219, 277
+  index: -1
+esprit
+  bounds: 450, 1, 79, 109
+  offsets: 0, 0, 79, 109
+  index: -1
+eclat_cristal
+  bounds: 531, 1, 92, 51
+  offsets: 0, 0, 92, 51
+  index: -1

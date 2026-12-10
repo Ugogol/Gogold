@@ -1,0 +1,84 @@
+bigAtlas.webp
+size: 2362, 496
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+bigBody
+  bounds: 2, 2, 1178, 491
+  offsets: 0, 0, 1178, 491
+  rotate: false
+  index: -1
+bigMaterialLight
+  bounds: 1182, 2, 1178, 491
+  offsets: 0, 0, 1178, 491
+  rotate: false
+  index: -1
+
+superAtlas.webp
+size: 2512, 543
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+superBody
+  bounds: 2, 2, 1252, 538
+  offsets: 0, 0, 1252, 538
+  rotate: false
+  index: -1
+superMaterialLight
+  bounds: 1257, 2, 1252, 538
+  offsets: 0, 0, 1252, 538
+  rotate: false
+  index: -1
+
+megaAtlas.webp
+size: 2635, 702
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+megaBody
+  bounds: 2, 2, 1314, 698
+  offsets: 0, 0, 1314, 698
+  rotate: false
+  index: -1
+megaMaterialLight
+  bounds: 1318, 2, 1314, 698
+  offsets: 0, 0, 1314, 698
+  rotate: false
+  index: -1
+
+epicAtlas.webp
+size: 2380, 762
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+epicBody
+  bounds: 2, 2, 1186, 758
+  offsets: 0, 0, 1186, 758
+  rotate: false
+  index: -1
+epicMaterialLight
+  bounds: 1191, 2, 1186, 758
+  offsets: 0, 0, 1186, 758
+  rotate: false
+  index: -1
+
+maxAtlas.webp
+size: 2665, 754
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+maxBody
+  bounds: 2, 2, 1329, 750
+  offsets: 0, 0, 1329, 750
+  rotate: false
+  index: -1
+maxMaterialLight
+  bounds: 1334, 2, 1329, 750
+  offsets: 0, 0, 1329, 750
+  rotate: false
+  index: -1

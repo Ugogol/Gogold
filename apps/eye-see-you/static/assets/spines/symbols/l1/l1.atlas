@@ -1,0 +1,13 @@
+l1.webp
+size: 640, 320
+filter: Linear,Linear
+repeat: none
+pma: false
+champignon
+  bounds: 1, 1, 276, 247
+  offsets: 0, 0, 276, 247
+  index: -1
+champignon_reflet
+  bounds: 280, 1, 276, 247
+  offsets: 0, 0, 276, 247
+  index: -1

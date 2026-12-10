@@ -15,11 +15,13 @@ const nearAngle = (a,b) => a + ((b-a+540)%360-180);
 const addRotation = (a,b,t) => mix(a,nearAngle(a,b),t);
 
 const FLAME_STATIONS = 5;
-const FIRE_RGB = [[.2,1,.76],[.09,1,.52],[1,.16,.09],[.21,.55,1]];
+const FIRE_RGB = [[.2,1,.76],[.16,1,.62],[1,.30,.13],[.58,.72,1]];
 const REST_FIRE = Object.freeze({mode:0,energy:0,travel:0,landing:0,heading:90,speed:0});
-function hover(w,i,t) {
+// GOGOLD : `calm` (0–1) règle l'amplitude du flottement d'un follet AU REPOS
+// (bait d'anticipation du jeu, README.md) ; 1 = comportement livré.
+function hover(w,i,t,calm=1) {
   const phase=t*TAU/8,offset=i*1.63;
-  const wave=(n,p)=>Math.sin(n*phase+offset+p);
+  const wave=(n,p)=>calm*Math.sin(n*phase+offset+p);
   return {x:w.home[0]+2.9*wave(2,.3)+1.2*wave(3,1.1),
     y:w.home[1]+6.4*wave(3,0)+1.35*wave(2,.86),
     r:1.55*wave(2,1.8),sx:1+.018*wave(4,1.1),sy:1-.014*wave(4,1.1),
@@ -30,12 +32,14 @@ function hover(w,i,t) {
 function makeFlight(w,i,t,order,eyes,initialWeights) {
   const start=hover(w,i,t),dx=order.x-start.x,dy=order.y-start.y,dist=Math.hypot(dx,dy);
   const ux=dist>.01?dx/dist:(w.eye==='gauche'?1:-1),uy=dist>.01?dy/dist:0;
-  const back=Math.min(11,dist*.06),ax=start.x-ux*back,ay=start.y-uy*back;
+  const back=Math.min(20,dist*.08),ax=start.x-ux*back,ay=start.y-uy*back;
   const side=w.id.endsWith('haut')?-1:1,arc=Math.min(67,dist*.11)*side;
   const nx=-uy*Math.sign(ux||1),ny=ux*Math.sign(ux||1);
-  const wind=[0,.40,.32,.36][order.mode]+.038*(order.index%3);
-  const fly=.37+Math.min(dist,1100)*.00014;
-  return {start,time:t,order,initialWeights,wind,fly,hit:t+wind+fly,end:t+wind+fly+.52,
+  const wind=[0,.42,.37,.40][order.mode]+.046*(order.index%3);
+  const fly=.34+Math.min(dist,1100)*.00016;
+  // GOGOLD : `ramp` = montée de la charge ; `wind` peut s'allonger d'une attente
+  // enflammée avant le départ (`ignite`, plus bas). Sans attente, ramp = wind.
+  return {start,time:t,order,initialWeights,wind,ramp:wind,fly,hit:t+wind+fly,end:t+wind+fly+.61,
     ax,ay,bx:ax+dx*.32+nx*arc,by:ay+dy*.32+ny*arc,
     cx:order.x-dx*.26+nx*arc*.44,cy:order.y-dy*.26+ny*arc*.44,ux,uy};
 }
@@ -43,7 +47,7 @@ function makeFlight(w,i,t,order,eyes,initialWeights) {
 function path(f,u) {
   u=clamp(u);
   // Cubic acceleration leaves the held anticipation with zero velocity.
-  const k=u*u*(2.25-1.25*u),q=1-k;
+  const k=u**1.72,q=1-k;
   const {ax,ay,bx,by,cx,cy,order}=f;
   return {x:q*q*q*ax+3*q*q*k*bx+3*q*k*k*cx+k*k*k*order.x,
     y:q*q*q*ay+3*q*q*k*by+3*q*k*k*cy+k*k*k*order.y,
@@ -54,16 +58,16 @@ function path(f,u) {
 function flightPose(w,i,t,f,eyes,ambient){
   const age=t-f.time,after=t-f.hit,u=(age-f.wind)/f.fly;
   const base=hover(w,i,t),target=unit(f.order.mode);
-  let weights=blend(f.initialWeights,target,ease(age/(f.wind*.72)));
+  let weights=blend(f.initialWeights,target,ease(age/(f.ramp*.72)));
   if(after>=.17){
     const k=ease((after-.17)/.35);
     return {...base,sx:base.sx*(.58+.42*k),sy:base.sy*(.58+.42*k),alpha:k,weights:blend(target,ambient,k)};
   }
-  const charging=u<0,charge=ease(age/f.wind),travel=ease(u/.39);
+  const charging=u<0,charge=ease(age/f.ramp),travel=ease(u/.39);
   const source=charging?{x:mix(base.x,f.ax,charge),y:mix(base.y,f.ay,charge)}:path(f,u);
-  const heat=ease(age/(f.wind*.66))*(1-ease(after/.155));
+  const heat=ease(age/(f.ramp*.59))*(1-ease(after/.21));
   const squash=charge*(1-travel);
-  const late=ease(u/.31);
+  const late=ease((u+.018)/.23);
   const fire={mode:f.order.mode,energy:heat,travel,landing:ease(after/.16),
     heading:path(f,u).r,speed:Math.sin(Math.PI*clamp(u)*.7),age,u};
   return {...base,x:source.x,y:source.y,
@@ -80,17 +84,18 @@ const off=()=>shape(0,0,0,1,1,0);
 
 function flamePose(w,i,t,p,f){
   const fire=p.fire,mode=fire.mode,rgb=FIRE_RGB[mode],heat=fire.energy;
-  const crown=shape(p.x,p.y,p.r,p.sx,p.sy,heat*p.alpha*.95,rgb);
-  const glow=shape(p.x,p.y,0,1.65,1.28,heat*(.25+.06*Math.sin(t*21+i)),rgb);
+  const crown=shape(p.x,p.y,p.r,p.sx,p.sy,heat*p.alpha*.29,rgb);
+  const glow=shape(p.x,p.y,0,1.75,1.60,heat*(.30+.13*p.alpha+.065*Math.sin(t*21+i)),rgb);
   const spare=off(),rails=[];
   if(!mode){
     return {mode,crown,glow,rails,spare,alpha:0};
   }
   // Buoyancy lifts an igniting flame. As the head accelerates, its wake turns
   // downstream, each subsequent section responding later than the previous one.
-  const u=fire.u,rot=90+(w.eye==='gauche'?6:-6),charge=ease(fire.age/f.wind);
-  const life=1-fire.landing, length=(.13+.34*charge+.49*fire.travel+.13*fire.speed)*life;
-  const width=(.28+.46*charge-.26*fire.travel)*life;
+  const u=fire.u,rot=90+(w.eye==='gauche'?6:-6),charge=ease(fire.age/f.ramp);
+  const life=1-.78*fire.landing;
+  const length=(.20+.28*charge+.76*fire.travel+.25*fire.speed)*life;
+  const width=(.46+.41*charge-.04*fire.travel-.29*ease((u-.8)/.2))*life;
   let cx=p.x,cy=p.y;
   for(let n=0;n<FLAME_STATIONS;n++){
     const s=n/(FLAME_STATIONS-1),lag=s*.105,backU=u-lag/f.fly;
@@ -108,32 +113,44 @@ function flamePose(w,i,t,p,f){
         Math.max(.02,length),Math.max(.02,width),1));
     }
   }
-  // A second short tongue peels off the painted body only during ignition.
-  const posAngle=(w.heading+p.r)*rad,baseOffset=39*p.sx;
-  const wake=1-ease((u+.012)/.26),tilt=81+(i%2?12:-9)+11*Math.sin(t*13+i);
-  Object.assign(spare,shape(p.x-Math.cos(posAngle)*baseOffset,p.y-Math.sin(posAngle)*baseOffset,
-    tilt,(.12+.17*charge)*wake,(.13+.20*charge)*wake,heat*.72*wake));
-  return {mode,crown,glow,rails,spare,alpha:heat};
+  // The upright flame is pinned to the follet while it gathers heat.
+  const wake=1-ease((u+.015)/.22);
+  const tilt=(w.eye==='gauche'?-5:5)+4*Math.sin(t*12+i);
+  Object.assign(spare,shape(p.x,p.y+18,tilt,.49+charge*.33,.44+charge*.53,heat*wake*.96));
+  const jetAlpha=heat*ease((u+.025)/.19);
+  const jetFrame=Math.floor((fire.age*40+i*2.7)%20);
+  const chargeFrame=Math.floor((fire.age*32+i*2.3)%16);
+  return {mode,crown,glow,rails,spare,alpha:jetAlpha,jetFrame,chargeFrame};
 }
 
-function sampleWisp(w,i,t,f,eyes,ambient){
-  const p=f?flightPose(w,i,t,f,eyes,ambient):{...hover(w,i,t),weights:ambient};
+function sampleWisp(w,i,t,f,eyes,ambient,calm=1){
+  const p=f?flightPose(w,i,t,f,eyes,ambient):{...hover(w,i,t,calm),weights:ambient};
   const flame=flamePose(w,i,t,p,f);
-  let flash=off(),ring=off(),sparkA=off(),sparkB=off();
+  let flash=off(),ring=off(),sparkA=off(),sparkB=off(),impactFrame=0;
   if(f){
-    const after=t-f.hit;
-    if(after>=0 && after<=.41){
-      const u=clamp(after/.41),s=ease(u),{x,y}=f.order,bloom=(1-u)**1.85,col=FIRE_RGB[f.order.mode];
-      flash=shape(x,y,5+8*s,.55*(1-.73*s),.62*(1-.73*s),bloom,blend(col,white,.84));
-      ring=shape(x,y,0,.22+1.00*s,.22+1.00*s,.73*bloom,col);
-      const mote=(delay,dir,dy)=>{
-        const v=clamp((after-delay)/.30),d=ease(v),scale=.18*(1-.70*d);
-        return shape(x+dir*(10+20*d),y+dy*(10+22*d),-8+29*d,scale,scale,Math.sin(Math.PI*v)**.80,blend(col,white,.5));
-      };
-      sparkA=mote(.026,1,-1);sparkB=mote(.055,-.78,.76);
+    const after=t-f.hit, u=(t-f.time-f.wind)/f.fly;
+    const {x,y}=f.order, color=FIRE_RGB[f.order.mode];
+    if(after>=0 && after<=.58){
+      const q=clamp(after/.58);
+      impactFrame=Math.min(17,Math.floor(q*18));
+      const size=1.02+.12*ease(q);
+      ring=shape(x,y,(i%2?-1:1)*9,size,size,1-ease((q-.91)/.09));
+      flash=shape(x,y,0,1.14+q*.75,1.10+q*.70,(1-q)**6*.63,color);
     }
+    // Delayed samples follow the cast's path and drift outwards as the tail loses heat.
+    const ember=(delay,offset,width)=>{
+      const q=u-delay/f.fly;
+      if(q<=0 || q>=1)return off();
+      const last=path(f,q), bearing=last.r*rad;
+      const drift=offset*ease(q/.28);
+      return shape(last.x-Math.sin(bearing)*drift,last.y+Math.cos(bearing)*drift,
+        last.r,.57+width*q,.14+width*.29,Math.sin(Math.PI*q)**.67*.68,blend(color,white,.48));
+    };
+    sparkA=ember(.091,-15,.37);
+    sparkB=ember(.147,21,.28);
   }
-  return {id:w.id,body:p,flame,glow:flame.glow,flash,ring,sparkA,sparkB};
+  return {id:w.id,body:p,flame,glow:flame.glow,flash,ring,sparkA,sparkB,impactFrame,
+    impactMode:f?PALETTES[f.order.mode]:null};
 }
 
 function targetList(name,cells) {
@@ -153,11 +170,27 @@ function targetList(name,cells) {
   return result;
 }
 
-export function createWispMotion(config,{onImpact=()=>{}}={}) {
+// GOGOLD — allumage en série (divergence documentée dans README.md) : avec
+// `ignition` > 0 (secondes), les follets d'une même activation s'allument l'un
+// après l'autre, à `ignition` d'écart, restent enflammés, puis partent quand le
+// dernier a fini sa charge et que tous sont restés `hold` secondes allumés
+// ensemble : ENSEMBLE, ou l'un après l'autre à `departure` secondes d'écart,
+// dans l'ordre d'allumage. `onIgnite` signale chaque
+// allumage, avec son rang dans l'activation (`step`). `ignition` = 0 :
+// comportement livré.
+function ignite(f,delay,hold){
+  f.time+=delay;f.wind+=hold;f.hit+=delay+hold;f.end+=delay+hold;
+}
+
+export function createWispMotion(config,{onImpact=()=>{},onIgnite=()=>{},onDepart=()=>{},ignition=0,departure=0,hold=0}={}) {
   const {wisps,eyes}=config, jobs=wisps.map(()=>null), queue=[];
+  const litByBatch=new Map();
+  // GOGOLD — taille de chaque activation : signale le DERNIER allumage (`last`).
+  const batchSize=new Map();
   const lastUse=wisps.map(()=>-1);
   let useCount=0;
   let time=0, batch=0, mood={from:unit(0),to:unit(0),time:0,duration:1},mode=0;
+  let calm=1; // GOGOLD : amplitude du flottement au repos (`still`).
   const weights=(t=time)=>blend(mood.from,mood.to,ease((t-mood.time)/mood.duration));
   function color(next,duration){mood={from:weights(),to:unit(next),time,duration};mode=next;}
   function dispatch() {
@@ -169,32 +202,64 @@ export function createWispMotion(config,{onImpact=()=>{}}={}) {
   }
   function activate(name,cells) {
     const orders=targetList(name,cells), ticket=++batch;
+    batchSize.set(ticket,orders.length);
     color(PALETTES.indexOf(name),config.timings[name].enter);
     for(const o of orders)queue.push({...o,batch:ticket});
-    dispatch();
+    dispatchInSeries();
     return {ticket,orders};
   }
+  // Les follets pris par un même `dispatch`, en alternant les yeux : allumés
+  // l'un après l'autre, ils partent quand le dernier a fini sa charge, ensemble
+  // ou un par un (`departure`).
+  function dispatchInSeries(){
+    const before=jobs.slice();
+    dispatch();
+    if(!(ignition>0))return;
+    const rank={};
+    const lit=jobs.map((f,i)=>f&&f!==before[i]?i:-1).filter(i=>i>=0)
+      .map(i=>({i,r:(rank[wisps[i].eye]=(rank[wisps[i].eye]??-1)+1),e:wisps[i].eye==='gauche'?0:1}))
+      .sort((a,b)=>a.r-b.r||a.e-b.e);
+    const launch=Math.max(...lit.map(({i},k)=>k*ignition+jobs[i].ramp))+hold;
+    lit.forEach(({i},k)=>ignite(jobs[i],k*ignition,launch-k*ignition-jobs[i].ramp+k*departure));
+  }
   function release(){if(mode)color(0,config.timings[PALETTES[mode]].release);}
+  // GOGOLD — rythme réglé à chaud (turbo, README.md) : `pace` remplace
+  // `ignition`, `hold` et `departure` pour les follets pris ENSUITE ; ceux déjà
+  // en vol gardent le leur. Une clé absente garde sa valeur.
+  function pace(o={}){ignition=o.ignition??ignition;departure=o.departure??departure;hold=o.hold??hold;}
   function update(dt) {
     if(!Number.isFinite(dt)||dt<0)throw new RangeError('Delta attendu en secondes positives ou nulles.');
-    const end=time+dt, signals=[];
+    const end=time+dt, signals=[], ignitions=[], departures=[];
     while(true){
       let next=Infinity;
-      for(const f of jobs)if(f)next=Math.min(next,f.signaled?f.end:f.hit);
+      for(const f of jobs)if(f)next=Math.min(next,!f.lit?f.time:!f.departed?f.time+f.wind:f.signaled?f.end:f.hit);
       if(next>end)break;
       time=next;
       for(let i=0;i<jobs.length;i++){
         const f=jobs[i];if(!f)continue;
+        if(!f.lit && f.time<=time){
+          f.lit=true;
+          const step=litByBatch.get(f.order.batch)??0;
+          litByBatch.set(f.order.batch,step+1);
+          ignitions.push({...f.order,wisp:wisps[i].id,time:f.time,step,last:step+1>=(batchSize.get(f.order.batch)??0)});
+        }
+        // GOGOLD : départ vers la case, fin de la charge (`time` + `wind`).
+        if(f.lit && !f.departed && f.time+f.wind<=time){f.departed=true;departures.push({...f.order,wisp:wisps[i].id,time:f.time+f.wind});}
         if(!f.signaled && f.hit<=time){f.signaled=true;signals.push({...f.order,wisp:wisps[i].id,time:f.hit});}
         if(f.end<=time)jobs[i]=null;
       }
-      dispatch();
+      dispatchInSeries();
     }
     time=end;
+    for(const signal of ignitions)onIgnite(signal);
+    for(const signal of departures)onDepart(signal);
     for(const signal of signals)onImpact(signal);
   }
-  function sample(){const w=weights();return wisps.map((item,i)=>sampleWisp(item,i,time,jobs[i],eyes,w));}
-  return {activate,release,update,sample,get time(){return time;},get busy(){return jobs.some(Boolean)||queue.length>0;}};
+  function sample(){const w=weights();return wisps.map((item,i)=>sampleWisp(item,i,time,jobs[i],eyes,w,calm));}
+  // GOGOLD : `still(amount)` — 1 = flottement livré, 0 = follets immobiles à
+  // leur place ; le jeu fait varier la valeur en douceur (README.md).
+  function still(amount){calm=clamp(1-amount);}
+  return {activate,release,update,sample,pace,still,get time(){return time;},get busy(){return jobs.some(Boolean)||queue.length>0;}};
 }
 
 export function bindWisps(skeleton,config){
@@ -210,6 +275,18 @@ export function bindWisps(skeleton,config){
       secondFire:PALETTES.slice(1).map(k=>slot(prefix+'_langue_'+k)),
       flash:part('etoile'),ring:part('onde'),sparkA:part('eclat_a'),sparkB:part('eclat_b')};
   });
+  const frameKey=(phase,mode,frame)=>`vfx_${phase}_${mode}_${String(frame).padStart(2,'0')}`;
+  function useFrame(slot,key){
+    if(slot.getAttachment()?.name===key)return;
+    const attachment=skeleton.getAttachment(slot.data.index,key);
+    if(!attachment)throw Error('Image VFX absente : '+key);
+    slot.setAttachment(attachment);
+  }
+  for(const g of groups){
+    useFrame(g.sparkA.slot,'vfx_braise');
+    useFrame(g.sparkB.slot,'vfx_braise');
+    useFrame(g.flash.slot,'vfx_bloom');
+  }
   function place(b,p){b.x=p.x;b.y=-p.y;b.rotation=-p.r;b.scaleX=p.sx;b.scaleY=p.sy;}
   function fx(part,p){place(part.bone,p);part.slot.color.set(p.rgb[0],p.rgb[1],p.rgb[2],p.alpha);}
   return function apply(frames){
@@ -223,23 +300,28 @@ export function bindWisps(skeleton,config){
         g.skins[k].color.a=front>=1-1e-8?0:clamp(a/(1-front));
         front+=a;
       }
+      if(v.ring.alpha)useFrame(g.ring.slot,frameKey('impact',v.impactMode,v.impactFrame));
       fx(g.glow,v.glow);fx(g.flash,v.flash);fx(g.ring,v.ring);fx(g.sparkA,v.sparkA);fx(g.sparkB,v.sparkB);
       const flame=v.flame,c=flame.crown;
       g.crown.color.set(c.rgb[0],c.rgb[1],c.rgb[2],c.alpha);
       for(let j=0;j<flame.rails.length;j++)place(g.rails[j],flame.rails[j]);
       place(g.spare,flame.spare);
       for(let k=0;k<3;k++){
-        g.mainFire[k].color.a=flame.mode===k+1?flame.alpha:0;
-        g.secondFire[k].color.a=flame.mode===k+1?flame.spare.alpha:0;
+        const active=flame.mode===k+1;
+        const mode=PALETTES[k+1];
+        if(active && flame.alpha)useFrame(g.mainFire[k],frameKey('jet',mode,flame.jetFrame));
+        if(active && flame.spare.alpha)useFrame(g.secondFire[k],frameKey('charge',mode,flame.chargeFrame));
+        g.mainFire[k].color.a=active?flame.alpha:0;
+        g.secondFire[k].color.a=active?flame.spare.alpha:0;
       }
     }
   };
 }
 
 // A separate overlay can share the backdrop's local transform while rendering above the reels.
-export function createStareBackController(background,config,{overlay=null,onImpact=()=>{},spine}={}){
+export function createStareBackController(background,config,{overlay=null,onImpact=()=>{},onIgnite=()=>{},onDepart=()=>{},ignition=0,departure=0,hold=0,spine}={}){
   const oracle=createOracleController(background,config,spine);
-  const motion=createWispMotion(config,{onImpact});
+  const motion=createWispMotion(config,{onImpact,onIgnite,onDepart,ignition,departure,hold});
   const apply=bindWisps(overlay??background,config);
   const hidden=overlay?background.slots.filter(s=>s.data.name.startsWith('follet_')):[];
   function sync(){for(const s of hidden)s.color.a=0;apply(motion.sample());}
@@ -266,11 +348,14 @@ export function createStareBackController(background,config,{overlay=null,onImpa
     const {ticket}=motion.activate(name,cells);
     sync();return ticket;
   }
-  function update(dt){
+  // GOGOLD : `eyesDt` — regard tenu (yeux figés ouverts) sans figer les follets. README.md.
+  function update(dt,eyesDt=dt){
     if(!Number.isFinite(dt)||dt<0)throw new RangeError('Delta attendu en secondes positives ou nulles.');
-    oracle.update(dt);motion.update(dt);sync();
+    oracle.update(eyesDt);motion.update(dt);sync();
   }
   function release(){oracle.release();motion.release();}
   sync();
-  return {activate,setPower,release,update,get busy(){return motion.busy;}};
+  // GOGOLD : `pace` — rythme de l'allumage en série réglé à chaud ; `still` —
+  // follets au repos immobilisés (bait d'anticipation). README.md.
+  return {activate,setPower,release,update,pace:motion.pace,still:motion.still,get busy(){return motion.busy;}};
 }

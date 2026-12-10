@@ -23,6 +23,9 @@ const BOOK_EVENT_TYPES_TO_RESERVE_FOR_SNAPSHOT = [
 	'freeSpinTrigger',
 	'updateFreeSpin',
 	'setTotalWin',
+	// EYE SEE YOU : HUD du bonus repris (crans de l'œil, Wilds incrustés).
+	'eyeMeter',
+	'incrust',
 ];
 
 export const convertTorResumableBet = (betToResume: Bet) => {
